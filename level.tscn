@@ -1,6 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://rqmxuik8273h"]
+[gd_scene load_steps=20 format=3 uid="uid://rqmxuik8273h"]
 
 [ext_resource type="Script" path="res://CharacterController.gd" id="1_k2acg"]
+[ext_resource type="Texture2D" uid="uid://cupajb37jta50" path="res://Textures/GridTextures/Green/texture_09.png" id="2_jf8yk"]
+[ext_resource type="Texture2D" uid="uid://c5g2mukjc5i7v" path="res://Textures/GridTextures/Light/texture_09.png" id="2_savsw"]
+[ext_resource type="Texture2D" uid="uid://ycrouwhr5atr" path="res://Textures/GridTextures/Light/texture_08.png" id="4_qw03a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tjpb5"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -17,37 +20,110 @@ glow_enabled = true
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rea61"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_32yxa"]
+albedo_color = Color(1, 0.173004, 0.941454, 1)
+albedo_texture = ExtResource("2_savsw")
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_wlsm4"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_wjab8"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g87ua"]
 
-[node name="Level" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4mal"]
+albedo_color = Color(0.334764, 0.66996, 0.802479, 1)
+albedo_texture = ExtResource("2_jf8yk")
+uv1_scale = Vector3(4, 4, 4)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_npsa3")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f131m"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.968651, 0.558306, 0.296477, 1)
+albedo_texture = ExtResource("4_qw03a")
+uv1_scale = Vector3(-5, -5, -5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bxhjj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rr56n"]
+albedo_color = Color(1, 0.256095, 0.233864, 1)
+albedo_texture = ExtResource("4_qw03a")
+uv1_scale = Vector3(-5, -5, -5)
+
+[sub_resource type="SphereMesh" id="SphereMesh_036kn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8dfch"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.162889, 0.433607, 0.999995, 1)
+albedo_texture = ExtResource("4_qw03a")
+uv1_scale = Vector3(-5, -5, -5)
+
+[sub_resource type="PrismMesh" id="PrismMesh_o0d48"]
+
+[node name="Level" type="Node3D"]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+light_energy = 0.389
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
 shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.5
+shadow_transmittance_bias = 16.0
+shadow_blur = 0.0
+directional_shadow_split_1 = 0.0
+directional_shadow_split_2 = 0.284
+directional_shadow_split_3 = 0.409
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 1.0
+directional_shadow_max_distance = 206.6
+directional_shadow_pancake_size = 10.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_npsa3")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="."]
 script = ExtResource("1_k2acg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00781155, -0.0242634, 0.00951099)
 shape = SubResource("CapsuleShape3D_rea61")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+[node name="PlayerObject" type="MeshInstance3D" parent="CharacterBody3D"]
+material_override = SubResource("StandardMaterial3D_32yxa")
 mesh = SubResource("CapsuleMesh_wlsm4")
-
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 15, 15)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 navigation_mesh = SubResource("NavigationMesh_wjab8")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D"]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+[node name="Plane" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(14, 0, 0, 0, 14, 0, 0, 0, 14, 0, 0, 0)
 mesh = SubResource("PlaneMesh_g87ua")
+surface_material_override/0 = SubResource("StandardMaterial3D_p4mal")
+
+[node name="Cube" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -9.57811, 2.85149, -9.7073)
+material_override = SubResource("StandardMaterial3D_f131m")
+mesh = SubResource("BoxMesh_bxhjj")
+
+[node name="Sphere" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 11.0975, 2.85149, -11.3247)
+material_override = SubResource("StandardMaterial3D_rr56n")
+mesh = SubResource("SphereMesh_036kn")
+
+[node name="Prism" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -10.8831, 2.85149, 10.7119)
+material_override = SubResource("StandardMaterial3D_8dfch")
+mesh = SubResource("PrismMesh_o0d48")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 75, 75)
+projection = 1
+size = 30.0
+near = 50.0
+far = 130.0
