@@ -1,8 +1,7 @@
-[gd_scene load_steps=20 format=3 uid="uid://rqmxuik8273h"]
+[gd_scene load_steps=19 format=3 uid="uid://rqmxuik8273h"]
 
 [ext_resource type="Script" path="res://CharacterController.gd" id="1_k2acg"]
-[ext_resource type="Texture2D" uid="uid://cupajb37jta50" path="res://Textures/GridTextures/Green/texture_09.png" id="2_jf8yk"]
-[ext_resource type="Texture2D" uid="uid://c5g2mukjc5i7v" path="res://Textures/GridTextures/Light/texture_09.png" id="2_savsw"]
+[ext_resource type="Texture2D" uid="uid://cnkkfpm0xst0a" path="res://Textures/GridTextures/Light/texture_07.png" id="2_8n286"]
 [ext_resource type="Texture2D" uid="uid://ycrouwhr5atr" path="res://Textures/GridTextures/Light/texture_08.png" id="4_qw03a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tjpb5"]
@@ -21,8 +20,9 @@ glow_enabled = true
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rea61"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_32yxa"]
-albedo_color = Color(1, 0.173004, 0.941454, 1)
-albedo_texture = ExtResource("2_savsw")
+albedo_color = Color(0.897807, 0.611448, 1, 1)
+albedo_texture = ExtResource("2_8n286")
+uv1_scale = Vector3(4.115, 4.115, 4.115)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_wlsm4"]
 
@@ -31,8 +31,8 @@ albedo_texture = ExtResource("2_savsw")
 [sub_resource type="PlaneMesh" id="PlaneMesh_g87ua"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4mal"]
-albedo_color = Color(0.334764, 0.66996, 0.802479, 1)
-albedo_texture = ExtResource("2_jf8yk")
+albedo_color = Color(0.368627, 0.701961, 0.568627, 1)
+albedo_texture = ExtResource("4_qw03a")
 uv1_scale = Vector3(4, 4, 4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f131m"]
