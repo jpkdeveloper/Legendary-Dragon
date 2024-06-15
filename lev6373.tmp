@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://rqmxuik8273h"]
+
+[ext_resource type="Script" path="res://move.gd" id="1_lrurg"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_cg3gk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pokat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0aruv"]
+
+[node name="Level" type="Node3D"]
+
+[node name="Floor" type="CSGMesh3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, -8.74228e-07, -20, 0, 20, -8.74228e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_cg3gk")
+material = SubResource("StandardMaterial3D_pokat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, -4.37114e-07, -10, 0, 10, -4.37114e-07, 0, 0, 0)
+mesh = SubResource("BoxMesh_0aruv")
+skeleton = NodePath("../Floor")
+script = ExtResource("1_lrurg")

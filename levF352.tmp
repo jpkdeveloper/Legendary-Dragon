@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3 uid="uid://rqmxuik8273h"]
+
+[ext_resource type="Script" path="res://move.gd" id="1_lrurg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tjpb5"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_slqr2"]
+sky_material = SubResource("ProceduralSkyMaterial_tjpb5")
+
+[sub_resource type="Environment" id="Environment_npsa3"]
+background_mode = 2
+sky = SubResource("Sky_slqr2")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_cg3gk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pokat"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0aruv"]
+
+[node name="Level" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_npsa3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="CSGMesh3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, -8.74228e-07, -20, 0, 20, -8.74228e-07, 0, 0, 0)
+mesh = SubResource("QuadMesh_cg3gk")
+material = SubResource("StandardMaterial3D_pokat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, -4.37114e-07, -10, 0, 10, -4.37114e-07, 0, 0, 0)
+mesh = SubResource("BoxMesh_0aruv")
+skeleton = NodePath("../Floor")
+script = ExtResource("1_lrurg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.4)
+mesh = SubResource("BoxMesh_0aruv")
+skeleton = NodePath("../../Floor")
+script = ExtResource("1_lrurg")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.58121, 12.0763)
