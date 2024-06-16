@@ -5,6 +5,17 @@ const SPEED = 5.0
 @export var knight_model: Node3D
 @export var knight_animation_player: AnimationPlayer
 @export var knight_animation_tree: AnimationTree
+@export var knight_attack_animation: String
+@export var knight_base_attack_speed: float
+
+var attack_cooldown_timer: float = 0
+
+func _ready():
+	var animation = knight_animation_player.get_animation(knight_attack_animation)
+	var original_duration = animation.length
+	var speed_factor = original_duration / knight_base_attack_speed
+	knight_animation_tree["parameters/AttackScale1/scale"] = speed_factor;
+	knight_animation_tree["parameters/AttackScale2/scale"] = speed_factor;
 
 func _physics_process(delta):
 	# Get the input direction and handle the movement/deceleration.
@@ -41,11 +52,8 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-func _input(event):
-	if event.is_action_pressed("Attack"):
+	attack_cooldown_timer -= delta
+	if Input.is_action_pressed("Attack") && attack_cooldown_timer <= 0:
 		knight_animation_tree["parameters/RunAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 		knight_animation_tree["parameters/IdleAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
-
-
-		#knight_animation_player.set_speed_scale(1.0)
-		#knight_animation_player.play(knight_attack_animation)
+		attack_cooldown_timer = knight_base_attack_speed;
