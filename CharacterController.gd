@@ -5,11 +5,6 @@ const SPEED = 5.0
 @export var knight_model: Node3D
 @export var knight_animation_player: AnimationPlayer
 @export var knight_animation_tree: AnimationTree
-@export var knight_run_animation: String
-@export var knight_attack_animation: String
-
-func _ready():
-	knight_model = $KnightModel
 
 func _physics_process(delta):
 	# Get the input direction and handle the movement/deceleration.
@@ -33,19 +28,26 @@ func _physics_process(delta):
 		knight_model.global_transform.basis = Basis(new_rotation)
 
 		if knight_animation_player:
-			#knight_animation_player.set_speed_scale(2.0)
+			knight_animation_player.set_speed_scale(2.0)
 			#knight_animation_player.play(knight_run_animation)
-			knight_animation_tree["parameters/Run/blend_amount"] = 1.0
+			#knight_animation_tree["parameters/Run/blend_amount"] = 1.0
+			knight_animation_tree.set("parameters/Transition/transition_request", "RunState")
 
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-		knight_animation_tree["parameters/Run/blend_amount"] = 0.0
+		#knight_animation_tree["parameters/Run/blend_amount"] = 0.0
+		knight_animation_tree.set("parameters/Transition/transition_request", "IdleState")
 
 	move_and_slide()
 
 func _input(event):
 	if event.is_action_pressed("Attack"):
+		if(knight_animation_tree["parameters/Transition/current_state"] == "RunState"):
+			knight_animation_tree["parameters/RunAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+		else:
+			knight_animation_tree["parameters/IdleAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+
+
 		#knight_animation_player.set_speed_scale(1.0)
 		#knight_animation_player.play(knight_attack_animation)
-		knight_animation_tree["parameters/Attack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
