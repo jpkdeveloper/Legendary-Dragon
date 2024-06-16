@@ -43,10 +43,8 @@ func _physics_process(delta):
 
 func _input(event):
 	if event.is_action_pressed("Attack"):
-		if(knight_animation_tree["parameters/Transition/current_state"] == "RunState"):
-			knight_animation_tree["parameters/RunAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
-		else:
-			knight_animation_tree["parameters/IdleAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+		knight_animation_tree["parameters/RunAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+		knight_animation_tree["parameters/IdleAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
 
 		#knight_animation_player.set_speed_scale(1.0)
