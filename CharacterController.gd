@@ -9,6 +9,11 @@ const SPEED = 5.0
 @export var knight_base_attack_speed: float
 
 var attack_cooldown_timer: float = 0
+var knockback = Vector3.ZERO
+var control_velocity = Vector3.ZERO
+
+func set_knockback(direction: Vector3, magnitude: float):
+	knockback = direction.normalized() * magnitude
 
 func _ready():
 	var animation = knight_animation_player.get_animation(knight_attack_animation)
@@ -25,8 +30,8 @@ func _physics_process(delta):
 	var isometric_dir = Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x).normalized()
 
 	if isometric_dir.length() > 0:
-		velocity.x = isometric_dir.x * SPEED
-		velocity.z = isometric_dir.z * SPEED
+		control_velocity.x = isometric_dir.x * SPEED
+		control_velocity.z = isometric_dir.z * SPEED
 
 		# Calculate the target rotation
 		var target_rotation = Quaternion(Vector3.UP, atan2(isometric_dir.x, isometric_dir.z))
@@ -45,10 +50,18 @@ func _physics_process(delta):
 			knight_animation_tree.set("parameters/Transition/transition_request", "RunState")
 
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		control_velocity.x = move_toward(control_velocity.x, 0, SPEED)
+		control_velocity.z = move_toward(control_velocity.z, 0, SPEED)
 		#knight_animation_tree["parameters/Run/blend_amount"] = 0.0
 		knight_animation_tree.set("parameters/Transition/transition_request", "IdleState")
+
+	velocity = control_velocity
+	# Apply knockback vector
+	if knockback:
+		# Hardcoding the direction here because I don't want to do the math
+		if velocity.z < 0:
+			velocity.z = 0
+		velocity += knockback
 
 	move_and_slide()
 
