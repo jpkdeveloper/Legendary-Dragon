@@ -24,7 +24,7 @@ func _ready():
 func _attack_cycle():
 	await get_tree().create_timer(INITIAL_ATTACK_DELAY).timeout
 	while true:
-		start_gust_attack()
+		#start_gust_attack()
 		await get_tree().create_timer(GUST_COOLDOWN).timeout
 
 func start_gust_attack():
