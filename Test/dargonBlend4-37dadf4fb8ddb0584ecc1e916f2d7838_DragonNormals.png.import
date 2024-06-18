@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddyggx5ek1owu"
-path.s3tc="res://.godot/imported/dargonBlend-e68f593a0824218e130d6d5616669757_DragonNormals.png-347dd43426898a00847588b178345dbe.s3tc.ctex"
+uid="uid://b3q12hgp2a06u"
+path.s3tc="res://.godot/imported/dargonBlend4-37dadf4fb8ddb0584ecc1e916f2d7838_DragonNormals.png-7b0707331b8687df8ce5ea517d781e17.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,8 +14,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://Test/dargonBlend-e68f593a0824218e130d6d5616669757_DragonNormals.png"
-dest_files=["res://.godot/imported/dargonBlend-e68f593a0824218e130d6d5616669757_DragonNormals.png-347dd43426898a00847588b178345dbe.s3tc.ctex"]
+source_file="res://Test/dargonBlend4-37dadf4fb8ddb0584ecc1e916f2d7838_DragonNormals.png"
+dest_files=["res://.godot/imported/dargonBlend4-37dadf4fb8ddb0584ecc1e916f2d7838_DragonNormals.png-7b0707331b8687df8ce5ea517d781e17.s3tc.ctex"]
 
 [params]
 
@@ -28,7 +28,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Test/dargonBlend-e68f593a0824218e130d6d5616669757_DragonNormals.png"
+roughness/src_normal="res://Test/dargonBlend4-37dadf4fb8ddb0584ecc1e916f2d7838_DragonNormals.png"
 process/fix_alpha_border=true
 process/premult_alpha=false
 process/normal_map_invert_y=false

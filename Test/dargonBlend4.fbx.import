@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cuu4rh58dt7c5"
-path="res://.godot/imported/dargonBlend.fbx-e68f593a0824218e130d6d5616669757.scn"
+uid="uid://0b6eqj1tufym"
+path="res://.godot/imported/dargonBlend4.fbx-37dadf4fb8ddb0584ecc1e916f2d7838.scn"
 
 [deps]
 
-source_file="res://Test/dargonBlend.fbx"
-dest_files=["res://.godot/imported/dargonBlend.fbx-e68f593a0824218e130d6d5616669757.scn"]
+source_file="res://Test/dargonBlend4.fbx"
+dest_files=["res://.godot/imported/dargonBlend4.fbx-37dadf4fb8ddb0584ecc1e916f2d7838.scn"]
 
 [params]
 
