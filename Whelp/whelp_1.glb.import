@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://sdj01fa3cs3f"
-path="res://.godot/imported/DragonAnimated.fbx-297b37ab5eff28894e647fe65ceab946.scn"
+uid="uid://b7lmmfhgdlt77"
+path="res://.godot/imported/whelp_1.glb-9dd8731f8bec68dcb32368d4308e3195.scn"
 
 [deps]
 
-source_file="res://DragonWAnimation/DragonAnimated.fbx"
-dest_files=["res://.godot/imported/DragonAnimated.fbx-297b37ab5eff28894e647fe65ceab946.scn"]
+source_file="res://Whelp/whelp_1.glb"
+dest_files=["res://.godot/imported/whelp_1.glb-9dd8731f8bec68dcb32368d4308e3195.scn"]
 
 [params]
 
