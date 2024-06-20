@@ -55,5 +55,8 @@ func _process(delta):
 		sleeping = true
 
 func _attack_player():
-	print("Attacking!")
-	pass
+	# TODO: Play animation
+	await get_tree().create_timer(attack_time_seconds).timeout
+	if global_position.distance_to(player.global_position) < attack_range:
+		print("TODO: Do damage to player")
+		pass
