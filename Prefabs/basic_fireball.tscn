@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://30tw1pihkcl1"]
+[gd_scene load_steps=9 format=3 uid="uid://30tw1pihkcl1"]
 
 [ext_resource type="Script" path="res://Scripts/BasicFireball.gd" id="1_mf8y2"]
 [ext_resource type="Shader" uid="uid://b6fmowvo0dhga" path="res://Shaders/fresnelVoronoi.tres" id="2_x8q6e"]
@@ -26,6 +26,8 @@ height = 2.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tojyd"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_iorba"]
+
 [node name="Basic_Fireball" type="RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.318898, 11.0867, -3.27145)
 gravity_scale = 0.0
@@ -43,3 +45,10 @@ draw_pass_1 = SubResource("SphereMesh_75r5l")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_tojyd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
+cast_shadow = 3
+mesh = SubResource("SphereMesh_iorba")
+skeleton = NodePath("../CollisionShape3D")
