@@ -2,13 +2,14 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 
-@export var knight_model: Node3D
-@export var knight_animation_player: AnimationPlayer
-@export var knight_animation_tree: AnimationTree
-@export var knight_attack_animation: String
-@export var knight_base_attack_speed: float
+@export var knight_attack_animation: String = "1H_Attack_Horizontal"
+@export var knight_base_attack_speed: float = 0.75
 @export var knight_base_dash_cooldown: float = 2.0
 @export var knight_base_dash_velocity: float = 50.0
+
+@onready var knight_model: Node3D = $KnightModel
+@onready var knight_animation_player: AnimationPlayer = $KnightModel/playerCharacter_anim_player
+@onready var knight_animation_tree: AnimationTree = $KnightModel/playerCharacter_anim_tree
 
 var attack_cooldown_timer: float = 0
 var dash_cooldown_timer: float = 0

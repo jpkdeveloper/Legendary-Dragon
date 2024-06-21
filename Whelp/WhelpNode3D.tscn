@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dmmia5vray167"]
+[gd_scene load_steps=17 format=3 uid="uid://dmmia5vray167"]
 
 [ext_resource type="Script" path="res://Whelp/WhelpNode3D.gd" id="1_8bnpt"]
 [ext_resource type="Material" uid="uid://32pp2a5mrj7f" path="res://Whelp/whelp_material.tres" id="2_tvqrh"]
@@ -1028,7 +1028,6 @@ input_1/reset = true
 animation = &"Idle_Walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_1bg4p"]
-graph_offset = Vector2(-1252.32, 36.9421)
 nodes/Attack/node = SubResource("AnimationNodeOneShot_4g23h")
 nodes/Attack/position = Vector2(-500, 360)
 nodes/Attack_anim/node = SubResource("AnimationNodeAnimation_ultk2")
@@ -1043,8 +1042,6 @@ nodes/Walk/node = SubResource("AnimationNodeAnimation_6qlxd")
 nodes/Walk/position = Vector2(-780, 400)
 nodes/output/position = Vector2(-80, 180)
 node_connections = [&"Attack", 0, &"Walk", &"Attack", 1, &"Attack_scale", &"Attack_scale", 0, &"Attack_anim", &"State", 0, &"Death", &"State", 1, &"Attack", &"output", 0, &"State"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vk50l"]
 
 [node name="Whelp" type="Node3D"]
 script = ExtResource("1_8bnpt")
@@ -1392,10 +1389,6 @@ active = false
 libraries = {
 "": SubResource("AnimationLibrary_qs6m3")
 }
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.00581, 0.5, -2.45411)
-shape = SubResource("CapsuleShape3D_vk50l")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 path_height_offset = -0.5

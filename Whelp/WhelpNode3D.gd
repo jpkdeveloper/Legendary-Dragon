@@ -2,7 +2,7 @@ extends Node3D
 
 @export var movement_speed: float = 4.0
 @export var rotation_speed: float = 0.05
-@export var attack_range: float = 2.0
+@export var attack_range: float = 2.5
 @export var attack_delay_seconds: float = 2.5
 @export var attack_time_seconds: float = 1
 
@@ -60,12 +60,13 @@ func _process(_delta):
 			# Player has moved since the last path, update destination
 			nav_agent.target_position = player.global_position
 			last_player_pos = player.global_position
-	elif time >= last_attack_time + attack_delay_seconds:
+	else:
 		# Within attack range
 		nav_agent.target_position = global_position # Stop moving
-		attacking = true
-		last_attack_time = time
-		anim_tree["parameters/Attack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+		if time >= last_attack_time + attack_delay_seconds:
+			attacking = true
+			last_attack_time = time
+			anim_tree["parameters/Attack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
 func _die():
 	anim_tree["parameters/State/transition_request"] = "DeathState"
