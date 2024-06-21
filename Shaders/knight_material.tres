@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://dp3qqmlm6qw6"]
+
+[ext_resource type="Texture2D" uid="uid://cv2h2tk77bn16" path="res://KayKit_Adventurers/Characters/gltf/Knight_knight_texture.png" id="1_k8mjl"]
+[ext_resource type="Material" uid="uid://bwkkk4orcobti" path="res://Shaders/basic_outline_material.tres" id="2_qn8tb"]
+
+[resource]
+next_pass = ExtResource("2_qn8tb")
+albedo_texture = ExtResource("1_k8mjl")

@@ -1,0 +1,16 @@
+[gd_resource type="Environment" format=3 uid="uid://bckojtyky0xlo"]
+
+[resource]
+background_mode = 1
+background_color = Color(0.626354, 0.507476, 0.509693, 1)
+background_energy_multiplier = 0.5
+ambient_light_color = Color(0.62828, 0.432795, 0.45531, 1)
+ambient_light_energy = 1.6
+tonemap_mode = 2
+tonemap_exposure = 0.9
+tonemap_white = 0.3
+glow_normalized = true
+glow_intensity = 2.59
+glow_strength = 0.9
+glow_bloom = 0.43
+glow_hdr_threshold = 1.03

@@ -1,16 +1,19 @@
-[gd_resource type="StandardMaterial3D" load_steps=4 format=3 uid="uid://dt34i3f75fodi"]
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="uid://dt34i3f75fodi"]
 
-[ext_resource type="Texture2D" uid="uid://cggklt172jiba" path="res://DragonWAnimation/DragonBase Color.png" id="1_a3fc3"]
-[ext_resource type="Texture2D" uid="uid://lpu5vtsd5ofk" path="res://DragonWAnimation/DragonHeightMap.png" id="2_xj6mi"]
-[ext_resource type="Texture2D" uid="uid://vf1obslknkoq" path="res://DragonWAnimation/DragonNormals.png" id="3_ifurj"]
+[ext_resource type="Texture2D" uid="uid://cggklt172jiba" path="res://DragonWAnimation/DragonBase Color.png" id="1_f2xmu"]
+[ext_resource type="Texture2D" uid="uid://lpu5vtsd5ofk" path="res://DragonWAnimation/DragonHeightMap.png" id="2_h3v2v"]
+[ext_resource type="Texture2D" uid="uid://vf1obslknkoq" path="res://DragonWAnimation/DragonNormals.png" id="3_dgjko"]
+[ext_resource type="Material" uid="uid://kc4kopcswye8" path="res://Shaders/large_outline_material.tres" id="3_pnp86"]
 
 [resource]
-albedo_color = Color(0.965768, 0.0289897, 7.70092e-07, 1)
-albedo_texture = ExtResource("1_a3fc3")
+render_priority = 1
+next_pass = ExtResource("3_pnp86")
+albedo_color = Color(0.337015, 0.0479659, 0.0787876, 1)
+albedo_texture = ExtResource("1_f2xmu")
 metallic = 0.15
 metallic_specular = 0.65
 normal_enabled = true
-normal_texture = ExtResource("3_ifurj")
+normal_texture = ExtResource("3_dgjko")
 rim_enabled = true
 rim = 0.65
 rim_tint = 0.4
@@ -19,4 +22,4 @@ clearcoat = 0.05
 clearcoat_roughness = 0.9
 anisotropy = -0.65
 heightmap_enabled = true
-heightmap_texture = ExtResource("2_xj6mi")
+heightmap_texture = ExtResource("2_h3v2v")
