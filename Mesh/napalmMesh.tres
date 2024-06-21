@@ -1,0 +1,8 @@
+[gd_resource type="SphereMesh" load_steps=2 format=3 uid="uid://bn4a6rywk2h7f"]
+
+[ext_resource type="Material" uid="uid://dyklc30b1fscg" path="res://Shaders/napalmMaterial.tres" id="1_amddu"]
+
+[resource]
+material = ExtResource("1_amddu")
+height = 0.1
+is_hemisphere = true

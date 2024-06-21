@@ -156,8 +156,8 @@ void fragment() {
 	float n_out17p0 = n_out15p0 * n_out16p0;
 
 
-// VaryingGetter:21
-	vec3 n_out21p0 = WorldPos;
+// Input:8
+	vec2 n_out8p0 = UV;
 
 
 // Vector2Parameter:10
@@ -165,7 +165,7 @@ void fragment() {
 
 
 // VectorOp:11
-	vec2 n_out11p0 = vec2(n_out21p0.xy) * n_out10p0;
+	vec2 n_out11p0 = n_out8p0 * n_out10p0;
 
 
 // FloatParameter:13
@@ -239,6 +239,7 @@ void fragment() {
 
 }
 "
+graph_offset = Vector2(-1356.6, -107.29)
 varyings/WorldPos = "0,4"
 nodes/vertex/2/node = SubResource("VisualShaderNodeInput_hqeij")
 nodes/vertex/2/position = Vector2(-912.858, 205.818)
@@ -298,4 +299,4 @@ nodes/fragment/40/node = SubResource("VisualShaderNodeFloatOp_e5tqa")
 nodes/fragment/40/position = Vector2(940, 420)
 nodes/fragment/41/node = SubResource("VisualShaderNodeTexture_fxql2")
 nodes/fragment/41/position = Vector2(80, 480)
-nodes/fragment/connections = PackedInt32Array(10, 0, 11, 1, 11, 0, 12, 0, 13, 0, 12, 1, 16, 0, 17, 1, 15, 0, 17, 0, 27, 0, 2, 3, 2, 0, 29, 0, 20, 0, 30, 0, 29, 0, 30, 1, 3, 0, 20, 0, 14, 0, 3, 2, 12, 0, 34, 1, 17, 0, 34, 0, 34, 0, 3, 0, 30, 0, 0, 5, 21, 0, 11, 0, 37, 0, 39, 0, 20, 0, 31, 0, 30, 0, 0, 0, 20, 4, 40, 0, 29, 0, 31, 1, 29, 0, 40, 1, 39, 0, 0, 1, 31, 0, 39, 1, 40, 0, 39, 2, 28, 0, 29, 1, 18, 0, 20, 1)
+nodes/fragment/connections = PackedInt32Array(10, 0, 11, 1, 11, 0, 12, 0, 13, 0, 12, 1, 16, 0, 17, 1, 15, 0, 17, 0, 27, 0, 2, 3, 2, 0, 29, 0, 20, 0, 30, 0, 29, 0, 30, 1, 3, 0, 20, 0, 14, 0, 3, 2, 12, 0, 34, 1, 17, 0, 34, 0, 34, 0, 3, 0, 30, 0, 0, 5, 37, 0, 39, 0, 20, 0, 31, 0, 30, 0, 0, 0, 20, 4, 40, 0, 29, 0, 31, 1, 29, 0, 40, 1, 39, 0, 0, 1, 31, 0, 39, 1, 40, 0, 39, 2, 28, 0, 29, 1, 18, 0, 20, 1, 8, 0, 11, 0)

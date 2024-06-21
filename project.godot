@@ -22,6 +22,7 @@ enabled=PackedStringArray("res://addons/jigglebones/plugin.cfg")
 [file_customization]
 
 folder_colors={
+"res://Mesh/": "yellow",
 "res://Prefabs/": "teal",
 "res://Scenes/": "orange",
 "res://Scripts/": "pink",

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://dyklc30b1fscg"]
+
+[ext_resource type="Shader" uid="uid://b6fmowvo0dhga" path="res://Shaders/fresnelVoronoi.tres" id="1_igin5"]
+[ext_resource type="Texture2D" uid="uid://c03a1t255jp7m" path="res://Textures/Noise_And_Decals/Noise/Milky/Milky_01-512x512.png" id="2_bmqv2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_igin5")
+shader_parameter/Scroll_Speed = 0.61
+shader_parameter/Tiling = Vector2(3, 3)
+shader_parameter/Offset = 0.0
+shader_parameter/Color = Color(0.59377, 0.272999, 0.0354229, 1)
+shader_parameter/Fresnel_Power = 2.32
+shader_parameter/Fresnel_Color = Color(0.459083, 0.361883, 0, 1)
+shader_parameter/Black_Is_Alpha = false
+shader_parameter/Texture2DParameter = ExtResource("2_bmqv2")
