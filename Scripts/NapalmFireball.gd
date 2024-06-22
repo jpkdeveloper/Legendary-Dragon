@@ -6,7 +6,7 @@ func _physics_process(delta):
 	super._physics_process(delta)
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
-		print("I collided with ", collision.get_collider().name)
+		#print("I collided with ", collision.get_collider().name)
 		var collider = collision.get_collider()
 		var collisionLayer = collider.get_collision_layer()
 		var collisionLayerName = GameManager.get_layer(collisionLayer)
