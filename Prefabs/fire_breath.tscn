@@ -103,16 +103,17 @@ size = Vector2(2.5, 2.5)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_tojyd"]
 
-[node name="FireBreath" type="CharacterBody3D" node_paths=PackedStringArray("particleTrail")]
+[node name="FireBreath" type="CharacterBody3D" node_paths=PackedStringArray("particleTrail1", "particleTrail2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.318898, 11.0867, 5.21422)
 collision_layer = 32
 collision_mask = 12
 motion_mode = 1
 slide_on_ceiling = false
 script = ExtResource("1_0c6is")
-particleTrail = NodePath("FireBreathTrail")
+particleTrail1 = NodePath("FireBreathTrail1")
+particleTrail2 = NodePath("FireBreathTrail2")
 
-[node name="FireBreathTrail" type="GPUParticles3D" parent="."]
+[node name="FireBreathTrail1" type="GPUParticles3D" parent="."]
 gi_mode = 0
 amount = 100
 lifetime = 0.5
