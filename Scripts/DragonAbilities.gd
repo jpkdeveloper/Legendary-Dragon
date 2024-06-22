@@ -41,10 +41,9 @@ func _napalm_fireball_ability():
 	pass
 
 func _firebreath_ability():
-	var firebreath_instance = fireball_napalm_prefab.instantiate()
-	firebreath_instance.change_pos(dragon_cast_point.global_transform.origin)
+	var firebreath_instance = firebreath_prefab.instantiate()
 	get_tree().root.get_child(0).add_child(firebreath_instance)
-	#var worldTransform = dragon_cast_point.basis.inverse()
-
 	firebreath_instance.change_pos(dragon_cast_point.global_transform.origin)
-	firebreath_instance.change_velocity(Vector3(0,0,1), 5)
+	var worldDir = dragon_cast_point.to_global(Vector3(0,1,0).normalized())
+	var localDir = firebreath_instance.to_local(worldDir).normalized()
+	firebreath_instance.change_velocity(localDir, 5)
