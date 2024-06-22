@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dygpqhs5yvopb"]
+[gd_scene load_steps=18 format=3 uid="uid://ltycvdmbgbp7"]
 
 [ext_resource type="Script" path="res://Whelp/WhelpRigidBody3D.gd" id="1_7d7ih"]
 [ext_resource type="Material" uid="uid://32pp2a5mrj7f" path="res://Whelp/whelp_material.tres" id="2_tein3"]
@@ -1047,6 +1047,8 @@ node_connections = [&"Attack", 0, &"Walk", &"Attack", 1, &"Attack_scale", &"Atta
 
 [node name="Whelp" type="RigidBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.02092, 0, -5.536)
+collision_layer = 16
+collision_mask = 15
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_7d7ih")
@@ -1398,6 +1400,6 @@ libraries = {
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 path_height_offset = -0.5
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="Collider" type="CollisionShape3D" parent="."]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_vk50l")
