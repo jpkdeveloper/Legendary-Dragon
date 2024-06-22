@@ -1,8 +1,29 @@
-[gd_resource type="SphereMesh" load_steps=2 format=3 uid="uid://bn4a6rywk2h7f"]
+[gd_resource type="SphereMesh" load_steps=6 format=3 uid="uid://bn4a6rywk2h7f"]
 
-[ext_resource type="Material" uid="uid://dyklc30b1fscg" path="res://Shaders/napalmMaterial.tres" id="1_amddu"]
+[ext_resource type="Shader" uid="uid://def828knekiee" path="res://Shaders/napalmShader.tres" id="1_a6erf"]
+[ext_resource type="Shader" path="res://Shaders/outline.gdshader" id="1_nm7oo"]
+[ext_resource type="Texture2D" uid="uid://c03a1t255jp7m" path="res://Textures/Noise_And_Decals/Noise/Milky/Milky_01-512x512.png" id="2_isaeu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2xb4"]
+render_priority = -1
+shader = ExtResource("1_nm7oo")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 2.265
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fl115"]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_u2xb4")
+shader = ExtResource("1_a6erf")
+shader_parameter/Scroll_Speed = -1.085
+shader_parameter/Tiling = Vector2(3, -4)
+shader_parameter/Offset = 0.0
+shader_parameter/Color = Color(0.786175, 0.604612, 0.0898161, 1)
+shader_parameter/Emissions = Color(0.232286, 0.0179045, 0, 1)
+shader_parameter/Texture2DParameter = ExtResource("2_isaeu")
 
 [resource]
-material = ExtResource("1_amddu")
+material = SubResource("ShaderMaterial_fl115")
 height = 0.1
+radial_segments = 32
+rings = 10
 is_hemisphere = true

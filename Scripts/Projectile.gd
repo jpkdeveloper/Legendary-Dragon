@@ -1,7 +1,10 @@
-extends RigidBody3D
+extends CharacterBody3D
 
-func init(cast_point: Vector3, local_direction: Vector3, speed: float):
-	print("Check Ability 2")
-	global_transform.origin = cast_point
-	linear_velocity = local_direction * speed
+func change_velocity(local_direction: Vector3, speed: float):
+	velocity = local_direction * speed
 
+func change_pos(pos: Vector3):
+	global_transform.origin = pos
+
+func _physics_process(delta):
+	move_and_slide()

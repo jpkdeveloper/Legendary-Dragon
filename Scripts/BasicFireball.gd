@@ -1,6 +1,5 @@
 extends "res://Scripts/Projectile.gd"
 
-func test2():
-	print("test2")
-
+func _physics_process(delta):
+	super._physics_process(delta)
 
