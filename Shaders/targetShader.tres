@@ -64,7 +64,7 @@ op_type = 4
 [sub_resource type="Gradient" id="Gradient_4svdc"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.552632, 1)
-colors = PackedColorArray(0.294465, 0.212087, 0.0047358, 1, 0.701961, 0, 0, 1, 0.271751, 0.183476, 0, 1)
+colors = PackedColorArray(0.425472, 0.0763596, 4.81308e-08, 1, 0, 0, 0, 1, 0.403922, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1h8c5"]
 gradient = SubResource("Gradient_4svdc")

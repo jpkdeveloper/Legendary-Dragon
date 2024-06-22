@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://be1efxlgh5q1t"]
 
-[ext_resource type="Script" path="res://Scripts/NapalmTarget.gd" id="1_b173b"]
+[ext_resource type="Script" path="res://Scripts/TargetReticle.gd" id="1_b173b"]
 [ext_resource type="Shader" uid="uid://jb2j21k23oco" path="res://Shaders/targetShader.tres" id="1_ucoiy"]
 [ext_resource type="Texture2D" uid="uid://bmsg0ievjfbon" path="res://Textures/Noise_And_Decals/Decals/Reticles/target_17.png" id="2_gh2du"]
 
@@ -31,7 +31,7 @@ hue_variation_max = 1.0
 custom_aabb = AABB(0, 1.47, 0, 0, 0, 0)
 orientation = 1
 
-[node name="NapalmTarget" type="Node3D" node_paths=PackedStringArray("particleSystem")]
+[node name="TargetReticle" type="Node3D" node_paths=PackedStringArray("particleSystem")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.37691)
 script = ExtResource("1_b173b")
 particleSystem = NodePath("GPUParticles3D")
