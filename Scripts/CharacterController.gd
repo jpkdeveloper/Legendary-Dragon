@@ -8,6 +8,7 @@ const SPEED = 5.0
 @export var knight_base_dash_velocity: float = 50.0
 @export var knight_base_attack_knockback: float = 5.0
 
+@onready var camera: Camera3D = $/root/Level/CameraPivot/Camera3D
 @onready var knight_model: Node3D = $KnightModel
 @onready var knight_animation_player: AnimationPlayer = $KnightModel/playerCharacter_anim_player
 @onready var knight_animation_tree: AnimationTree = $KnightModel/playerCharacter_anim_tree
@@ -17,6 +18,7 @@ var attack_cooldown_timer: float = 0
 var dash_cooldown_timer: float = 0
 var knockback = Vector3.ZERO
 var _velocity = Vector3.ZERO
+var mouse_dir = Vector3(0, 0, 1)
 
 var dashing = true
 
@@ -30,16 +32,23 @@ func _ready():
 	knight_animation_tree["parameters/AttackScale1/scale"] = speed_factor;
 	knight_animation_tree["parameters/AttackScale2/scale"] = speed_factor;
 
+func _get_mouse_pos_3d(ray_length=1000):
+	var mouse_pos = get_viewport().get_mouse_position()
+	var from = camera.project_ray_origin(mouse_pos)
+	var to = from + camera.project_ray_normal(mouse_pos) * ray_length
+	return Plane(Vector3.UP, 0).intersects_ray(from, to)
+
 func _physics_process(delta):
+	var mouse_pos_3d = _get_mouse_pos_3d()
+	if mouse_pos_3d:
+		mouse_pos_3d.y = global_position.y
+		mouse_dir = (mouse_pos_3d - global_position).normalized()
+
 	if Input.is_action_pressed("Dash") && dash_cooldown_timer <= 0:
 		dash_cooldown_timer = knight_base_dash_cooldown
 		# TODO: Dash animation
-		_velocity = get_global_transform().basis.x * knight_base_dash_velocity
+		_velocity = mouse_dir * knight_base_dash_velocity
 		move_and_slide()
-		dashing = true
-		await get_tree().create_timer(knight_base_dash_cooldown).timeout
-		dashing = false
-		return
 
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir = Input.get_vector("Left", "Right", "Up", "Down")
@@ -97,4 +106,3 @@ func _physics_process(delta):
 				var direction = rigidbody.global_position - global_position
 				rigidbody.apply_impulse(direction * knight_base_attack_knockback)
 				print("Attacked %s" % rigidbody.name)
-
