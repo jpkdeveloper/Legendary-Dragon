@@ -6,10 +6,12 @@ const SPEED = 5.0
 @export var knight_base_attack_speed: float = 0.75
 @export var knight_base_dash_cooldown: float = 2.0
 @export var knight_base_dash_velocity: float = 50.0
+@export var knight_base_attack_knockback: float = 5.0
 
 @onready var knight_model: Node3D = $KnightModel
 @onready var knight_animation_player: AnimationPlayer = $KnightModel/playerCharacter_anim_player
 @onready var knight_animation_tree: AnimationTree = $KnightModel/playerCharacter_anim_tree
+@onready var attackHitBox: Area3D = $AttackHitBox
 
 var attack_cooldown_timer: float = 0
 var dash_cooldown_timer: float = 0
@@ -87,4 +89,12 @@ func _physics_process(delta):
 		knight_animation_tree["parameters/RunAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 		knight_animation_tree["parameters/IdleAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 		attack_cooldown_timer = knight_base_attack_speed;
+		#@onready var attackHitBox: Area3D = $AttackHitBox
+		#@onready var attackHitBoxCollider: CollisionPolygon3D = $AttackHitBox/Collider
+		for node in attackHitBox.get_overlapping_bodies():
+			if node is RigidBody3D:
+				var rigidbody = node as RigidBody3D
+				var direction = rigidbody.global_position - global_position
+				rigidbody.apply_impulse(direction * knight_base_attack_knockback)
+				print("Attacked %s" % rigidbody.name)
 

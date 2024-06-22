@@ -4,7 +4,7 @@ extends Node3D
 @export var rotation_speed: float = 0.05
 @export var attack_range: float = 2.5
 @export var attack_delay_seconds: float = 2.5
-@export var attack_time_seconds: float = 1
+@export var attack_time_seconds: float = 1.0
 
 @onready var player = $/root/Level/PlayerCharacter
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
