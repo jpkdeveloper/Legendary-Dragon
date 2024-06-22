@@ -13,6 +13,7 @@ extends RigidBody3D
 
 var movement_delta: float
 
+var last_player_pos = Vector3.ZERO
 var last_attack_time: float = 0.0
 var attacking = false
 
@@ -64,9 +65,10 @@ func _process(_delta):
 
 	if distance > attack_range:
 		# Move towards the player
-		if nav_agent.target_position != player.global_position:
+		if player.global_position != last_player_pos:
 			# Player has moved since the last path, update destination
 			nav_agent.target_position = player.global_position
+			last_player_pos = player.global_position
 	else:
 		# Within attack range
 		nav_agent.target_position = global_position # Stop moving
