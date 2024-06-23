@@ -2,9 +2,9 @@
 
 [resource]
 background_mode = 1
-background_color = Color(0.673452, 0.556373, 0.558376, 1)
+background_color = Color(0.701731, 0.638867, 0.62376, 1)
 background_energy_multiplier = 0.5
-ambient_light_color = Color(0.62828, 0.432795, 0.45531, 1)
+ambient_light_color = Color(0.45198, 0.294152, 0.313077, 1)
 ambient_light_energy = 1.6
 tonemap_mode = 2
 tonemap_exposure = 0.9

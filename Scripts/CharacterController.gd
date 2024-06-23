@@ -4,10 +4,10 @@ const SPEED = 5.0
 
 @export var knight_attack_animation: String = "1H_Attack_Horizontal"
 @export var knight_attack_particle_prefab: PackedScene
-@export var knight_base_attack_speed: float = 0.75
+@export var knight_base_attack_speed: float = 0.5
+@export var knight_attack_particle_speed: float = 12
 @export var knight_base_dash_cooldown: float = 2.0
 @export var knight_base_dash_velocity: float = 50.0
-@export var knight_base_attack_knockback: float = 5.0
 
 @onready var camera: Camera3D = $/root/Level/CameraPivot/Camera3D
 @onready var knight_model: Node3D = $KnightModel
@@ -101,17 +101,11 @@ func _physics_process(delta):
 		attack_cooldown_timer = knight_base_attack_speed;
 		#@onready var attackHitBox: Area3D = $AttackHitBox
 		#@onready var attackHitBoxCollider: CollisionPolygon3D = $AttackHitBox/Collider
-		for node in attackHitBox.get_overlapping_bodies():
-			if node is RigidBody3D:
-				var rigidbody = node as RigidBody3D
-				var direction = rigidbody.global_position - global_position
-				rigidbody.apply_impulse(direction * knight_base_attack_knockback)
-				print("Attacked %s" % rigidbody.name)
-
 		var attack_particle = knight_attack_particle_prefab.instantiate()
 		get_tree().root.get_child(0).add_child(attack_particle)
-		attack_particle.global_position = global_position
-
-		#godot forward is actually -Z but my particle uvs are reversed
+		attack_particle.global_transform = global_transform
 		attack_particle.look_at(attack_particle.global_position - mouse_dir, Vector3.UP)
-		print(attack_particle.global_rotation_degrees)
+		var forward = -attack_particle.global_transform.basis.z.normalized()
+		attack_particle.global_position -= forward * 1.5
+
+		attack_particle.change_velocity(mouse_dir, knight_attack_particle_speed)
