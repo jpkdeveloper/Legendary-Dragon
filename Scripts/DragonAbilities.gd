@@ -1,5 +1,7 @@
 extends Node
 
+const ROCK_COVER_LAYER_MASK = 1 << 2
+
 @export var gust_direction = Vector3(0, 0, 1)
 @export var gust_time_secs = 3.0
 @export var gust_magnitude_min = 2.0
@@ -20,13 +22,15 @@ extends Node
 @export var whelp_summonPoint4: Node3D
 
 @onready var player_character: Node3D = $"../../PlayerCharacter"
+@onready var world3d = get_tree().get_root().get_world_3d()
 
+var gust_los_raycast_dest
 var doing_gust_attack = false
 var gust_magnitude_change_per_second: float
 var current_gust_magnitude = 0.0
 
-
 func _ready():
+	gust_los_raycast_dest = (-gust_direction) * 1000
 	pass
 
 func _basic_fireball_ability():
@@ -99,5 +103,14 @@ func _physics_process(delta):
 		if current_gust_magnitude > gust_magnitude_max:
 			doing_gust_attack = false
 			current_gust_magnitude = 0.0
-		# TODO: Check line-of-sight before applying knockback
-		player_character.set_knockback(gust_direction, current_gust_magnitude)
+
+		# Raycast from player in opposite direction of gust
+		# apply knockback if player is not behind a rock
+		var query = PhysicsRayQueryParameters3D.create(
+			player_character.global_position,
+			player_character.global_position + gust_los_raycast_dest,
+			ROCK_COVER_LAYER_MASK
+		)
+		var collision = world3d.direct_space_state.intersect_ray(query)
+		if not collision.is_empty():
+			player_character.set_knockback(gust_direction, current_gust_magnitude)
