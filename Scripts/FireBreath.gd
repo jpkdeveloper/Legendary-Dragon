@@ -1,4 +1,4 @@
-extends "res://Scripts/Projectile.gd"
+extends Projectile
 
 @onready var particleSystem1 := $FireBreathTrail1 as GPUParticles3D
 @onready var particleSystem2 := $FireBreathTrail2 as GPUParticles3D
@@ -10,6 +10,7 @@ func _ready():
 	Sound.Fire.playing = true
 	await get_tree().create_timer(3.0).timeout
 	_time_out()
+	queue_free()
 
 func _physics_process(delta):
 	if(timedOut):

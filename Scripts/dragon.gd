@@ -27,7 +27,7 @@ var standPatterns: Array = [
 var animationQueue: Array = []
 
 var currentState: State
-var currentHealth: int = 10
+var currentHealth: int = 100
 var transitionTime: float = 0.5
 var Ground_FSM: AnimationNodeStateMachinePlayback
 var Stand_FSM: AnimationNodeStateMachinePlayback
@@ -77,7 +77,7 @@ func take_damage(damage: int):
 	if(isDead):
 		return
 	currentHealth = currentHealth - damage
-	if currentState != State.Stand && currentHealth <= 5:
+	if currentState != State.Stand && currentHealth <= 50:
 		dragon_animation_tree.set("parameters/Transition/transition_request", "StandState")
 		animationQueue.clear()
 		currentState = State.Stand
@@ -85,10 +85,9 @@ func take_damage(damage: int):
 		die()
 
 func die():
+	isDead = true
 	if(currentState == State.Stand):
 		Stand_FSM.travel("Stand_Death")
 	else:
 		Ground_FSM.travel("Ground_Death")
-	await get_tree().create_timer(3).timeout
-	dragon_animation_tree.active = false;
 	pass

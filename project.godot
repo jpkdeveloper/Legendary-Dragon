@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameManager="*res://Scripts/GameManager.gd"
 Sound="*res://Prefabs/sound.tscn"
+Projectile="*res://Scripts/Projectile.gd"
 
 [editor_plugins]
 

@@ -1,4 +1,4 @@
-extends "res://Scripts/Projectile.gd"
+extends Projectile
 
 @export var knockback: float = 15
 @export var TimeLimit: float = 30

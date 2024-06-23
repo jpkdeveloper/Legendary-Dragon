@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://be1efxlgh5q1t"]
+[gd_scene load_steps=7 format=3 uid="uid://be1efxlgh5q1t"]
 
 [ext_resource type="Script" path="res://Scripts/TargetReticle.gd" id="1_b173b"]
 [ext_resource type="Shader" uid="uid://jb2j21k23oco" path="res://Shaders/targetShader.tres" id="1_ucoiy"]
@@ -13,30 +13,20 @@ shader_parameter/Scroll_Speed = 1.25
 shader_parameter/Black_Is_Alpha = null
 shader_parameter/Texture2DParameter = ExtResource("2_gh2du")
 
+[sub_resource type="QuadMesh" id="QuadMesh_g50v2"]
+custom_aabb = AABB(0, 1.47, 0, 0, 0, 0)
+orientation = 1
+
 [sub_resource type="Curve" id="Curve_d2l70"]
 max_value = 6.0
 _data = [Vector2(0, 0.0332222), 0.0, 0.0, 0, 0, Vector2(0.242358, 6), 0.0, 0.0, 0, 0, Vector2(0.502712, 6), 0.0, 0.0, 0, 0, Vector2(0.757642, 6), 0.0, 0.0, 0, 0, Vector2(0.996383, 0.0116277), 0.0, 0.0, 0, 0]
 point_count = 5
 
-[sub_resource type="CurveTexture" id="CurveTexture_nsffj"]
-curve = SubResource("Curve_d2l70")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x6kwh"]
-gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveTexture_nsffj")
-hue_variation_min = 1.0
-hue_variation_max = 1.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_g50v2"]
-custom_aabb = AABB(0, 1.47, 0, 0, 0, 0)
-orientation = 1
-
-[node name="TargetReticle" type="Node3D" node_paths=PackedStringArray("particleSystem")]
+[node name="TargetReticle" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.37691)
 script = ExtResource("1_b173b")
-particleSystem = NodePath("GPUParticles3D")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+[node name="GPUParticles3D" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 sorting_offset = 5.0
 material_override = SubResource("ShaderMaterial_c06t2")
@@ -47,8 +37,9 @@ amount = 1
 lifetime = 1.5
 one_shot = true
 fixed_fps = 60
-collision_base_size = 0.0
-visibility_aabb = AABB(-4, -4.3182, -4.87615, 8, 8.63639, 9.75231)
 local_coords = true
-process_material = SubResource("ParticleProcessMaterial_x6kwh")
-draw_pass_1 = SubResource("QuadMesh_g50v2")
+mesh = SubResource("QuadMesh_g50v2")
+gravity = Vector3(0, 0, 0)
+scale_amount_curve = SubResource("Curve_d2l70")
+hue_variation_min = 1.0
+hue_variation_max = 1.0

@@ -1,4 +1,4 @@
-extends "res://Scripts/Projectile.gd"
+extends Projectile
 
 @export var knockback: float = 5
 @export var DamageArea: Area3D

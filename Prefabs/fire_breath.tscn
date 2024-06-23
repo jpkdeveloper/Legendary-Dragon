@@ -1,65 +1,8 @@
-[gd_scene load_steps=18 format=3 uid="uid://boviw1pjeubh7"]
+[gd_scene load_steps=12 format=3 uid="uid://boviw1pjeubh7"]
 
 [ext_resource type="Script" path="res://Scripts/FireBreath.gd" id="1_0c6is"]
 [ext_resource type="Texture2D" uid="uid://hfcgvkdiia0c" path="res://Textures/Noise_And_Decals/Decals/Flames/fire_14.png" id="2_apivj"]
 [ext_resource type="Texture2D" uid="uid://nq0cj4vf2nq8" path="res://Textures/Noise_And_Decals/Decals/Flames/fire_29.png" id="2_hs2uq"]
-
-[sub_resource type="Curve" id="Curve_rp70d"]
-_data = [Vector2(0, 0.0196722), 0.0, 7.32049, 0, 0, Vector2(0.491266, 0.994672), 0.0, 0.0, 0, 0, Vector2(0.989083, 0.0143443), -6.21131, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_8354t"]
-curve = SubResource("Curve_rp70d")
-
-[sub_resource type="Curve" id="Curve_2jdl5"]
-min_value = -360.0
-max_value = 360.0
-_data = [Vector2(0.00436681, -360), 0.0, 0.0, 0, 0, Vector2(0.510917, 360), 0.0, 0.0, 0, 0, Vector2(1, -360), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_oiciu"]
-curve = SubResource("Curve_2jdl5")
-
-[sub_resource type="Gradient" id="Gradient_guqku"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0.0205128, 0.723077, 0.998291, 1)
-colors = PackedColorArray(1, 0.227451, 0.0705882, 1, 0.728599, 0, 0.13755, 1, 1, 0.54902, 0, 1, 0.999977, 0.734197, 0.691055, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_qn816"]
-gradient = SubResource("Gradient_guqku")
-
-[sub_resource type="Curve" id="Curve_yv7hu"]
-max_value = 7.0
-_data = [Vector2(0, 0.0590162), 0.0, 35.0619, 0, 0, Vector2(0.0299401, 7), 0.0, 0.0, 0, 0, Vector2(0.502994, 7), 0.0, 0.0, 0, 0, Vector2(0.97006, 7), 0.0, 0.0, 0, 0, Vector2(0.997817, 0.0590162), -31.8359, 0.0, 0, 0]
-point_count = 5
-
-[sub_resource type="CurveTexture" id="CurveTexture_1y1ff"]
-curve = SubResource("Curve_yv7hu")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ftoum"]
-emission_shape = 1
-emission_sphere_radius = 1.29
-angle_min = -8.2
-angle_max = 385.2
-angle_curve = SubResource("CurveTexture_oiciu")
-direction = Vector3(0, 0, 0)
-spread = 13.789
-flatness = 0.136
-initial_velocity_min = 12.74
-initial_velocity_max = 12.75
-gravity = Vector3(0, -7, 0)
-attractor_interaction_enabled = false
-scale_curve = SubResource("CurveTexture_1y1ff")
-color = Color(0.709604, 0.209892, 0, 1)
-color_ramp = SubResource("GradientTexture1D_qn816")
-alpha_curve = SubResource("CurveTexture_8354t")
-turbulence_enabled = true
-turbulence_noise_strength = 3.17
-turbulence_noise_scale = 1.653
-turbulence_noise_speed = Vector3(0.84, 0.265, 0.125)
-turbulence_noise_speed_random = 0.24
-turbulence_influence_min = 0.125
-turbulence_influence_max = 0.237
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7m87k"]
 transparency = 4
@@ -83,6 +26,22 @@ billboard_mode = 1
 [sub_resource type="QuadMesh" id="QuadMesh_kwk0a"]
 material = SubResource("StandardMaterial3D_7m87k")
 size = Vector2(3, 3)
+
+[sub_resource type="Curve" id="Curve_2jdl5"]
+min_value = -360.0
+max_value = 360.0
+_data = [Vector2(0.00436681, -360), 0.0, 0.0, 0, 0, Vector2(0.510917, 360), 0.0, 0.0, 0, 0, Vector2(1, -360), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_yv7hu"]
+max_value = 7.0
+_data = [Vector2(0, 0.0590162), 0.0, 35.0619, 0, 0, Vector2(0.0299401, 7), 0.0, 0.0, 0, 0, Vector2(0.502994, 7), 0.0, 0.0, 0, 0, Vector2(0.97006, 7), 0.0, 0.0, 0, 0, Vector2(0.997817, 0.0590162), -31.8359, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_guqku"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.0205128, 0.723077, 0.998291, 1)
+colors = PackedColorArray(1, 0.227451, 0.0705882, 1, 0.728599, 0, 0.13755, 1, 1, 0.54902, 0, 1, 0.999977, 0.734197, 0.691055, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxinl"]
 transparency = 4
@@ -118,26 +77,48 @@ slide_on_ceiling = false
 script = ExtResource("1_0c6is")
 DamageArea = NodePath("Area3D")
 
-[node name="FireBreathTrail1" type="GPUParticles3D" parent="."]
+[node name="FireBreathTrail1" type="CPUParticles3D" parent="."]
 gi_mode = 0
 amount = 25
 lifetime = 0.35
 fixed_fps = 60
-collision_base_size = 0.0
-visibility_aabb = AABB(-4, -4.3182, -4.87615, 8, 8.63639, 9.75231)
-process_material = SubResource("ParticleProcessMaterial_ftoum")
-draw_pass_1 = SubResource("QuadMesh_kwk0a")
+mesh = SubResource("QuadMesh_kwk0a")
+emission_shape = 1
+emission_sphere_radius = 1.29
+direction = Vector3(0, 0, 0)
+spread = 13.789
+flatness = 0.136
+gravity = Vector3(0, -7, 0)
+initial_velocity_min = 12.74
+initial_velocity_max = 12.75
+angle_min = -8.2
+angle_max = 385.2
+angle_curve = SubResource("Curve_2jdl5")
+scale_amount_curve = SubResource("Curve_yv7hu")
+color = Color(0.709604, 0.209892, 0, 1)
+color_ramp = SubResource("Gradient_guqku")
 
-[node name="FireBreathTrail2" type="GPUParticles3D" parent="."]
+[node name="FireBreathTrail2" type="CPUParticles3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 gi_mode = 0
 amount = 25
 lifetime = 0.35
 fixed_fps = 60
-collision_base_size = 0.0
-visibility_aabb = AABB(-4, -4.3182, -4.87615, 8, 8.63639, 9.75231)
-process_material = SubResource("ParticleProcessMaterial_ftoum")
-draw_pass_1 = SubResource("QuadMesh_gcu6v")
+mesh = SubResource("QuadMesh_gcu6v")
+emission_shape = 1
+emission_sphere_radius = 1.29
+direction = Vector3(0, 0, 0)
+spread = 13.789
+flatness = 0.136
+gravity = Vector3(0, -7, 0)
+initial_velocity_min = 12.74
+initial_velocity_max = 12.75
+angle_min = -8.2
+angle_max = 385.2
+angle_curve = SubResource("Curve_2jdl5")
+scale_amount_curve = SubResource("Curve_yv7hu")
+color = Color(0.709604, 0.209892, 0, 1)
+color_ramp = SubResource("Gradient_guqku")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)

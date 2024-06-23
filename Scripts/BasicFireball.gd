@@ -1,4 +1,4 @@
-extends "res://Scripts/Projectile.gd"
+extends Projectile
 
 func _physics_process(delta):
 	super._physics_process(delta)

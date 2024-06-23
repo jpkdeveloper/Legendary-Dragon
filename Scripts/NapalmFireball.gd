@@ -1,4 +1,4 @@
-extends "res://Scripts/Projectile.gd"
+extends Projectile
 
 @export var napalm_prefab: PackedScene
 
