@@ -13,7 +13,6 @@ const SPEED = 5.0
 @onready var knight_model: Node3D = $KnightModel
 @onready var knight_animation_player: AnimationPlayer = $KnightModel/playerCharacter_anim_player
 @onready var knight_animation_tree: AnimationTree = $KnightModel/playerCharacter_anim_tree
-@onready var attackHitBox: Area3D = $AttackHitBox
 
 var attack_cooldown_timer: float = 0
 var dash_cooldown_timer: float = 0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://dmmia5vray167"]
+[gd_scene load_steps=17 format=3 uid="uid://cy5k75wn1abx"]
 
 [ext_resource type="Script" path="res://Whelp/WhelpNode3D.gd" id="1_8bnpt"]
 [ext_resource type="Material" uid="uid://32pp2a5mrj7f" path="res://Whelp/whelp_material.tres" id="2_tvqrh"]

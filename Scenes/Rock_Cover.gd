@@ -29,8 +29,7 @@ func _on_collision(collider):
 		#deal damage
 
 	print("Attacked %s" % collider.name)
-	queue_free()
+	#queue_free()
 
 func destroy_rock():
 	GameManager.clear_cover_rock(self)
-	queue_free()

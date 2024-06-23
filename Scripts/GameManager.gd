@@ -1,6 +1,6 @@
 extends Node
 
-@export var cover_rock_prefab: PackedScene
+var cover_rock_prefab = ResourceLoader.load("res://Prefabs/rock_cover.tscn") as PackedScene
 var cover_rock_prefab_array: Array = []
 var MAX_SIZE_ROCKS = 2
 
@@ -35,14 +35,21 @@ func clear_cover_rock(cover_rock_prefab):
 	elif (cover_rock_prefab == cover_rock_prefab_array[1]):
 		cover_rock_prefab_array[1] = null
 
+	cover_rock_prefab.queue_free()
+
 
 func add_cover_rock():
 	var cover_rock = cover_rock_prefab.instantiate()
 	get_tree().root.get_child(0).add_child(cover_rock)
 
-	if cover_rock_prefab_array.size() >= MAX_SIZE_ROCKS:
-		cover_rock_prefab_array[0].destroy_rock()
-		cover_rock_prefab_array[0] = cover_rock_prefab_array[1]
-		cover_rock_prefab_array[1] = null;
-	cover_rock_prefab_array.append(cover_rock)
+	if cover_rock_prefab_array[0] == null:
+		cover_rock_prefab_array[0] = cover_rock
+	elif cover_rock_prefab_array[1] == null:
+		cover_rock_prefab_array[1] = cover_rock_prefab_array[0]
+		cover_rock_prefab_array[0] = cover_rock
+	else:
+		cover_rock_prefab_array[1].destroy_rock()
+		cover_rock_prefab_array[1] = cover_rock_prefab_array[0]
+		cover_rock_prefab_array[0] = cover_rock
+
 	return cover_rock

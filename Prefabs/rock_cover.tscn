@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://dwpysjgogoake" path="res://Textures/Cave Wall/7/7_ao.bmp" id="7_h1kwj"]
 [ext_resource type="Texture2D" uid="uid://dovwa1uskbqm" path="res://Textures/Cave Wall/7/7_smoothness.bmp" id="8_s081v"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_tojyd"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_uw0nq"]
+size = Vector3(1.07874, 0.587891, 0.868591)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceh21"]
 resource_name = "texture"
@@ -76,8 +77,8 @@ collision_layer = 6
 script = ExtResource("1_8apon")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(5.75, 0, 6.77626e-21, 0, 5.75, 0, 0, 0, 5.75, 0, 0.65404, 0)
-shape = SubResource("SphereShape3D_tojyd")
+transform = Transform3D(5.75, 0, 6.77626e-21, 0, 5.75, 0, 0, 0, 5.75, 0.0600634, 1.66491, -0.0086422)
+shape = SubResource("BoxShape3D_uw0nq")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.76, 0, 0, 0, 0.735, 0, 0, 0, 1.5, 0.0853109, -0.122909, 0.00305438)
