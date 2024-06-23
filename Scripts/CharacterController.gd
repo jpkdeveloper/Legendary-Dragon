@@ -12,11 +12,13 @@ const SPEED = 5.0
 @export var knight_base_dash_velocity: float = 40.0
 @export var knight_base_dash_time_secs: float = 0.12
 @export var knight_invincibility_time: float = 2
+@export var dash_knockback_amount: float = 12
 
 @onready var camera: Camera3D = $/root/Level/CameraPivot/Camera3D
 @onready var knight_model: Node3D = $KnightModel
 @onready var knight_animation_player: AnimationPlayer = $KnightModel/playerCharacter_anim_player
 @onready var knight_animation_tree: AnimationTree = $KnightModel/playerCharacter_anim_tree
+@onready var dash_knockback_area: Area3D = $KnightModel/DashKnockbackCollider
 
 var attack_cooldown_timer: float = 0
 var dash_cooldown_timer: float = 0
@@ -25,9 +27,11 @@ var invincibility_timer: float = 0
 var knockback = Vector3.ZERO
 var _velocity = Vector3.ZERO
 var mouse_dir = Vector3(0, 0, 1)
+var dash_direction = Vector3(0, 0, 1)
 var dash_time: float = 0
 
 var dashing = false
+var dash_knockback_set = {}
 
 func take_damage():
 	if(invincibility_timer > 0):
@@ -52,6 +56,22 @@ func _get_mouse_pos_3d(ray_length=1000):
 	var to = from + camera.project_ray_normal(mouse_pos) * ray_length
 	return Plane(Vector3.UP, 0).intersects_ray(from, to)
 
+func _rotate_to_face_dir(direction):
+	var lookdir = atan2(direction.x, direction.z)
+	knight_model.rotation.y = lookdir
+
+func _dash():
+	move_and_slide()
+	_rotate_to_face_dir(dash_direction)
+	for collider in dash_knockback_area.get_overlapping_bodies():
+		if collider is RigidBody3D:
+			var rigidbody = collider as RigidBody3D
+			# Only knockback each enemy once
+			if not dash_knockback_set.has(rigidbody.get_instance_id()):
+				var push_dir = rigidbody.global_position - global_position
+				rigidbody.apply_impulse(push_dir * dash_knockback_amount)
+				dash_knockback_set[rigidbody.get_instance_id()] = true
+
 func _physics_process(delta):
 	attack_cooldown_timer -= delta
 	dash_cooldown_timer -= delta
@@ -69,15 +89,17 @@ func _physics_process(delta):
 			dashing = false
 			return
 		else:
-			move_and_slide()
+			_dash()
 			return
 	elif Input.is_action_pressed("Dash") && dash_cooldown_timer <= 0:
 		dashing = true
 		dash_time = time
+		dash_direction = mouse_dir
 		dash_cooldown_timer = knight_base_dash_cooldown
 		# TODO: Dash animation
 		velocity = mouse_dir * knight_base_dash_velocity
-		move_and_slide()
+		dash_knockback_set.clear()
+		_dash()
 		return
 
 	# Get the input direction and handle the movement/deceleration.
