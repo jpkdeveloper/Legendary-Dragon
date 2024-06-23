@@ -7,10 +7,11 @@ const SPEED = 5.0
 @export var health: int = 5
 @export var knight_damage: int = 10
 @export var knight_base_attack_speed: float = 0.5
-@export var knight_attack_particle_speed: float = 12
+@export var knight_attack_particle_speed: float = 20
 @export var knight_base_dash_cooldown: float = 1.0
 @export var knight_base_dash_velocity: float = 40.0
 @export var knight_base_dash_time_secs: float = 0.12
+@export var knight_invincibility_time: float = 2
 
 @onready var camera: Camera3D = $/root/Level/CameraPivot/Camera3D
 @onready var knight_model: Node3D = $KnightModel
@@ -19,6 +20,8 @@ const SPEED = 5.0
 
 var attack_cooldown_timer: float = 0
 var dash_cooldown_timer: float = 0
+var invincibility_timer: float = 0
+
 var knockback = Vector3.ZERO
 var _velocity = Vector3.ZERO
 var mouse_dir = Vector3(0, 0, 1)
@@ -27,7 +30,11 @@ var dash_time: float = 0
 var dashing = false
 
 func take_damage():
+	if(invincibility_timer > 0):
+		return
 	health -= 1
+	Sound.Hit1.playing = true
+	invincibility_timer = knight_invincibility_time
 	if(health <= 0):
 		#die
 		pass
@@ -51,6 +58,7 @@ func _get_mouse_pos_3d(ray_length=1000):
 func _physics_process(delta):
 	attack_cooldown_timer -= delta
 	dash_cooldown_timer -= delta
+	invincibility_timer -= delta
 
 	var time = Time.get_unix_time_from_system()
 

@@ -7,6 +7,7 @@ extends "res://Scripts/Projectile.gd"
 var timedOut: bool = false
 
 func _ready():
+	Sound.Fire.playing = true
 	await get_tree().create_timer(3.0).timeout
 	_time_out()
 

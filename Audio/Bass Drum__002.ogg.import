@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://drud03lncnfwm"
+path="res://.godot/imported/Bass Drum__002.ogg-9d2ffe586f86542bd817dfb09a9f7655.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Bass Drum__002.ogg"
+dest_files=["res://.godot/imported/Bass Drum__002.ogg-9d2ffe586f86542bd817dfb09a9f7655.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

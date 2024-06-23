@@ -1,9 +1,11 @@
-[gd_scene load_steps=115 format=3 uid="uid://b53a0rn3ek2ec"]
+[gd_scene load_steps=126 format=3 uid="uid://b53a0rn3ek2ec"]
 
 [ext_resource type="Environment" uid="uid://bckojtyky0xlo" path="res://Shaders/post_processing.tres" id="1_cs6o2"]
-[ext_resource type="Shader" path="res://Shaders/fullscreenOutline.gdshader" id="2_ixeyo"]
+[ext_resource type="Script" path="res://Scripts/WorldEnvironment.gd" id="2_aiw78"]
 [ext_resource type="Texture2D" uid="uid://jfrw0k848ldp" path="res://Textures/Cave Wall/7/7_diffuseOriginal.bmp" id="3_bdb4s"]
 [ext_resource type="Texture2D" uid="uid://dydvhve81ygdc" path="res://Textures/Cave Wall/8/8_ao.bmp" id="4_6llpb"]
+[ext_resource type="Texture2D" uid="uid://t7saw6quyif2" path="res://Textures/Volcano/4/4_diffuseOriginal.bmp" id="4_m4sjn"]
+[ext_resource type="Texture2D" uid="uid://c7q8wty3n8rls" path="res://Textures/Noise_And_Decals/Decals/Flames/fire_7.png" id="5_gp4oh"]
 [ext_resource type="Texture2D" uid="uid://csqwv5jipk0jf" path="res://Textures/Cave Wall/8/8_height.bmp" id="5_x6av3"]
 [ext_resource type="Texture2D" uid="uid://pwgyr5onvour" path="res://Textures/Cave Wall/8/8_metallic.bmp" id="6_jc203"]
 [ext_resource type="Shader" path="res://Shaders/outline.gdshader" id="7_5s14j"]
@@ -24,21 +26,67 @@
 [ext_resource type="PackedScene" uid="uid://bcm7onxy8muxt" path="res://Prefabs/player_character.tscn" id="21_f2147"]
 [ext_resource type="PackedScene" uid="uid://ca88a7miy2qp" path="res://Prefabs/napalm_fireball.tscn" id="21_kogvi"]
 [ext_resource type="PackedScene" uid="uid://be1efxlgh5q1t" path="res://Prefabs/target_reticle.tscn" id="23_c85pw"]
-[ext_resource type="PackedScene" uid="uid://b7mctbqlpt01p" path="res://Prefabs/rock_cover.tscn" id="24_bel8q"]
 [ext_resource type="Script" path="res://Scripts/GameManager.gd" id="25_uchh3"]
 [ext_resource type="PackedScene" uid="uid://boviw1pjeubh7" path="res://Prefabs/fire_breath.tscn" id="26_icepm"]
+[ext_resource type="Shader" uid="uid://b6fmowvo0dhga" path="res://Shaders/fresnelTexture.tres" id="27_u5c57"]
+[ext_resource type="AudioStream" uid="uid://duoa6otsaqw6c" path="res://Audio/Roar__001.ogg" id="28_veshm"]
+[ext_resource type="PackedScene" uid="uid://8codf10is3sd" path="res://Prefabs/sound.tscn" id="30_u1tyt"]
+[ext_resource type="AudioStream" uid="uid://ycx16uxwqr46" path="res://Audio/Roar__002.ogg" id="32_vfxth"]
+[ext_resource type="AudioStream" uid="uid://c86rjv2onamhy" path="res://Audio/Roar__003.ogg" id="33_05wj6"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_c24k3"]
-flip_faces = true
 size = Vector2(2, 2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ounir"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e7vxd"]
 render_priority = 0
-shader = ExtResource("2_ixeyo")
-shader_parameter/outline_color = Color(0, 0, 0, 1)
-shader_parameter/distance_falloff = 1.0
-shader_parameter/smoothing_cutoff = 0.1
-shader_parameter/smoothing_max = 0.1
+shader = ExtResource("27_u5c57")
+shader_parameter/Scroll_Speed = 0.1
+shader_parameter/Tiling = Vector2(8.79, 16.3)
+shader_parameter/Offset = 0.0
+shader_parameter/Color = Color(0.297216, 0.317419, 0.618274, 1)
+shader_parameter/Fresnel_Power = 0.505
+shader_parameter/Fresnel_Color = Color(0.219743, 0.178, 0.148651, 1)
+shader_parameter/Black_Is_Alpha = false
+shader_parameter/Texture2DParameter = ExtResource("4_m4sjn")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hy6wd"]
+render_priority = 0
+shader = ExtResource("27_u5c57")
+shader_parameter/Scroll_Speed = 0.0
+shader_parameter/Tiling = Vector2(1, 1)
+shader_parameter/Offset = 0.0
+shader_parameter/Color = Color(0.217032, 0.00854054, 6.01634e-09, 1)
+shader_parameter/Fresnel_Power = 1.445
+shader_parameter/Fresnel_Color = Color(0.667879, 0.0925996, 0, 1)
+shader_parameter/Black_Is_Alpha = false
+shader_parameter/Texture2DParameter = ExtResource("5_gp4oh")
+
+[sub_resource type="Curve" id="Curve_d3nmm"]
+_data = [Vector2(0.011976, 0.026533), 0.0, 0.0, 0, 0, Vector2(0.491018, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ojfwc"]
+curve = SubResource("Curve_d3nmm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_b6m53"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -49.0
+angle_max = 120.0
+angular_velocity_min = -23.01
+linear_accel_min = 2.15
+linear_accel_max = 18.72
+radial_accel_min = 31.48
+radial_accel_max = 31.48
+tangential_accel_min = 27.62
+tangential_accel_max = 27.62
+scale_min = 0.0
+scale_curve = SubResource("CurveTexture_ojfwc")
+turbulence_enabled = true
+turbulence_noise_strength = 6.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_2uwf3"]
+size = Vector2(4, 4)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_wjab8"]
 vertices = PackedVector3Array(7.67819, 0.5, -9.66855, 8.42819, 0.75, -9.66855, 8.92819, 0.5, -10.9186, 8.92819, 0.5, -16.6686, 8.92819, 0.5, -16.6686, 8.17819, 0.5, -17.9186, 4.42819, 0.5, -17.9186, 4.42819, 0.75, -19.6686, -4.07181, 0.75, -19.6686, -4.07181, 0.5, -18.4186, 4.42819, 0.5, -17.9186, -4.82181, 0.5, -17.6686, -6.82181, 0.5, -17.6686, -6.82181, 0.5, -10.6686, -4.82181, 0.5, -17.6686, -6.82181, 0.5, -10.6686, -5.82181, 0.5, -10.1686, -4.07181, 0.5, -18.4186, 6.67819, 0.5, -8.41855, 8.92819, 0.5, -16.6686, 4.42819, 0.5, -17.9186, -4.07181, 0.5, -18.4186, -5.82181, 0.5, -10.1686, -5.32181, 0.5, -8.41855, 6.67819, 0.5, -8.41855, 7.67819, 0.5, -9.66855, 8.92819, 0.5, -16.6686, -12.3218, 0.5, -18.1686, -12.5718, 0.5, -18.9186, -13.8218, 0.5, -18.4186, -13.8218, 0.5, -18.4186, -15.3218, 0.5, -18.6686, -15.8218, 0.5, -18.1686, -15.0718, 0.5, -13.4186, -15.5718, 0.5, -13.1686, -15.3218, 0.5, -11.1686, -11.8218, 0.5, -10.9186, -9.82181, 0.5, -10.9186, -9.57181, 0.5, -10.4186, -6.82181, 0.5, -10.6686, -12.3218, 0.5, -18.1686, -13.8218, 0.5, -18.4186, -15.8218, 0.5, -18.1686, -15.8218, 0.5, -14.9186, -15.0718, 0.5, -14.1686, -15.3218, 0.5, -11.1686, -16.3218, 0.5, -10.4186, -11.8218, 0.5, -10.9186, -8.57181, 0.5, -18.6686, -11.0718, 0.5, -18.6686, -12.3218, 0.5, -18.1686, -6.82181, 0.5, -17.6686, -8.57181, 0.5, -18.6686, -12.3218, 0.5, -18.1686, -15.0718, 0.5, -14.1686, -9.82181, 0.5, -10.9186, -6.82181, 0.5, -10.6686, -15.0718, 0.5, -14.1686, -15.0718, 0.5, -13.4186, -11.8218, 0.5, -10.9186, -9.82181, 0.5, -10.9186, 12.4282, 0.5, -10.9186, 12.9282, 0.5, -10.4186, 13.4282, 0.5, -10.9186, 16.1782, 0.5, -14.6686, 16.6782, 0.5, -14.9186, 16.6782, 0.5, -15.6686, 16.4282, 0.5, -17.4186, 15.6782, 0.5, -16.6686, 12.4282, 0.5, -10.9186, 13.4282, 0.5, -10.9186, 16.1782, 0.5, -11.1686, 16.1782, 0.5, -14.6686, 16.1782, 0.5, -14.6686, 15.6782, 0.5, -16.6686, 10.9282, 0.5, -17.1686, 8.92819, 0.5, -16.6686, 8.92819, 0.5, -10.9186, 12.4282, 0.5, -10.9186, -13.5718, 0.5, -8.66855, -16.5718, 0.5, -8.41855, -13.0718, 0.5, -8.16855, -13.0718, 0.5, -8.16855, -12.8218, 0.5, -7.66855, -11.8218, 0.5, -7.91855, -13.0718, 0.5, -8.16855, -11.8218, 0.5, -7.91855, -13.5718, 0.5, -8.66855, 10.9282, 0.5, -4.66855, 11.4282, 0.5, -5.16855, 10.6782, 0.5, -5.91855, 9.17819, 0.5, -5.91855, 16.4282, 0.5, -7.16855, 15.6782, 0.5, -7.16855, 15.4282, 0.5, -6.66855, 11.1782, 0.5, -6.41855, 10.6782, 0.5, -5.91855, 11.4282, 0.5, -5.16855, 12.6782, 0.5, -5.16855, 12.6782, 0.5, -5.91855, 16.6782, 0.5, -2.41855, 16.4282, 0.5, -7.16855, 15.4282, 0.5, -6.66855, 13.1782, 0.5, -4.66855, 13.1782, 0.5, -3.41855, 16.1782, 0.5, -2.16855, 6.67819, 0.5, -7.41855, 6.67819, 0.5, -8.41855, -5.32181, 0.5, -8.41855, -6.57181, 0.5, -6.66855, 12.6782, 0.5, -5.91855, 12.6782, 0.5, -5.16855, 13.1782, 0.5, -4.66855, 15.4282, 0.5, -6.66855, 13.1782, 0.5, -6.66855, 5.67819, 0.5, 19.0814, 6.67819, 0.5, 18.8314, 7.17819, 0.5, 18.0814, 4.42819, 0.5, 18.5814, -15.5718, 0.5, 14.0814, -14.0718, 0.5, 14.0814, -13.8218, 0.5, 13.5814, -15.8218, 0.5, 12.8314, -13.8218, 0.5, -1.91855, -14.0718, 0.5, -2.66855, -15.5718, 0.5, -2.66855, -15.8218, 0.5, -1.16855, -15.0718, 0.5, -0.418552, -11.8218, 0.5, 14.0814, -11.8218, 0.5, 15.3314, -9.57181, 0.5, 17.8314, -4.32181, 0.5, 18.0814, -0.82181, 0.5, 17.5814, 16.1782, 0.5, -2.16855, 13.1782, 0.5, -3.41855, 12.6782, 0.5, -2.91855, 11.4282, 0.5, 12.8314, 16.1782, 0.5, 11.0814, 16.6782, 0.5, 10.8314, 16.6782, 0.75, 3.83145, 16.1782, 0.5, 3.33145, -11.8218, 0.5, -2.41855, -12.3218, 0.5, -1.91855, -15.3218, 0.5, 2.58145, -16.3218, 0.5, 7.08145, -12.3218, 0.5, 13.5814, -11.8218, 0.5, 14.0814, -9.57181, 0.5, 17.8314, -9.07181, 0.5, 18.8314, -7.57181, 0.5, 18.5814, 2.42819, 0.5, 17.8314, 2.92819, 0.5, 18.8314, 4.42819, 0.5, 18.5814, 7.17819, 0.5, 18.0814, 16.1782, 0.5, 3.33145, 11.1782, 0.5, -2.91855, 6.67819, 0.5, -7.41855, -16.0718, 0.5, 10.5814, -16.3218, 0.5, 12.5814, -15.8218, 0.5, 12.8314, -11.8218, 0.5, 15.3314, -12.5718, 0.5, 15.8314, -12.3218, 0.5, 17.5814, -9.57181, 0.5, 17.8314, -12.5718, 0.5, -5.91855, -12.8218, 0.5, -4.16855, -11.8218, 0.5, -3.66855, -8.82181, 0.5, -6.41855, -9.57181, 0.5, -6.91855, -7.57181, 0.5, 18.5814, -6.82181, 0.5, 19.0814, -5.07181, 0.5, 18.8314, 10.9282, 0.5, 13.3314, 11.4282, 0.5, 12.8314, 16.1782, 0.5, 3.33145, 11.4282, 0.5, 17.5814, 11.4282, 0.5, 15.0814, 10.9282, 0.5, 14.8314, 7.17819, 0.5, 18.0814, 10.1782, 0.5, 18.3314, -15.3218, 0.5, 2.58145, -16.3218, 0.5, 3.33145, -16.0718, 0.5, 5.33145, 9.17819, 0.5, -5.91855, 8.42819, 0.5, -6.91855, 6.67819, 0.5, -7.41855, -15.3218, 0.5, 2.58145, -16.0718, 0.5, 5.33145, -16.3218, 0.5, 7.08145, -13.8218, 0.5, -1.91855, -15.0718, 0.5, -0.418552, -15.0718, 0.5, 0.831448, -16.3218, 0.5, 7.08145, -16.8218, 0.5, 7.33145, -16.5718, 0.5, 10.3314, -16.0718, 0.5, 10.5814, -7.57181, 0.5, 18.5814, -5.07181, 0.5, 18.8314, -4.32181, 0.5, 18.0814, -9.57181, 0.5, 17.8314, 10.9282, 0.5, 13.3314, 16.1782, 0.5, 3.33145, 6.67819, 0.5, -7.41855, -11.8218, 0.5, -2.41855, -11.8218, 0.5, 14.0814, -0.82181, 0.5, 17.5814, 11.4282, 0.5, 12.8314, 12.6782, 0.5, 12.8314, 16.1782, 0.5, 11.0814, -4.32181, 0.5, 18.0814, -1.57181, 0.5, 18.3314, -0.82181, 0.5, 17.5814, -15.8218, 0.5, 12.8314, -13.8218, 0.5, 13.5814, -12.3218, 0.5, 13.5814, -16.3218, 0.5, 7.08145, -16.0718, 0.5, 10.5814, 16.1782, 0.5, -2.16855, 12.6782, 0.5, -2.91855, 11.1782, 0.5, -2.91855, 16.1782, 0.5, 3.33145, 11.1782, 0.5, -2.91855, 10.9282, 0.5, -4.66855, 9.17819, 0.5, -5.91855, 6.67819, 0.5, -7.41855, 12.6782, 0.5, 12.8314, 13.1782, 0.5, 13.8314, 16.1782, 0.5, 13.8314, 16.1782, 0.5, 11.0814, -8.82181, 0.5, -6.41855, -11.8218, 0.5, -3.66855, -11.8218, 0.5, -2.41855, 6.67819, 0.5, -7.41855, -6.57181, 0.5, -6.66855, -12.3218, 0.5, -1.91855, -13.8218, 0.5, -1.91855, -15.0718, 0.5, 0.831448, -15.3218, 0.5, 2.58145, 7.17819, 0.5, 18.0814, 10.9282, 0.5, 14.8314, 10.9282, 0.5, 13.3314, -0.82181, 0.5, 17.5814, 2.42819, 0.5, 17.8314, -15.5718, 0.5, -2.66855, -14.0718, 0.5, -2.66855, -14.0718, 0.5, -3.66855, -16.0718, 0.5, -3.41855, -12.8218, 0.5, -4.16855, -12.5718, 0.5, -5.91855, -13.3218, 0.5, -5.91855, -13.8218, 0.5, -6.66855, -16.8218, 0.5, -6.41855, -16.0718, 0.5, -5.91855, -14.0718, 0.5, -3.66855, -12.8218, 0.5, -4.16855, -13.3218, 0.5, -5.91855, -13.8218, 0.5, -6.66855, -16.0718, 0.5, -5.91855, -16.0718, 0.5, -3.41855, 16.4282, 0.5, 18.8314, 16.6782, 0.75, 17.0814, 16.1782, 0.5, 16.5814, 14.1782, 0.5, 17.8314, 14.6782, 0.5, 18.8314, 11.4282, 0.5, 17.5814, 12.1782, 0.5, 18.0814, 14.1782, 0.5, 17.8314, 12.6782, 0.5, 15.0814, 11.4282, 0.5, 15.0814, 16.1782, 0.5, 13.8314, 13.1782, 0.5, 13.8314, 12.6782, 0.5, 15.0814, 14.1782, 0.5, 17.8314, 16.1782, 0.5, 16.5814, -14.0718, 0.5, 15.3314, -14.0718, 0.5, 14.0814, -15.5718, 0.5, 14.0814, -15.8218, 0.5, 16.3314, -13.5718, 0.5, 18.3314, -12.3218, 0.5, 17.5814, -12.5718, 0.5, 15.8314, -14.0718, 0.5, 15.3314, -15.8218, 0.5, 16.3314, -16.8218, 0.75, 18.3314, -15.8218, 0.5, 16.3314, -16.8218, 0.5, 17.0814, -16.8218, 0.75, 18.3314)
@@ -746,7 +794,7 @@ input_1/auto_advance = false
 input_1/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_vva2l"]
-graph_offset = Vector2(-673.951, 105.164)
+graph_offset = Vector2(-613.389, 58.4499)
 nodes/Ground_FSM/node = SubResource("AnimationNodeStateMachine_k1w10")
 nodes/Ground_FSM/position = Vector2(-380, 400)
 nodes/Stand_FSM/node = SubResource("AnimationNodeStateMachine_br1gm")
@@ -13528,6 +13576,20 @@ tracks/119/keys = {
 "method": &"_summon_whelps_1"
 }]
 }
+tracks/120/type = "method"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("../Sound")
+tracks/120/interp = 1
+tracks/120/loop_wrap = true
+tracks/120/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"playRoar1"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_ptt3i"]
 resource_name = "Ground_Roar"
@@ -14382,6 +14444,20 @@ tracks/119/keys = {
 "method": &"_summon_rocks_1"
 }]
 }
+tracks/120/type = "method"
+tracks/120/imported = false
+tracks/120/enabled = true
+tracks/120/path = NodePath("../Sound")
+tracks/120/interp = 1
+tracks/120/loop_wrap = true
+tracks/120/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"playRoar2"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dmh6q"]
 _data = {
@@ -14416,6 +14492,7 @@ directional_shadow_blend_splits = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("1_cs6o2")
+script = ExtResource("2_aiw78")
 
 [node name="CameraPivot" type="Node3D" parent="."]
 transform = Transform3D(0.707107, 0.122788, 0.696364, 0, 0.984808, -0.173648, -0.707107, 0.122788, 0.696364, 0, 0, 0)
@@ -14430,11 +14507,19 @@ near = 0.33
 far = 160.0
 
 [node name="Outline" type="MeshInstance3D" parent="CameraPivot/Camera3D"]
-transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 10, 0.686127, 0.00676727, -3.68692)
-visible = false
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, -3.8147e-06, 10, 3.00757, -4.79756, -157.453)
 mesh = SubResource("QuadMesh_c24k3")
 skeleton = NodePath("../../..")
-surface_material_override/0 = SubResource("ShaderMaterial_ounir")
+surface_material_override/0 = SubResource("ShaderMaterial_e7vxd")
+
+[node name="Outline2" type="GPUParticles3D" parent="CameraPivot/Camera3D"]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, -3.8147e-06, 10, 0, 0, -99.18)
+material_override = SubResource("ShaderMaterial_hy6wd")
+amount = 80
+explosiveness = 0.17
+randomness = 0.11
+process_material = SubResource("ParticleProcessMaterial_b6m53")
+draw_pass_1 = SubResource("QuadMesh_2uwf3")
 
 [node name="LevelRegion" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_wjab8")
@@ -14674,7 +14759,7 @@ bones/0/name = "Bone"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, -1.16535e-09, -1.45595e-06, -1.40752e-06, 0.25501, -0.966937, 3.72409e-07, 0.966938, 0.255009, -0.152566, 3.1188, -0.894137)
 bones/0/enabled = true
-bones/0/position = Vector3(-0.158735, 2.03523, -0.355831)
+bones/0/position = Vector3(-0.157264, 1.98038, -0.340794)
 bones/0/rotation = Quaternion(0.670484, 0.000877282, -0.001726, 0.741922)
 bones/0/scale = Vector3(1, 1, 0.999998)
 bones/1/name = "Bone.001"
@@ -14710,28 +14795,28 @@ bones/5/parent = 4
 bones/5/rest = Transform3D(1, -5.46157e-07, -9.9836e-08, 5.43024e-07, 0.924653, 0.38081, -1.15668e-07, -0.38081, 0.924653, 4.19095e-08, 0.351113, -2.54251e-07)
 bones/5/enabled = true
 bones/5/position = Vector3(4.19095e-08, 0.351113, -2.54251e-07)
-bones/5/rotation = Quaternion(-0.198441, -0.00019422, -2.70484e-05, 0.980113)
+bones/5/rotation = Quaternion(-0.196199, -9.39629e-05, -1.29427e-05, 0.980564)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/name = "Neck_1"
 bones/6/parent = 5
 bones/6/rest = Transform3D(1, 1.40301e-07, -1.80098e-09, -1.39794e-07, 0.995124, -0.098629, -1.20455e-08, 0.098629, 0.995124, -4.09782e-08, 0.399813, -8.84116e-07)
 bones/6/enabled = true
 bones/6/position = Vector3(-4.09782e-08, 0.399813, -8.84116e-07)
-bones/6/rotation = Quaternion(-0.322695, -0.0156709, -0.00460344, 0.946362)
+bones/6/rotation = Quaternion(-0.262001, -0.0131356, -0.00385871, 0.96497)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/name = "Neck_2"
 bones/7/parent = 6
 bones/7/rest = Transform3D(1, 2.50725e-07, -2.63911e-08, -2.51491e-07, 0.98473, -0.174087, -1.766e-08, 0.174087, 0.98473, 2.04891e-08, 0.296831, 4.5856e-07)
 bones/7/enabled = true
 bones/7/position = Vector3(2.04891e-08, 0.296831, 4.5856e-07)
-bones/7/rotation = Quaternion(-0.00682798, -0.00412216, -0.000618204, 0.999968)
+bones/7/rotation = Quaternion(-0.0193108, -0.00466582, -0.00069972, 0.999802)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/name = "Neck_3"
 bones/8/parent = 7
 bones/8/rest = Transform3D(1, 5.2847e-07, -8.95707e-08, -5.2439e-07, 0.929967, -0.367644, -1.10991e-07, 0.367644, 0.929967, 3.72529e-08, 0.331316, 1.98837e-07)
 bones/8/enabled = true
 bones/8/position = Vector3(3.72529e-08, 0.331316, 1.98837e-07)
-bones/8/rotation = Quaternion(0.17678, -0.000461984, 5.8673e-05, 0.98425)
+bones/8/rotation = Quaternion(0.116535, -0.00313363, 0.000399524, 0.993182)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/name = "Neck_4"
 bones/9/parent = 8
@@ -14808,14 +14893,14 @@ bones/19/parent = 4
 bones/19/rest = Transform3D(0.590806, 0.470814, -0.655196, 0.690363, -0.715276, 0.10853, -0.417549, -0.516443, -0.747622, 0.543082, -0.122459, -0.0936327)
 bones/19/enabled = true
 bones/19/position = Vector3(0.774346, 0.0616757, -0.190876)
-bones/19/rotation = Quaternion(0.85412, 0.0478477, -0.147563, 0.496403)
+bones/19/rotation = Quaternion(0.865948, 0.051963, -0.147299, 0.475119)
 bones/19/scale = Vector3(1.07188, 1.07188, 1.07188)
 bones/20/name = "thigh2.l.001"
 bones/20/parent = 19
 bones/20/rest = Transform3D(0.0852654, -0.336781, -0.937715, 0.88223, 0.462894, -0.0860282, 0.463035, -0.819944, 0.336587, 0, 0.835188, -2.68221e-07)
 bones/20/enabled = true
 bones/20/position = Vector3(0, 0.835188, -2.68221e-07)
-bones/20/rotation = Quaternion(-0.333761, -0.479021, 0.390365, 0.71187)
+bones/20/rotation = Quaternion(-0.363126, -0.471771, 0.415896, 0.68746)
 bones/20/scale = Vector3(1, 1, 1)
 bones/21/name = "thigh2.l.002"
 bones/21/parent = 20
@@ -14857,14 +14942,14 @@ bones/26/parent = 4
 bones/26/rest = Transform3D(0.590807, -0.470816, 0.655194, -0.690363, -0.715276, 0.10853, 0.417547, -0.516442, -0.747624, -0.543083, -0.122459, -0.0936311)
 bones/26/enabled = true
 bones/26/position = Vector3(-0.802792, 0.0339771, -0.195866)
-bones/26/rotation = Quaternion(0.83097, -0.3139, -0.213906, 0.406448)
+bones/26/rotation = Quaternion(0.840486, -0.308138, -0.222509, 0.386166)
 bones/26/scale = Vector3(1.17233, 1.17233, 1.17233)
 bones/27/name = "thigh2.r.001"
 bones/27/parent = 26
 bones/27/rest = Transform3D(0.0852653, 0.336781, 0.937715, -0.882229, 0.462894, -0.0860283, -0.463035, -0.819944, 0.336587, -4.61936e-07, 0.835188, 2.98023e-08)
 bones/27/enabled = true
 bones/27/position = Vector3(-4.61936e-07, 0.835188, 2.98023e-08)
-bones/27/rotation = Quaternion(-0.486984, 0.642318, -0.206423, 0.554675)
+bones/27/rotation = Quaternion(-0.526441, 0.630324, -0.201818, 0.533687)
 bones/27/scale = Vector3(0.872913, 0.872913, 0.872913)
 bones/28/name = "thigh2.r.002"
 bones/28/parent = 27
@@ -15123,21 +15208,21 @@ bones/64/parent = 63
 bones/64/rest = Transform3D(0.966504, -0.205285, 0.154042, -0.00265141, -0.60815, -0.793818, 0.256639, 0.766819, -0.588323, -4.84288e-08, 1.21719, -5.21541e-08)
 bones/64/enabled = true
 bones/64/position = Vector3(-4.84288e-08, 1.21719, -5.21541e-08)
-bones/64/rotation = Quaternion(0.569104, -0.00418682, -0.00607271, 0.822232)
+bones/64/rotation = Quaternion(0.590501, 0.00475439, -0.0157928, 0.806868)
 bones/64/scale = Vector3(1.41819, 1.41819, 1.41819)
 bones/65/name = "calf.l"
 bones/65/parent = 64
 bones/65/rest = Transform3D(0.963033, -0.0407627, 0.26628, -0.247789, -0.521813, 0.81628, 0.105674, -0.852086, -0.512624, 2.98023e-08, 0.987818, -2.33296e-07)
 bones/65/enabled = true
 bones/65/position = Vector3(2.98023e-08, 0.987818, -2.33296e-07)
-bones/65/rotation = Quaternion(0.881552, -0.268385, 0.0435872, -0.385921)
+bones/65/rotation = Quaternion(0.885891, -0.264008, 0.0447393, -0.378808)
 bones/65/scale = Vector3(1, 1, 1)
 bones/66/name = "foot.l"
 bones/66/parent = 65
 bones/66/rest = Transform3D(0.976968, 0.151649, -0.150118, 0.000495642, 0.701894, 0.712281, 0.213384, -0.695951, 0.685653, 4.56348e-08, 1.05227, 5.58794e-08)
 bones/66/enabled = true
 bones/66/position = Vector3(4.56348e-08, 1.05227, 5.58794e-08)
-bones/66/rotation = Quaternion(-0.408633, -0.448573, -0.25755, 0.751977)
+bones/66/rotation = Quaternion(-0.438829, -0.443885, -0.259477, 0.736931)
 bones/66/scale = Vector3(1, 1, 1)
 bones/67/name = "toe.l"
 bones/67/parent = 66
@@ -15151,7 +15236,7 @@ bones/68/parent = 65
 bones/68/rest = Transform3D(0.520258, -0.737702, -0.430264, 0.851786, 0.48456, 0.199151, 0.0615747, -0.470103, 0.880461, 4.56348e-08, 1.05227, 5.58794e-08)
 bones/68/enabled = true
 bones/68/position = Vector3(4.56348e-08, 1.05227, 5.58794e-08)
-bones/68/rotation = Quaternion(-0.357442, -0.797378, 0.305025, 0.378659)
+bones/68/rotation = Quaternion(-0.382802, -0.779889, 0.31968, 0.378207)
 bones/68/scale = Vector3(1, 1, 1)
 bones/69/name = "thigh.r"
 bones/69/parent = 0
@@ -15165,21 +15250,21 @@ bones/70/parent = 69
 bones/70/rest = Transform3D(0.966504, 0.205285, -0.154042, 0.00265144, -0.60815, -0.793818, -0.256639, 0.766819, -0.588323, 4.65661e-08, 1.21719, 1.2666e-07)
 bones/70/enabled = true
 bones/70/position = Vector3(4.65661e-08, 1.21719, 1.2666e-07)
-bones/70/rotation = Quaternion(0.586205, -0.0556662, -0.0669713, 0.805469)
+bones/70/rotation = Quaternion(0.608874, -0.0602362, -0.0596818, 0.788722)
 bones/70/scale = Vector3(1.36206, 1.36206, 1.36206)
 bones/71/name = "calf.r"
 bones/71/parent = 70
 bones/71/rest = Transform3D(0.963033, 0.0407627, -0.26628, 0.247789, -0.521813, 0.816279, -0.105675, -0.852086, -0.512624, 2.98023e-08, 0.987818, -3.89293e-07)
 bones/71/enabled = true
 bones/71/position = Vector3(2.98023e-08, 0.987818, -3.89293e-07)
-bones/71/rotation = Quaternion(0.884642, 0.0298374, -0.0279407, -0.464476)
+bones/71/rotation = Quaternion(0.885857, 0.0293249, -0.0276672, -0.462203)
 bones/71/scale = Vector3(1, 1, 1)
 bones/72/name = "foot.r"
 bones/72/parent = 71
 bones/72/rest = Transform3D(0.976968, -0.151649, 0.150123, -0.000499293, 0.701895, 0.712281, -0.213387, -0.69595, 0.685653, -1.00234e-07, 1.05227, -3.1665e-08)
 bones/72/enabled = true
 bones/72/position = Vector3(-1.00234e-07, 1.05227, -3.1665e-08)
-bones/72/rotation = Quaternion(-0.435937, 0.185884, 0.0320819, 0.879987)
+bones/72/rotation = Quaternion(-0.465709, 0.189508, 0.0332483, 0.863769)
 bones/72/scale = Vector3(1, 1, 1)
 bones/73/name = "toe.r"
 bones/73/parent = 72
@@ -15193,123 +15278,123 @@ bones/74/parent = 71
 bones/74/rest = Transform3D(0.520258, 0.737702, 0.430265, -0.851787, 0.48456, 0.19915, -0.0615755, -0.470103, 0.880461, -1.00234e-07, 1.05227, -3.1665e-08)
 bones/74/enabled = true
 bones/74/position = Vector3(-1.00234e-07, 1.05227, -3.1665e-08)
-bones/74/rotation = Quaternion(-0.459018, -0.0120624, -0.372454, 0.806495)
+bones/74/rotation = Quaternion(-0.487579, -0.0222905, -0.364758, 0.792919)
 bones/74/scale = Vector3(1, 1, 1)
 bones/75/name = "TailRoot"
 bones/75/parent = -1
 bones/75/rest = Transform3D(1, 2.60133e-09, 1.12396e-09, 1.12396e-09, -0.7282, 0.685365, 2.60133e-09, -0.685365, -0.7282, -0.152566, 3.1188, -0.894137)
 bones/75/enabled = true
 bones/75/position = Vector3(-0.122384, 1.99306, -0.585528)
-bones/75/rotation = Quaternion(0.929772, 0.00315817, 0.00327824, -0.368108)
+bones/75/rotation = Quaternion(0.935446, 0.00252743, 0.00320209, -0.353447)
 bones/75/scale = Vector3(1, 1, 1)
 bones/76/name = "Bone.007"
 bones/76/parent = 75
 bones/76/rest = Transform3D(1, -3.78385e-10, 2.35139e-07, -1.00961e-07, 0.902438, 0.43082, -2.12361e-07, -0.43082, 0.902438, -1.95578e-08, 0.356298, 2.08267e-07)
 bones/76/enabled = true
 bones/76/position = Vector3(-1.95578e-08, 0.356298, 2.08267e-07)
-bones/76/rotation = Quaternion(-0.262783, 0.00488109, -0.00278688, 0.964839)
+bones/76/rotation = Quaternion(-0.269868, 0.00497483, -0.00245549, 0.962881)
 bones/76/scale = Vector3(1, 1, 1)
 bones/77/name = "Bone.008"
 bones/77/parent = 76
 bones/77/rest = Transform3D(1, -5.48599e-08, 1.51393e-08, 5.68988e-08, 0.969185, -0.246335, -1.15885e-09, 0.246335, 0.969185, -1.67638e-08, 0.400612, 1.94297e-07)
 bones/77/enabled = true
 bones/77/position = Vector3(-1.67638e-08, 0.400612, 1.94297e-07)
-bones/77/rotation = Quaternion(0.101891, 0.00523015, -0.00158062, 0.994781)
+bones/77/rotation = Quaternion(0.105755, 0.00524756, -0.00152911, 0.994377)
 bones/77/scale = Vector3(1, 1, 1)
 bones/78/name = "Bone.009"
 bones/78/parent = 77
 bones/78/rest = Transform3D(1, -1.66833e-07, 5.66211e-08, 1.61291e-07, 0.737625, -0.67521, 7.0882e-08, 0.675211, 0.737625, 2.79397e-08, 0.287965, -4.3778e-07)
 bones/78/enabled = true
 bones/78/position = Vector3(2.79397e-08, 0.287965, -4.3778e-07)
-bones/78/rotation = Quaternion(0.354877, 0.00396348, -0.00347526, 0.934898)
+bones/78/rotation = Quaternion(0.364962, 0.00394028, -0.00359755, 0.931007)
 bones/78/scale = Vector3(1, 1, 1)
 bones/79/name = "Bone.010"
 bones/79/parent = 78
 bones/79/rest = Transform3D(1, -1.80035e-07, 4.93131e-08, 1.76399e-07, 0.825013, -0.565114, 6.10565e-08, 0.565114, 0.825013, 2.98023e-08, 0.28512, -4.23286e-07)
 bones/79/enabled = true
 bones/79/position = Vector3(2.98023e-08, 0.28512, -4.23286e-07)
-bones/79/rotation = Quaternion(0.29386, 0.000951536, -0.00470107, 0.955836)
+bones/79/rotation = Quaternion(0.307481, 0.000796989, -0.0049253, 0.951541)
 bones/79/scale = Vector3(1, 1, 1)
 bones/80/name = "Bone.011"
 bones/80/parent = 79
 bones/80/rest = Transform3D(1, -6.41572e-08, -4.7492e-09, 5.55177e-08, 0.897921, -0.440158, 3.25037e-08, 0.440158, 0.897921, -2.98023e-08, 0.30648, 3.43192e-07)
 bones/80/enabled = true
 bones/80/position = Vector3(-2.98023e-08, 0.30648, 3.43192e-07)
-bones/80/rotation = Quaternion(0.222581, -0.00155493, -0.00393235, 0.974905)
+bones/80/rotation = Quaternion(0.232891, -0.0018316, -0.00414158, 0.972492)
 bones/80/scale = Vector3(1, 1, 1)
 bones/81/name = "Bone.012"
 bones/81/parent = 80
 bones/81/rest = Transform3D(1, -3.78282e-08, 1.02236e-08, 3.90059e-08, 0.985887, -0.167415, -3.74628e-09, 0.167415, 0.985887, 3.72529e-09, 0.280591, -2.22586e-07)
 bones/81/enabled = true
 bones/81/position = Vector3(3.72529e-09, 0.280591, -2.22586e-07)
-bones/81/rotation = Quaternion(0.0730463, -0.00271599, -0.00268455, 0.997321)
+bones/81/rotation = Quaternion(0.0769121, -0.00304079, -0.00284672, 0.997029)
 bones/81/scale = Vector3(1, 1, 1)
 bones/82/name = "Bone.013"
 bones/82/parent = 81
 bones/82/rest = Transform3D(1, 2.73992e-08, 2.86905e-09, -2.75489e-08, 0.994275, 0.106854, 7.50823e-11, -0.106854, 0.994275, 1.86265e-08, 0.290082, -4.23752e-08)
 bones/82/enabled = true
 bones/82/position = Vector3(1.86265e-08, 0.290082, -4.23752e-08)
-bones/82/rotation = Quaternion(-0.0752773, -0.0028904, -0.00206254, 0.997156)
+bones/82/rotation = Quaternion(-0.0781869, -0.00316865, -0.00221554, 0.996931)
 bones/82/scale = Vector3(1, 1, 1)
 bones/83/name = "Bone.014"
 bones/83/parent = 82
 bones/83/rest = Transform3D(1, 1.379e-07, 4.58389e-08, -1.39634e-07, 0.824449, 0.565936, 4.0251e-08, -0.565936, 0.824449, 3.72529e-08, 0.264897, -1.49943e-07)
 bones/83/enabled = true
 bones/83/position = Vector3(3.72529e-08, 0.264897, -1.49943e-07)
-bones/83/rotation = Quaternion(-0.323837, -0.00207046, -0.00241463, 0.946108)
+bones/83/rotation = Quaternion(-0.333287, -0.00231982, -0.00272017, 0.942819)
 bones/83/scale = Vector3(1, 1, 1)
 bones/84/name = "Bone.015"
 bones/84/parent = 83
 bones/84/rest = Transform3D(1, 1.03765e-07, 1.81295e-08, -1.01824e-07, 0.908148, 0.41865, 2.69771e-08, -0.41865, 0.908148, -1.86265e-08, 0.283172, -1.11246e-06)
 bones/84/enabled = true
 bones/84/position = Vector3(-1.86265e-08, 0.283172, -1.11246e-06)
-bones/84/rotation = Quaternion(-0.243666, -0.000667726, -0.00262267, 0.969855)
+bones/84/rotation = Quaternion(-0.254514, -0.000722605, -0.00296528, 0.967064)
 bones/84/scale = Vector3(1, 1, 1)
 bones/85/name = "Bone.016"
 bones/85/parent = 84
 bones/85/rest = Transform3D(1, 1.21909e-07, 3.75103e-08, -1.23727e-07, 0.855683, 0.5175, 3.0991e-08, -0.5175, 0.855683, 5.96046e-08, 0.287358, 1.18278e-06)
 bones/85/enabled = true
 bones/85/position = Vector3(5.96046e-08, 0.287358, 1.18278e-06)
-bones/85/rotation = Quaternion(-0.291088, 0.000531962, -0.00204773, 0.956694)
+bones/85/rotation = Quaternion(-0.300519, 0.000650309, -0.00235084, 0.953773)
 bones/85/scale = Vector3(1, 1, 1)
 bones/86/name = "Bone.017"
 bones/86/parent = 85
 bones/86/rest = Transform3D(1, 4.61956e-08, 3.13776e-09, -4.60053e-08, 0.983649, 0.180097, 5.23323e-09, -0.180097, 0.983649, 7.45058e-09, 0.29722, -1.75321e-07)
 bones/86/enabled = true
 bones/86/position = Vector3(7.45058e-09, 0.29722, -1.75321e-07)
-bones/86/rotation = Quaternion(-0.10247, 0.00125401, -0.00117753, 0.994735)
+bones/86/rotation = Quaternion(-0.104588, 0.00140523, -0.00129554, 0.994514)
 bones/86/scale = Vector3(1, 1, 1)
 bones/87/name = "Bone.018"
 bones/87/parent = 86
 bones/87/rest = Transform3D(1, -1.20423e-07, 3.35363e-08, 1.21255e-07, 0.869207, -0.494448, 3.03931e-08, 0.494448, 0.869207, -5.21541e-08, 0.299172, 4.38711e-07)
 bones/87/enabled = true
 bones/87/position = Vector3(-5.21541e-08, 0.299172, 4.38711e-07)
-bones/87/rotation = Quaternion(0.25835, 0.00114647, -0.000749371, 0.96605)
+bones/87/rotation = Quaternion(0.262733, 0.00133898, -0.000864948, 0.964867)
 bones/87/scale = Vector3(1, 1, 1)
 bones/88/name = "Bone.019"
 bones/88/parent = 87
 bones/88/rest = Transform3D(1, -1.69187e-07, 6.16646e-08, 1.66089e-07, 0.734249, -0.67888, 6.95809e-08, 0.67888, 0.734249, -2.23517e-08, 0.198408, 2.86382e-07)
 bones/88/enabled = true
 bones/88/position = Vector3(-2.23517e-08, 0.198408, 2.86382e-07)
-bones/88/rotation = Quaternion(0.372528, 0.000607704, -0.000916244, 0.92802)
+bones/88/rotation = Quaternion(0.379427, 0.000714764, -0.0010733, 0.925221)
 bones/88/scale = Vector3(1, 1, 1)
 bones/89/name = "Bone.020"
 bones/89/parent = 88
 bones/89/rest = Transform3D(1, -8.2201e-08, 2.25424e-08, 8.49714e-08, 0.940581, -0.339569, 6.70994e-09, 0.339569, 0.940581, -7.45058e-09, 0.243836, 4.33996e-07)
 bones/89/enabled = true
 bones/89/position = Vector3(-7.45058e-09, 0.243836, 4.33996e-07)
-bones/89/rotation = Quaternion(0.180093, 0.000114724, -0.000628447, 0.983649)
+bones/89/rotation = Quaternion(0.184796, 0.0001324, -0.000723314, 0.982777)
 bones/89/scale = Vector3(1, 1, 1)
 bones/90/name = "IK"
 bones/90/parent = -1
 bones/90/rest = Transform3D(1, -1.01132e-10, 2.45007e-07, -1.91255e-07, 0.624695, 0.780869, -1.53133e-07, -0.780869, 0.624695, 0.0234457, 2.81308, -4.35158)
 bones/90/enabled = true
-bones/90/position = Vector3(0.090828, 0.770194, -3.65339)
+bones/90/position = Vector3(0.0926944, 0.769801, -3.56744)
 bones/90/rotation = Quaternion(-0.433189, 1.10435e-07, -5.30215e-08, 0.901303)
 bones/90/scale = Vector3(1, 1, 1)
 
 [node name="CastPoints" type="BoneAttachment3D" parent="dragon_new/Armature/Skeleton3D"]
-transform = Transform3D(0.998753, -0.0499217, -0.000936681, -0.00247347, -0.0307309, -0.999523, 0.0498692, 0.99828, -0.0308166, -0.237876, 3.27244, 2.71987)
+transform = Transform3D(0.998726, -0.0504383, -0.00128994, -0.00207357, -0.0154871, -0.999876, 0.0504121, 0.998607, -0.0155723, -0.237782, 3.21111, 2.80144)
 bone_name = "Neck_end"
 bone_idx = 11
 
@@ -15322,7 +15407,7 @@ transform = Transform3D(0.25, 0, -2.03727e-09, 0, 0.25, 1.16415e-09, -8.61473e-0
 mesh = SubResource("PrismMesh_m8tlb")
 
 [node name="Cube_007" type="BoneAttachment3D" parent="dragon_new/Armature/Skeleton3D"]
-transform = Transform3D(-0.0227777, 0.0140181, 0.00495101, -0.0145464, -0.0191445, -0.0127174, 0.00306944, 0.0132975, -0.0235287, -0.136234, 2.89998, 3.75524)
+transform = Transform3D(-0.0227847, 0.0140043, 0.00495823, -0.0144897, -0.0189446, -0.0130765, 0.00327924, 0.0135951, -0.0233295, -0.136802, 2.85444, 3.84243)
 bone_name = "Cube.007"
 bone_idx = 14
 
@@ -15331,7 +15416,7 @@ mesh = SubResource("ArrayMesh_4wrpf")
 skeleton = NodePath("")
 
 [node name="Cube_039" type="BoneAttachment3D" parent="dragon_new/Armature/Skeleton3D"]
-transform = Transform3D(0.0225107, -0.000756342, -9.82815e-05, 0.000129176, 0.000920353, 0.0225045, 0.000751679, 0.0224922, -0.000924151, -0.117066, 3.04473, 3.72053)
+transform = Transform3D(0.0225103, -0.000767385, -8.9509e-05, 0.000132491, 0.00126349, 0.0224878, 0.000761139, 0.0224751, -0.00126726, -0.117563, 2.99865, 3.80552)
 bone_name = "Cube.039"
 bone_idx = 17
 
@@ -15340,7 +15425,7 @@ mesh = SubResource("ArrayMesh_tyrlr")
 skeleton = NodePath("")
 
 [node name="Eye" type="BoneAttachment3D" parent="dragon_new/Armature/Skeleton3D"]
-transform = Transform3D(0.0472182, 0.00136622, -0.00218898, -0.000104747, 0.0410981, 0.0233911, 0.00257823, -0.0233516, 0.0410398, -0.0274241, 3.30183, 3.48737)
+transform = Transform3D(0.0472168, 0.00139321, -0.00220112, -8.24789e-05, 0.0407367, 0.024015, 0.00260368, -0.0239748, 0.0406772, -0.0277082, 3.25212, 3.56851)
 bone_name = "Eye"
 bone_idx = 18
 
@@ -15369,15 +15454,40 @@ libraries = {
 [node name="GameManager" type="Node" parent="."]
 script = ExtResource("25_uchh3")
 
-[node name="Whelp" parent="." instance=ExtResource("20_7ecs3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.41264, 0, -3.50067)
-
 [node name="PlayerCharacter" parent="." instance=ExtResource("21_f2147")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.11077, 0, 11.3804)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2129, 0.290466, 10.9295)
 
-[node name="Rock_Cover" parent="." instance=ExtResource("24_bel8q")]
-transform = Transform3D(1, 0, -1.15849e-14, 0, 1, 0, 1.15849e-14, 0, 1, -6.82489, 0, 4.82235)
+[node name="Sound" parent="." instance=ExtResource("30_u1tyt")]
 
-[node name="Rock_Cover2" parent="." node_paths=PackedStringArray("DamageArea") instance=ExtResource("24_bel8q")]
-transform = Transform3D(1, 0, -1.15849e-14, 0, 1, 0, 1.15849e-14, 0, 1, 9.42907, 0, 4.82235)
-DamageArea = NodePath("../Rock_Cover/Area3D")
+[node name="BG_music" parent="Sound" index="0"]
+volume_db = -12.44
+
+[node name="Roar1" parent="Sound" index="5"]
+stream = ExtResource("28_veshm")
+volume_db = -5.928
+pitch_scale = 1.0
+
+[node name="Roar2" parent="Sound" index="6"]
+stream = ExtResource("32_vfxth")
+volume_db = -5.928
+pitch_scale = 1.0
+
+[node name="Roar3" parent="Sound" index="7"]
+stream = ExtResource("33_05wj6")
+volume_db = -5.928
+pitch_scale = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+visible = false
+follow_viewport_enabled = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+visible = false
+offset_right = 1149.0
+offset_bottom = 657.0
+size_flags_stretch_ratio = 0.0
+texture = ExtResource("3_bdb4s")
+stretch_mode = 1
+
+[editable path="Sound"]

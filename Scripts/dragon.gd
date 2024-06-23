@@ -23,7 +23,7 @@ var animationQueue: Array = []
 var currentState: State
 var maxHealth: float = 200
 var currentHealth: float = 200
-var transitionTime: float = 1
+var transitionTime: float = 0.5
 var Ground_FSM: AnimationNodeStateMachinePlayback
 var Stand_FSM: AnimationNodeStateMachinePlayback
 

@@ -23,11 +23,11 @@ func _physics_process(delta):
 					return
 
 			hit_enemies.append(collider)
-			print("Attacked %s" % collider.name)
 			if collider is RigidBody3D:
 				var rigidbody = collider as RigidBody3D
 				var direction = rigidbody.global_position - global_position
 				rigidbody.apply_impulse(direction * knockback)
+				Sound.Hit1.playing = true
 				collider.take_damage(1)
 
 	for i in get_slide_collision_count():

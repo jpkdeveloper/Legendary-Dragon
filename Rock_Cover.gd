@@ -8,6 +8,7 @@ extends "res://Scripts/Projectile.gd"
 var hasHitTerrain: bool = false
 
 func _ready():
+	Sound.Shoot.playing = true
 	await get_tree().create_timer(TimeLimit).timeout
 	GameManager.clear_cover_rock(self)
 	return
@@ -40,7 +41,8 @@ func _on_collision(collider):
 	var collisionLayer = collider.get_collision_layer()
 	var collisionLayerName = GameManager.get_layer(collisionLayer)
 
-	if collisionLayerName == "Terrain":
+	if collisionLayerName == "Terrain" && !hasHitTerrain:
+		Sound.Hit2.playing = true
 		hasHitTerrain = true
 
 func destroy_rock():

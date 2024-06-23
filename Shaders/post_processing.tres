@@ -1,11 +1,12 @@
 [gd_resource type="Environment" format=3 uid="uid://bckojtyky0xlo"]
 
 [resource]
-background_mode = 1
-background_color = Color(0.701731, 0.638867, 0.62376, 1)
-background_energy_multiplier = 0.5
-ambient_light_color = Color(0.45198, 0.294152, 0.313077, 1)
-ambient_light_energy = 1.6
+background_color = Color(0.112912, 0.131517, 0.11951, 1)
+background_energy_multiplier = 0.72
+background_canvas_max_layer = -1
+ambient_light_source = 2
+ambient_light_color = Color(0.172981, 0.15165, 0.121332, 1)
+ambient_light_energy = 5.08
 tonemap_mode = 2
 tonemap_exposure = 0.9
 tonemap_white = 0.3

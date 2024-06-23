@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bl82jb4lypymi"
+path="res://.godot/imported/Boss Battle 4 V1.mp3-e312e2e0f9e87db91f0324594a09552c.mp3str"
+
+[deps]
+
+source_file="res://Audio/Boss Battle 4 V1.mp3"
+dest_files=["res://.godot/imported/Boss Battle 4 V1.mp3-e312e2e0f9e87db91f0324594a09552c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
