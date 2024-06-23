@@ -3,6 +3,7 @@ extends CharacterBody3D
 const SPEED = 5.0
 
 @export var knight_attack_animation: String = "1H_Attack_Horizontal"
+@export var knight_attack_particle_prefab: PackedScene
 @export var knight_base_attack_speed: float = 0.75
 @export var knight_base_dash_cooldown: float = 2.0
 @export var knight_base_dash_velocity: float = 50.0
@@ -106,3 +107,11 @@ func _physics_process(delta):
 				var direction = rigidbody.global_position - global_position
 				rigidbody.apply_impulse(direction * knight_base_attack_knockback)
 				print("Attacked %s" % rigidbody.name)
+
+		var attack_particle = knight_attack_particle_prefab.instantiate()
+		get_tree().root.get_child(0).add_child(attack_particle)
+		attack_particle.global_position = global_position
+
+		#godot forward is actually -Z but my particle uvs are reversed
+		attack_particle.look_at(attack_particle.global_position - mouse_dir, Vector3.UP)
+		print(attack_particle.global_rotation_degrees)

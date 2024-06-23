@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var particleSystem: GPUParticles3D
+@onready var particleSystem := $GPUParticles3D as GPUParticles3D
 
 func _ready():
 	particleSystem.emitting = true

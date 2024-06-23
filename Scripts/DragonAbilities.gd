@@ -1,6 +1,7 @@
 extends Node
 
-@export var dragon_cast_point: Node3D
+@export var dragon_napalm_cast_point: Node3D
+@export var dragon_firebreath_cast_point: Node3D
 
 @export var target_reticle_prefab: PackedScene
 @export var fireball_prefab: PackedScene
@@ -25,7 +26,7 @@ func _napalm_fireball_ability():
 	var fireball_napalm = fireball_napalm_prefab.instantiate()
 	get_tree().root.get_child(0).add_child(fireball_napalm)
 
-	fireball_napalm.change_pos(dragon_cast_point.global_transform.origin)
+	fireball_napalm.change_pos(dragon_napalm_cast_point.global_transform.origin)
 	fireball_napalm.change_velocity(Vector3(0,1,0.5), 20)
 
 	await get_tree().create_timer(2.0).timeout
@@ -43,7 +44,8 @@ func _napalm_fireball_ability():
 func _firebreath_ability():
 	var firebreath_instance = firebreath_prefab.instantiate()
 	get_tree().root.get_child(0).add_child(firebreath_instance)
-	firebreath_instance.change_pos(dragon_cast_point.global_transform.origin)
-	var worldDir = dragon_cast_point.to_global(Vector3(0,1,0).normalized())
+	firebreath_instance.change_pos(dragon_firebreath_cast_point.global_transform.origin)
+	var worldDir = dragon_firebreath_cast_point.to_global(Vector3(0,1,0).normalized())
 	var localDir = firebreath_instance.to_local(worldDir).normalized()
+	localDir = Vector3(localDir.x, 0, localDir.z)
 	firebreath_instance.change_velocity(localDir, 5)

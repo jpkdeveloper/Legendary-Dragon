@@ -1,10 +1,10 @@
 extends RigidBody3D
 
-@export var movement_speed: float = 4.0
+@export var movement_speed: float = 5.0
 @export var rotation_speed: float = 0.1
 @export var attack_range: float = 2.5
-@export var attack_delay_seconds: float = 2.5
-@export var attack_time_seconds: float = 1.0
+@export var attack_delay_seconds: float = 1.5
+@export var attack_time_seconds: float = 0.6
 
 @onready var player = $/root/Level/PlayerCharacter
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
