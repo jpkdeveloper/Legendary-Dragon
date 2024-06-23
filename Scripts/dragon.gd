@@ -18,11 +18,16 @@ var groundPatterns: Array = [
 	["Ground_UpwardFireball", "Ground_Roar_Summon", "Ground_UpwardFireball", "Ground_UpwardFireball"],
 ]
 
+var standPatterns: Array = [
+	["Stand_Roar_Summon", "Stand_Roar_Rocks", "Stand_Gust"],
+	["Stand_Fireball", "Stand_Fireball", "Stand_Gust"],
+	["Stand_Roar_Summon", "Stand_Gust", "Stand_Roar_Rocks"],
+]
+
 var animationQueue: Array = []
 
 var currentState: State
-var maxHealth: float = 200
-var currentHealth: float = 200
+var currentHealth: int = 40
 var transitionTime: float = 0.5
 var Ground_FSM: AnimationNodeStateMachinePlayback
 var Stand_FSM: AnimationNodeStateMachinePlayback
@@ -44,8 +49,13 @@ func _process(delta):
 		return
 
 	if animationQueue != null && animationQueue.size() > 0:
-		Ground_FSM.travel(animationQueue[0])
-		var time = Ground_FSM.get_current_length()
+		var time
+		if currentState != State.Stand:
+			Ground_FSM.travel(animationQueue[0])
+			time = Ground_FSM.get_current_length()
+		else:
+			Stand_FSM.travel(animationQueue[0])
+			time = Stand_FSM.get_current_length()
 		animationQueue.pop_front()
 		animation_time_remaining = time + transitionTime
 		return
@@ -54,19 +64,18 @@ func _process(delta):
 		var randomIndex = randi() % groundPatterns.size()
 		var selectedPattern = groundPatterns[randomIndex]
 		animationQueue = groundPatterns[randomIndex].duplicate()
+	else:
+		var randomIndex = randi() % standPatterns.size()
+		var selectedPattern = standPatterns[randomIndex]
+		animationQueue = standPatterns[randomIndex].duplicate()
 	pass
 
-func dealDamage(damage: float):
-	currentHealth =- damage
-	if(currentHealth <= 0):
-		die()
-
-func deal_damage():
-	currentHealth =- 1
-	if currentState != State.Stand && currentHealth < maxHealth / 2:
-		currentState = State.Stand
+func take_damage(damage: int):
+	currentHealth = currentHealth - damage
+	if currentState != State.Stand && currentHealth <= 30:
 		dragon_animation_tree.set("parameters/Transition/transition_request", "StandState")
 		animationQueue.clear()
+		currentState = State.Stand
 	if(currentHealth <= 0):
 		die()
 

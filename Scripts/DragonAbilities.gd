@@ -3,7 +3,7 @@ extends Node
 @export var gust_direction = Vector3(0, 0, 1)
 @export var gust_time_secs = 3.0
 @export var gust_magnitude_min = 2.0
-@export var gust_magnitude_max = 35.0
+@export var gust_magnitude_max = 10.0
 
 @export var dragon_napalm_cast_point: Node3D
 @export var dragon_firebreath_cast_point: Node3D
@@ -87,6 +87,22 @@ func _summon_whelps_1():
 	var whelp_height = Vector3(0, 40, 0)
 	whelp_summon1.global_transform.origin = whelp_summonPoint1.global_position + whelp_height
 	whelp_summon2.global_transform.origin = whelp_summonPoint2.global_position + whelp_height
+
+func _summon_whelps_2():
+	var whelp_summon1 = whelp_summon_prefab.instantiate()
+	var whelp_summon2 = whelp_summon_prefab.instantiate()
+	var whelp_summon3 = whelp_summon_prefab.instantiate()
+	var whelp_summon4 = whelp_summon_prefab.instantiate()
+	get_tree().root.get_child(0).add_child(whelp_summon1)
+	get_tree().root.get_child(0).add_child(whelp_summon2)
+	get_tree().root.get_child(0).add_child(whelp_summon3)
+	get_tree().root.get_child(0).add_child(whelp_summon4)
+
+	var whelp_height = Vector3(0, 40, 0)
+	whelp_summon1.global_transform.origin = whelp_summonPoint1.global_position + whelp_height
+	whelp_summon2.global_transform.origin = whelp_summonPoint2.global_position + whelp_height
+	whelp_summon3.global_transform.origin = whelp_summonPoint3.global_position + whelp_height
+	whelp_summon4.global_transform.origin = whelp_summonPoint4.global_position + whelp_height
 
 func _wing_gust():
 	gust_magnitude_change_per_second = (gust_magnitude_max - gust_magnitude_min) / gust_time_secs

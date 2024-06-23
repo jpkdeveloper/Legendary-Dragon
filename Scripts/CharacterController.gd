@@ -4,7 +4,7 @@ const SPEED = 5.0
 
 @export var knight_attack_animation: String = "1H_Attack_Horizontal"
 @export var knight_attack_particle_prefab: PackedScene
-@export var health: int = 5
+@export var damage_taken: int = 0
 @export var knight_damage: int = 10
 @export var knight_base_attack_speed: float = 0.5
 @export var knight_attack_particle_speed: float = 20
@@ -32,12 +32,9 @@ var dashing = false
 func take_damage():
 	if(invincibility_timer > 0):
 		return
-	health -= 1
+	damage_taken += 1
 	Sound.Hit1.playing = true
 	invincibility_timer = knight_invincibility_time
-	if(health <= 0):
-		#die
-		pass
 
 func set_knockback(direction: Vector3, magnitude: float):
 	knockback = direction.normalized() * magnitude
