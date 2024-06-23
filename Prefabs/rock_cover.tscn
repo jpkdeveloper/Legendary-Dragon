@@ -1,6 +1,6 @@
 [gd_scene load_steps=15 format=3 uid="uid://b7mctbqlpt01p"]
 
-[ext_resource type="Script" path="res://Scenes/Rock_Cover.gd" id="1_8apon"]
+[ext_resource type="Script" path="res://Rock_Cover.gd" id="1_8apon"]
 [ext_resource type="Texture2D" uid="uid://dabasnisukuin" path="res://KayKit_DungeonRemastered_1.1_FREE/Assets/gltf/dungeon_texture.png" id="2_bchb4"]
 [ext_resource type="Texture2D" uid="uid://jfrw0k848ldp" path="res://Textures/Cave Wall/7/7_diffuseOriginal.bmp" id="3_ul4yo"]
 [ext_resource type="Texture2D" uid="uid://djlxtldavy3k5" path="res://Textures/Cave Wall/7/7_metallic.bmp" id="4_73bv2"]

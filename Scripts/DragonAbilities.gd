@@ -75,3 +75,6 @@ func _summon_whelps_1():
 	await get_tree().create_timer(6.0).timeout
 	target_reticle.queue_free()
 	pass
+
+func _wing_gust():
+	pass
