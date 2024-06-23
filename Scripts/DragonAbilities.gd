@@ -5,7 +5,7 @@ const ROCK_COVER_LAYER_MASK = 1 << 2
 @export var gust_direction = Vector3(0, 0, 1)
 @export var gust_time_secs = 3.0
 @export var gust_magnitude_min = 2.0
-@export var gust_magnitude_max = 10.0
+@export var gust_magnitude_max = 20
 
 @export var dragon_napalm_cast_point: Node3D
 @export var dragon_firebreath_cast_point: Node3D
