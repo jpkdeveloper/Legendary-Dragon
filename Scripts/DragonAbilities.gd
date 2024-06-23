@@ -128,5 +128,5 @@ func _physics_process(delta):
 			ROCK_COVER_LAYER_MASK
 		)
 		var collision = world3d.direct_space_state.intersect_ray(query)
-		if not collision.is_empty():
+		if collision.is_empty():
 			player_character.set_knockback(gust_direction, current_gust_magnitude)
