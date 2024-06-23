@@ -16014,6 +16014,7 @@ emitting = true
 one_shot = false
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("21_f2147")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0722, 0)
 
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, -1.25928e-14, 0, 1.087, 0, 1.15849e-14, 0, 1.087, -7.23829, 0.185981, -1.75498)
@@ -16037,26 +16038,26 @@ surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.93277, 1.27771, -5.536)
 
 [node name="Skeleton3D" parent="Whelp/Model/metarig" index="0"]
-bones/0/position = Vector3(0.000400491, 1.58362, 0.340507)
-bones/6/rotation = Quaternion(0.442446, 5.27507e-11, 0.000108863, 0.896795)
-bones/7/rotation = Quaternion(0.81319, -4.01087e-10, 0.000200083, 0.581998)
-bones/10/rotation = Quaternion(-0.119761, 0.956486, -0.157853, -0.214183)
-bones/15/rotation = Quaternion(0.15348, 0.934419, 0.0877935, 0.309188)
-bones/21/rotation = Quaternion(-0.82946, -0.149953, -0.142375, 0.518884)
-bones/22/rotation = Quaternion(0.207282, 0.0133457, 0.173764, 0.962633)
-bones/23/rotation = Quaternion(0.0577457, -0.000179404, 0.0937288, 0.993922)
-bones/25/rotation = Quaternion(-0.231527, -0.00316517, -0.293832, 0.927388)
-bones/29/rotation = Quaternion(0.0754596, 0.0135299, -0.246209, 0.96618)
-bones/30/rotation = Quaternion(0.791822, 0.158372, 0.442186, 0.390396)
-bones/31/rotation = Quaternion(0.896898, 0.201837, -0.168066, -0.355795)
-bones/32/rotation = Quaternion(0.181298, 0.13705, -0.001277, 0.973831)
-bones/33/rotation = Quaternion(-0.523646, -0.303902, 0.154114, 0.780825)
-bones/35/rotation = Quaternion(-0.348892, -0.00241847, 0.42165, 0.836947)
-bones/39/rotation = Quaternion(-0.0729758, 0.0178098, 0.322618, 0.943544)
-bones/40/rotation = Quaternion(0.830767, -0.131172, -0.452089, 0.297046)
-bones/41/rotation = Quaternion(0.884891, -0.232888, 0.162496, -0.369224)
-bones/42/rotation = Quaternion(0.185169, -0.130424, -0.0795601, 0.970759)
-bones/43/rotation = Quaternion(-0.456388, 0.336207, -0.12937, 0.813596)
+bones/0/position = Vector3(0.000400491, 1.73003, 0.340507)
+bones/6/rotation = Quaternion(0.291861, 5.57066e-12, 7.18119e-05, 0.956461)
+bones/7/rotation = Quaternion(0.843726, -4.0103e-10, 0.000207597, 0.536774)
+bones/10/rotation = Quaternion(-0.135547, 0.955293, -0.0519491, -0.257573)
+bones/15/rotation = Quaternion(0.136049, 0.95503, -0.0483569, 0.258979)
+bones/21/rotation = Quaternion(-0.847778, -0.00219447, -0.00208357, 0.530343)
+bones/22/rotation = Quaternion(0.0722371, 0.000195415, 0.00254284, 0.997384)
+bones/23/rotation = Quaternion(0.0580009, -2.74323e-06, 0.00137192, 0.998316)
+bones/25/rotation = Quaternion(-0.269986, -0.00139477, -0.33589, 0.902377)
+bones/29/rotation = Quaternion(0.0519012, 0.0328946, -0.202188, 0.977417)
+bones/30/rotation = Quaternion(0.797564, 0.128848, 0.442168, 0.389586)
+bones/31/rotation = Quaternion(0.895227, 0.19023, -0.175492, -0.362744)
+bones/32/rotation = Quaternion(0.178052, 0.116333, 0.00903491, 0.977079)
+bones/33/rotation = Quaternion(-0.529016, -0.340684, 0.143609, 0.763841)
+bones/35/rotation = Quaternion(-0.271795, 0.00131022, 0.337865, 0.901096)
+bones/39/rotation = Quaternion(-0.0957915, -0.00991132, 0.282763, 0.954343)
+bones/40/rotation = Quaternion(0.836909, -0.101903, -0.448947, 0.296051)
+bones/41/rotation = Quaternion(0.88345, -0.221491, 0.170381, -0.376069)
+bones/42/rotation = Quaternion(0.183366, -0.109299, -0.0897018, 0.972823)
+bones/43/rotation = Quaternion(-0.462468, 0.371758, -0.115565, 0.796595)
 
 [editable path="Napalm"]
 [editable path="Whelp"]
