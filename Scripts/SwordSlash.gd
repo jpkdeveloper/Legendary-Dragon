@@ -29,7 +29,7 @@ func _on_collision(collider):
 			var rigidbody = collider as RigidBody3D
 			var direction = rigidbody.global_position - global_position
 			rigidbody.apply_impulse(direction * knockback)
-		#deal damage
+		collider.take_damage(1)
 
 	print("Attacked %s" % collider.name)
 	queue_free()

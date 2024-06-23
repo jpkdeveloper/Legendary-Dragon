@@ -4,6 +4,8 @@ const SPEED = 5.0
 
 @export var knight_attack_animation: String = "1H_Attack_Horizontal"
 @export var knight_attack_particle_prefab: PackedScene
+@export var health: int = 5
+@export var knight_damage: int = 10
 @export var knight_base_attack_speed: float = 0.5
 @export var knight_attack_particle_speed: float = 12
 @export var knight_base_dash_cooldown: float = 2.0
@@ -21,6 +23,12 @@ var _velocity = Vector3.ZERO
 var mouse_dir = Vector3(0, 0, 1)
 
 var dashing = true
+
+func take_damage():
+	health -= 1
+	if(health <= 0):
+		#die
+		pass
 
 func set_knockback(direction: Vector3, magnitude: float):
 	knockback = direction.normalized() * magnitude

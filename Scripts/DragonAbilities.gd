@@ -50,11 +50,24 @@ func _firebreath_ability():
 	localDir = Vector3(localDir.x, 0, localDir.z)
 	firebreath_instance.change_velocity(localDir, 5)
 
-func _summon_rocks():
+func _summon_rocks_1():
 	var cover_rock = GameManager.add_cover_rock()
 
 	cover_rock.change_pos(player_character.global_transform.origin + Vector3(0, 40, 0))
-	cover_rock.change_velocity(Vector3(0,-1,0), 30)
+	cover_rock.change_velocity(Vector3(0,-1,0), 20)
+
+	var target_reticle = target_reticle_prefab.instantiate()
+	get_tree().root.get_child(0).add_child(target_reticle)
+	target_reticle.global_transform.origin = player_character.global_transform.origin
+	await get_tree().create_timer(6.0).timeout
+	target_reticle.queue_free()
+	pass
+
+func _summon_whelps_1():
+	var cover_rock = GameManager.add_cover_rock()
+
+	cover_rock.change_pos(player_character.global_transform.origin + Vector3(0, 40, 0))
+	cover_rock.change_velocity(Vector3(0,-1,0), 20)
 
 	var target_reticle = target_reticle_prefab.instantiate()
 	get_tree().root.get_child(0).add_child(target_reticle)

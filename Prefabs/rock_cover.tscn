@@ -71,10 +71,11 @@ rim_tint = 0.0
 rim_texture = ExtResource("7_h1kwj")
 anisotropy = 0.49
 
-[node name="Rock_Cover" type="CharacterBody3D"]
+[node name="Rock_Cover" type="CharacterBody3D" node_paths=PackedStringArray("DamageArea")]
 transform = Transform3D(1, 0, -1.15849e-14, 0, 1, 0, 1.15849e-14, 0, 1, 8.28637, 0.185981, -1.75498)
 collision_layer = 6
 script = ExtResource("1_8apon")
+DamageArea = NodePath("Area3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(5.75, 0, 6.77626e-21, 0, 5.75, 0, 0, 0, 5.75, 0.0600634, 1.66491, -0.0086422)
@@ -85,3 +86,11 @@ transform = Transform3D(0.76, 0, 0, 0, 0.735, 0, 0, 0, 1.5, 0.0853109, -0.122909
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 24
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(5.75, 0, 6.77626e-21, 0, 5.75, 0, 0, 0, 5.75, 0.0600634, 1.66491, -0.0086422)
+shape = SubResource("BoxShape3D_uw0nq")
