@@ -25,6 +25,7 @@ var invincibility_timer: float = 0
 var knockback = Vector3.ZERO
 var _velocity = Vector3.ZERO
 var mouse_dir = Vector3(0, 0, 1)
+var dash_direction = Vector3(0, 0, 1)
 var dash_time: float = 0
 
 var dashing = false
@@ -55,6 +56,10 @@ func _get_mouse_pos_3d(ray_length=1000):
 	var to = from + camera.project_ray_normal(mouse_pos) * ray_length
 	return Plane(Vector3.UP, 0).intersects_ray(from, to)
 
+func _rotate_to_face_dir(direction):
+	var lookdir = atan2(direction.x, direction.z)
+	knight_model.rotation.y = lookdir
+
 func _physics_process(delta):
 	attack_cooldown_timer -= delta
 	dash_cooldown_timer -= delta
@@ -73,14 +78,17 @@ func _physics_process(delta):
 			return
 		else:
 			move_and_slide()
+			_rotate_to_face_dir(dash_direction)
 			return
 	elif Input.is_action_pressed("Dash") && dash_cooldown_timer <= 0:
 		dashing = true
 		dash_time = time
+		dash_direction = mouse_dir
 		dash_cooldown_timer = knight_base_dash_cooldown
 		# TODO: Dash animation
 		velocity = mouse_dir * knight_base_dash_velocity
 		move_and_slide()
+		_rotate_to_face_dir(dash_direction)
 		return
 
 	# Get the input direction and handle the movement/deceleration.
