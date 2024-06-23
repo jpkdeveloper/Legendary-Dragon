@@ -28,14 +28,13 @@ func get_layer(bitmask: int) -> String:
 func get_bitmask(layer_name: String) -> int:
 	return layer_names.get(layer_name, 0)
 
-func clear_cover_rock(cover_rock_prefab):
-	if(cover_rock_prefab == cover_rock_prefab_array[0]):
+func clear_cover_rock(cover_rock):
+	if(cover_rock == cover_rock_prefab_array[0]):
 		cover_rock_prefab_array[0] = null
 		cover_rock_prefab_array[0] = cover_rock_prefab_array[1]
-	elif (cover_rock_prefab == cover_rock_prefab_array[1]):
+	elif (cover_rock == cover_rock_prefab_array[1]):
 		cover_rock_prefab_array[1] = null
-
-	cover_rock_prefab.queue_free()
+	cover_rock.destroy_rock()
 
 
 func add_cover_rock():

@@ -7,6 +7,12 @@ extends Node
 @export var fireball_prefab: PackedScene
 @export var fireball_napalm_prefab: PackedScene
 @export var firebreath_prefab: PackedScene
+@export var whelp_summon_prefab: PackedScene
+
+@export var whelp_summonPoint1: Node3D
+@export var whelp_summonPoint2: Node3D
+@export var whelp_summonPoint3: Node3D
+@export var whelp_summonPoint4: Node3D
 
 var player_character: Node3D
 
@@ -48,7 +54,7 @@ func _firebreath_ability():
 	var worldDir = dragon_firebreath_cast_point.to_global(Vector3(0,1,0).normalized())
 	var localDir = firebreath_instance.to_local(worldDir).normalized()
 	localDir = Vector3(localDir.x, 0, localDir.z)
-	firebreath_instance.change_velocity(localDir, 5)
+	firebreath_instance.change_velocity(localDir, 10)
 
 func _summon_rocks_1():
 	var cover_rock = GameManager.add_cover_rock()
@@ -64,17 +70,14 @@ func _summon_rocks_1():
 	pass
 
 func _summon_whelps_1():
-	var cover_rock = GameManager.add_cover_rock()
+	var whelp_summon1 = whelp_summon_prefab.instantiate()
+	var whelp_summon2 = whelp_summon_prefab.instantiate()
+	get_tree().root.get_child(0).add_child(whelp_summon1)
+	get_tree().root.get_child(0).add_child(whelp_summon2)
 
-	cover_rock.change_pos(player_character.global_transform.origin + Vector3(0, 40, 0))
-	cover_rock.change_velocity(Vector3(0,-1,0), 20)
-
-	var target_reticle = target_reticle_prefab.instantiate()
-	get_tree().root.get_child(0).add_child(target_reticle)
-	target_reticle.global_transform.origin = player_character.global_transform.origin
-	await get_tree().create_timer(6.0).timeout
-	target_reticle.queue_free()
-	pass
+	var whelp_height = Vector3(0, 40, 0)
+	whelp_summon1.global_transform.origin = whelp_summonPoint1.global_position + whelp_height
+	whelp_summon2.global_transform.origin = whelp_summonPoint2.global_position + whelp_height
 
 func _wing_gust():
 	pass

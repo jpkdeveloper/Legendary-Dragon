@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://8uukip8flir"]
+[gd_scene load_steps=9 format=3 uid="uid://8uukip8flir"]
 
 [ext_resource type="Script" path="res://Scripts/SwordSlash.gd" id="1_3k3lk"]
 [ext_resource type="Shader" uid="uid://b6fmowvo0dhga" path="res://Shaders/fresnelTexture.tres" id="2_bribm"]
@@ -30,11 +30,14 @@ material = SubResource("ShaderMaterial_l8pfv")
 size = Vector2(3, 3)
 orientation = 1
 
-[node name="SwordSlash" type="CharacterBody3D" node_paths=PackedStringArray("particleSystem")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0nb6"]
+size = Vector3(2.10098, 1.5564, 2.06601)
+
+[node name="SwordSlash" type="CharacterBody3D" node_paths=PackedStringArray("DamageArea", "particleSystem")]
 collision_layer = 32
-collision_mask = 20
+collision_mask = 4
 script = ExtResource("1_3k3lk")
-knockback = 2.0
+DamageArea = NodePath("Area3D")
 particleSystem = NodePath("SwordSlashParticle")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -43,11 +46,16 @@ shape = SubResource("SphereShape3D_fwceu")
 
 [node name="SwordSlashParticle" type="GPUParticles3D" parent="."]
 gi_mode = 0
-emitting = false
 amount = 1
-one_shot = true
 collision_base_size = 0.0
 visibility_aabb = AABB(-4, -4.3182, -4.87615, 8, 8.63639, 9.75231)
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_6rlyf")
 draw_pass_1 = SubResource("QuadMesh_3neid")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 24
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_x0nb6")

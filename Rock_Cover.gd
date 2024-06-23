@@ -1,13 +1,16 @@
 extends "res://Scripts/Projectile.gd"
 
-@export var knockback: float = 2
+@export var knockback: float = 15
+@export var TimeLimit: float = 30
 @export var DamageArea: Area3D
 #@export var particleSystem: GPUParticles3D
 
 var hasHitTerrain: bool = false
 
 func _ready():
-	pass
+	await get_tree().create_timer(TimeLimit).timeout
+	GameManager.clear_cover_rock(self)
+	return
 
 func _physics_process(delta):
 	super._physics_process(delta)
@@ -41,4 +44,7 @@ func _on_collision(collider):
 		hasHitTerrain = true
 
 func destroy_rock():
-	GameManager.clear_cover_rock(self)
+	collision_mask &= ~1
+	change_velocity(Vector3(0,-1,0), 5)
+	await get_tree().create_timer(2.0).timeout
+	queue_free()
