@@ -1,5 +1,10 @@
 extends Node
 
+@export var gust_direction = Vector3(0, 0, 1)
+@export var gust_time_secs = 3.0
+@export var gust_magnitude_min = 2.0
+@export var gust_magnitude_max = 35.0
+
 @export var dragon_napalm_cast_point: Node3D
 @export var dragon_firebreath_cast_point: Node3D
 
@@ -14,10 +19,15 @@ extends Node
 @export var whelp_summonPoint3: Node3D
 @export var whelp_summonPoint4: Node3D
 
-var player_character: Node3D
+@onready var player_character: Node3D = $"../../PlayerCharacter"
+
+var doing_gust_attack = false
+var gust_magnitude_change_per_second: float
+var current_gust_magnitude = 0.0
+
 
 func _ready():
-	player_character = $"../../PlayerCharacter"
+	pass
 
 func _basic_fireball_ability():
 	#var fireball_instance = fireball_prefab.instantiate()
@@ -67,7 +77,6 @@ func _summon_rocks_1():
 	target_reticle.global_transform.origin = player_character.global_transform.origin
 	await get_tree().create_timer(6.0).timeout
 	target_reticle.queue_free()
-	pass
 
 func _summon_whelps_1():
 	var whelp_summon1 = whelp_summon_prefab.instantiate()
@@ -80,4 +89,15 @@ func _summon_whelps_1():
 	whelp_summon2.global_transform.origin = whelp_summonPoint2.global_position + whelp_height
 
 func _wing_gust():
-	pass
+	gust_magnitude_change_per_second = (gust_magnitude_max - gust_magnitude_min) / gust_time_secs
+	current_gust_magnitude = gust_magnitude_min
+	doing_gust_attack = true
+
+func _physics_process(delta):
+	if doing_gust_attack:
+		current_gust_magnitude += gust_magnitude_change_per_second * delta
+		if current_gust_magnitude > gust_magnitude_max:
+			doing_gust_attack = false
+			current_gust_magnitude = 0.0
+		# TODO: Check line-of-sight before applying knockback
+		player_character.set_knockback(gust_direction, current_gust_magnitude)
