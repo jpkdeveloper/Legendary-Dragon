@@ -8,8 +8,9 @@ const SPEED = 5.0
 @export var knight_damage: int = 10
 @export var knight_base_attack_speed: float = 0.5
 @export var knight_attack_particle_speed: float = 12
-@export var knight_base_dash_cooldown: float = 2.0
-@export var knight_base_dash_velocity: float = 50.0
+@export var knight_base_dash_cooldown: float = 1.0
+@export var knight_base_dash_velocity: float = 40.0
+@export var knight_base_dash_time_secs: float = 0.12
 
 @onready var camera: Camera3D = $/root/Level/CameraPivot/Camera3D
 @onready var knight_model: Node3D = $KnightModel
@@ -21,8 +22,9 @@ var dash_cooldown_timer: float = 0
 var knockback = Vector3.ZERO
 var _velocity = Vector3.ZERO
 var mouse_dir = Vector3(0, 0, 1)
+var dash_time: float = 0
 
-var dashing = true
+var dashing = false
 
 func take_damage():
 	health -= 1
@@ -47,16 +49,31 @@ func _get_mouse_pos_3d(ray_length=1000):
 	return Plane(Vector3.UP, 0).intersects_ray(from, to)
 
 func _physics_process(delta):
+	attack_cooldown_timer -= delta
+	dash_cooldown_timer -= delta
+
+	var time = Time.get_unix_time_from_system()
+
 	var mouse_pos_3d = _get_mouse_pos_3d()
 	if mouse_pos_3d:
 		mouse_pos_3d.y = global_position.y
 		mouse_dir = (mouse_pos_3d - global_position).normalized()
 
-	if Input.is_action_pressed("Dash") && dash_cooldown_timer <= 0:
+	if dashing:
+		if time >= dash_time + knight_base_dash_time_secs || velocity.length() < SPEED:
+			dashing = false
+			return
+		else:
+			move_and_slide()
+			return
+	elif Input.is_action_pressed("Dash") && dash_cooldown_timer <= 0:
+		dashing = true
+		dash_time = time
 		dash_cooldown_timer = knight_base_dash_cooldown
 		# TODO: Dash animation
-		_velocity = mouse_dir * knight_base_dash_velocity
+		velocity = mouse_dir * knight_base_dash_velocity
 		move_and_slide()
+		return
 
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir = Input.get_vector("Left", "Right", "Up", "Down")
@@ -100,8 +117,6 @@ func _physics_process(delta):
 
 	move_and_slide()
 
-	attack_cooldown_timer -= delta
-	dash_cooldown_timer -= delta
 	if Input.is_action_pressed("Attack") && attack_cooldown_timer <= 0:
 		knight_animation_tree["parameters/RunAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 		knight_animation_tree["parameters/IdleAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
