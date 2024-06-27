@@ -1,5 +1,4 @@
 extends Node
-class_name SoundManager
 
 @export var BG_Music: AudioStreamPlayer
 @export var Hit1: AudioStreamPlayer

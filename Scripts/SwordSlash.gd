@@ -30,7 +30,7 @@ func _physics_process(delta):
 				rigidbody.apply_impulse(direction * knockback)
 
 			print("Attacked %s" % collisionLayerName)
-			Sound.Hit1.playing = true
+			SoundManager.Hit1.playing = true
 			collider.take_damage(1)
 
 	for i in get_slide_collision_count():

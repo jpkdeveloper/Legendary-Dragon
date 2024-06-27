@@ -64,8 +64,7 @@ func firebreath_ability():
 	firebreath_instance.change_velocity(localDir, 10)
 
 func summon_rocks():
-	var level = GameManager.get_level_region() as LevelRegion
-	var rock_cover = level.add_rock_cover() as RockCover
+	var rock_cover = PrimaryLevel.add_rock_cover() as RockCover
 	var pos = Vector3(rock_cover.x, rock_summon_height_offset, rock_cover.cover.y)
 	rock_cover.change_pos(pos)
 	rock_cover.change_velocity(Vector3(0,-1,0), rock_summon_fall_speed)
@@ -75,8 +74,7 @@ func summon_rocks():
 	GameManager.request_target_reticle(rayHit, rock_summon_reticle_duration)
 
 func summon_whelps():
-	var level = GameManager.get_level_region() as LevelRegion
-	level.add_whelp_spawns()
+	PrimaryLevel.add_whelp_spawns()
 
 func wing_gust():
 	gust_magnitude_change_per_second = (gust_magnitude_max - gust_magnitude_min) / gust_time_secs

@@ -37,7 +37,7 @@ func take_damage():
 	if(invincibility_timer > 0):
 		return
 	damage_taken += 1
-	Sound.Hit1.playing = true
+	SoundManager.Hit1.playing = true
 	invincibility_timer = knight_invincibility_time
 
 func set_knockback(direction: Vector3, magnitude: float):

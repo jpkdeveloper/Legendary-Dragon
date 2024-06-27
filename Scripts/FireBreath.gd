@@ -7,7 +7,7 @@ extends Projectile
 var timedOut: bool = false
 
 func _ready():
-	Sound.Fire.playing = true
+	SoundManager.Fire.playing = true
 	await get_tree().create_timer(3.0).timeout
 	_time_out()
 	queue_free()

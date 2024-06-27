@@ -1,5 +1,4 @@
 extends Node
-class_name LevelManager
 
 @export var MAXROCKS: int = 2
 @export var MAXWHELPS: int = 20

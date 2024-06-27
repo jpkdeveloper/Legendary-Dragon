@@ -1,32 +1,29 @@
-[gd_scene load_steps=39 format=3 uid="uid://bivaure5s84n0"]
+[gd_scene load_steps=38 format=3 uid="uid://b53a0rn3ek2ec"]
 
-[ext_resource type="Script" path="res://Scripts/LevelManager.gd" id="1_4gk15"]
-[ext_resource type="PackedScene" uid="uid://b7mctbqlpt01p" path="res://Prefabs/rock_cover.tscn" id="2_mxjm6"]
-[ext_resource type="PackedScene" uid="uid://cecxvst4flbkk" path="res://Prefabs/WhelpRigidBody3D.tscn" id="3_itjih"]
-[ext_resource type="Shader" uid="uid://b6fmowvo0dhga" path="res://Shaders/fresnelTexture.tres" id="4_8xdw7"]
-[ext_resource type="Texture2D" uid="uid://c7q8wty3n8rls" path="res://Textures/Noise_And_Decals/Decals/Flames/fire_7.png" id="5_huofp"]
-[ext_resource type="Texture2D" uid="uid://t7saw6quyif2" path="res://Textures/Volcano/4/4_diffuseOriginal.bmp" id="6_u2ci8"]
-[ext_resource type="Texture2D" uid="uid://jfrw0k848ldp" path="res://Textures/Cave Wall/7/7_diffuseOriginal.bmp" id="7_xnx73"]
-[ext_resource type="Texture2D" uid="uid://dydvhve81ygdc" path="res://Textures/Cave Wall/8/8_ao.bmp" id="8_lnoto"]
-[ext_resource type="Texture2D" uid="uid://csqwv5jipk0jf" path="res://Textures/Cave Wall/8/8_height.bmp" id="9_s33sf"]
-[ext_resource type="Texture2D" uid="uid://pwgyr5onvour" path="res://Textures/Cave Wall/8/8_metallic.bmp" id="10_psicc"]
-[ext_resource type="Material" uid="uid://kc4kopcswye8" path="res://Shaders/large_outline_material.tres" id="11_ocdvw"]
-[ext_resource type="Texture2D" uid="uid://3bryvi3yaxb1" path="res://Textures/Cave Wall/8/8_normal.bmp" id="12_4hcxg"]
-[ext_resource type="Texture2D" uid="uid://dhvu6qy0t4dwp" path="res://Textures/Cave Wall/8/8_smoothness.bmp" id="13_wrf5y"]
-[ext_resource type="Texture2D" uid="uid://dabasnisukuin" path="res://KayKit_DungeonRemastered_1.1_FREE/Assets/gltf/dungeon_texture.png" id="14_ckrwo"]
-[ext_resource type="Texture2D" uid="uid://djlxtldavy3k5" path="res://Textures/Cave Wall/7/7_metallic.bmp" id="15_24fnh"]
-[ext_resource type="Shader" path="res://Shaders/outline.gdshader" id="16_ctqv2"]
-[ext_resource type="Texture2D" uid="uid://dskks3inu7lb5" path="res://Textures/Cave Wall/7/7_normal.bmp" id="17_qf5f5"]
-[ext_resource type="Texture2D" uid="uid://dwpysjgogoake" path="res://Textures/Cave Wall/7/7_ao.bmp" id="18_padnq"]
-[ext_resource type="Texture2D" uid="uid://dovwa1uskbqm" path="res://Textures/Cave Wall/7/7_smoothness.bmp" id="19_bhppq"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_gu6dc"]
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_voy8b"]
+[ext_resource type="Script" path="res://Scripts/PrimaryLevel.gd" id="1_saxjq"]
+[ext_resource type="Script" path="res://Scripts/Label.gd" id="2_75e4f"]
+[ext_resource type="PackedScene" uid="uid://b7mctbqlpt01p" path="res://Prefabs/rock_cover.tscn" id="6_wkvp3"]
+[ext_resource type="PackedScene" uid="uid://cecxvst4flbkk" path="res://Prefabs/WhelpRigidBody3D.tscn" id="7_2qrho"]
+[ext_resource type="Shader" uid="uid://b6fmowvo0dhga" path="res://Shaders/fresnelTexture.tres" id="8_nt5pi"]
+[ext_resource type="Texture2D" uid="uid://c7q8wty3n8rls" path="res://Textures/Noise_And_Decals/Decals/Flames/fire_7.png" id="9_iqv8n"]
+[ext_resource type="Environment" uid="uid://bckojtyky0xlo" path="res://Shaders/post_processing.tres" id="10_e32ma"]
+[ext_resource type="Script" path="res://Scripts/WorldEnvironment.gd" id="11_836p5"]
+[ext_resource type="Texture2D" uid="uid://t7saw6quyif2" path="res://Textures/Volcano/4/4_diffuseOriginal.bmp" id="12_ti26s"]
+[ext_resource type="Texture2D" uid="uid://jfrw0k848ldp" path="res://Textures/Cave Wall/7/7_diffuseOriginal.bmp" id="13_ic4iy"]
+[ext_resource type="Texture2D" uid="uid://dydvhve81ygdc" path="res://Textures/Cave Wall/8/8_ao.bmp" id="14_a6w50"]
+[ext_resource type="Texture2D" uid="uid://csqwv5jipk0jf" path="res://Textures/Cave Wall/8/8_height.bmp" id="15_aeuv8"]
+[ext_resource type="Texture2D" uid="uid://pwgyr5onvour" path="res://Textures/Cave Wall/8/8_metallic.bmp" id="16_76ya8"]
+[ext_resource type="Material" uid="uid://kc4kopcswye8" path="res://Shaders/large_outline_material.tres" id="17_880pw"]
+[ext_resource type="Texture2D" uid="uid://3bryvi3yaxb1" path="res://Textures/Cave Wall/8/8_normal.bmp" id="18_7oqpj"]
+[ext_resource type="Material" uid="uid://drbyw06gxe553" path="res://Scenes/rock_texture.tres" id="18_ayyvc"]
+[ext_resource type="Texture2D" uid="uid://dhvu6qy0t4dwp" path="res://Textures/Cave Wall/8/8_smoothness.bmp" id="19_p35b5"]
+[ext_resource type="Texture2D" uid="uid://dabasnisukuin" path="res://KayKit_DungeonRemastered_1.1_FREE/Assets/gltf/dungeon_texture.png" id="20_004su"]
+[ext_resource type="PackedScene" uid="uid://bqkl7wqkgjt41" path="res://Prefabs/dragon.tscn" id="21_6hbue"]
+[ext_resource type="PackedScene" uid="uid://bcm7onxy8muxt" path="res://Prefabs/player_character.tscn" id="22_64gcn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyrh8"]
 render_priority = 0
-shader = ExtResource("4_8xdw7")
+shader = ExtResource("8_nt5pi")
 shader_parameter/Scroll_Speed = 0.0
 shader_parameter/Tiling = Vector2(1, 1)
 shader_parameter/Offset = 0.0
@@ -34,7 +31,7 @@ shader_parameter/Color = Color(0.217032, 0.00854054, 6.01634e-09, 1)
 shader_parameter/Fresnel_Power = 1.445
 shader_parameter/Fresnel_Color = Color(0.667879, 0.0925996, 0, 1)
 shader_parameter/Black_Is_Alpha = false
-shader_parameter/Texture2DParameter = ExtResource("5_huofp")
+shader_parameter/Texture2DParameter = ExtResource("9_iqv8n")
 
 [sub_resource type="Curve" id="Curve_20f5g"]
 _data = [Vector2(0.011976, 0.026533), 0.0, 0.0, 0, 0, Vector2(0.491018, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -63,12 +60,16 @@ turbulence_noise_strength = 6.4
 [sub_resource type="QuadMesh" id="QuadMesh_agf2l"]
 size = Vector2(4, 4)
 
+[sub_resource type="SphereMesh" id="SphereMesh_gu6dc"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_voy8b"]
+
 [sub_resource type="QuadMesh" id="QuadMesh_xqfqx"]
 size = Vector2(2, 2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fwoeg"]
 render_priority = 0
-shader = ExtResource("4_8xdw7")
+shader = ExtResource("8_nt5pi")
 shader_parameter/Scroll_Speed = 0.1
 shader_parameter/Tiling = Vector2(8.79, 16.3)
 shader_parameter/Offset = 0.0
@@ -76,7 +77,7 @@ shader_parameter/Color = Color(0.297216, 0.317419, 0.618274, 1)
 shader_parameter/Fresnel_Power = 0.505
 shader_parameter/Fresnel_Color = Color(0.219743, 0.178, 0.148651, 1)
 shader_parameter/Black_Is_Alpha = false
-shader_parameter/Texture2DParameter = ExtResource("6_u2ci8")
+shader_parameter/Texture2DParameter = ExtResource("12_ti26s")
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_wjab8"]
 vertices = PackedVector3Array(7.67819, 0.5, -9.66855, 8.42819, 0.75, -9.66855, 8.92819, 0.5, -10.9186, 8.92819, 0.5, -16.6686, 8.92819, 0.5, -16.6686, 8.17819, 0.5, -17.9186, 4.42819, 0.5, -17.9186, 4.42819, 0.75, -19.6686, -4.07181, 0.75, -19.6686, -4.07181, 0.5, -18.4186, 4.42819, 0.5, -17.9186, -4.82181, 0.5, -17.6686, -6.82181, 0.5, -17.6686, -6.82181, 0.5, -10.6686, -4.82181, 0.5, -17.6686, -6.82181, 0.5, -10.6686, -5.82181, 0.5, -10.1686, -4.07181, 0.5, -18.4186, 6.67819, 0.5, -8.41855, 8.92819, 0.5, -16.6686, 4.42819, 0.5, -17.9186, -4.07181, 0.5, -18.4186, -5.82181, 0.5, -10.1686, -5.32181, 0.5, -8.41855, 6.67819, 0.5, -8.41855, 7.67819, 0.5, -9.66855, 8.92819, 0.5, -16.6686, -12.3218, 0.5, -18.1686, -12.5718, 0.5, -18.9186, -13.8218, 0.5, -18.4186, -13.8218, 0.5, -18.4186, -15.3218, 0.5, -18.6686, -15.8218, 0.5, -18.1686, -15.0718, 0.5, -13.4186, -15.5718, 0.5, -13.1686, -15.3218, 0.5, -11.1686, -11.8218, 0.5, -10.9186, -9.82181, 0.5, -10.9186, -9.57181, 0.5, -10.4186, -6.82181, 0.5, -10.6686, -12.3218, 0.5, -18.1686, -13.8218, 0.5, -18.4186, -15.8218, 0.5, -18.1686, -15.8218, 0.5, -14.9186, -15.0718, 0.5, -14.1686, -15.3218, 0.5, -11.1686, -16.3218, 0.5, -10.4186, -11.8218, 0.5, -10.9186, -8.57181, 0.5, -18.6686, -11.0718, 0.5, -18.6686, -12.3218, 0.5, -18.1686, -6.82181, 0.5, -17.6686, -8.57181, 0.5, -18.6686, -12.3218, 0.5, -18.1686, -15.0718, 0.5, -14.1686, -9.82181, 0.5, -10.9186, -6.82181, 0.5, -10.6686, -15.0718, 0.5, -14.1686, -15.0718, 0.5, -13.4186, -11.8218, 0.5, -10.9186, -9.82181, 0.5, -10.9186, 12.4282, 0.5, -10.9186, 12.9282, 0.5, -10.4186, 13.4282, 0.5, -10.9186, 16.1782, 0.5, -14.6686, 16.6782, 0.5, -14.9186, 16.6782, 0.5, -15.6686, 16.4282, 0.5, -17.4186, 15.6782, 0.5, -16.6686, 12.4282, 0.5, -10.9186, 13.4282, 0.5, -10.9186, 16.1782, 0.5, -11.1686, 16.1782, 0.5, -14.6686, 16.1782, 0.5, -14.6686, 15.6782, 0.5, -16.6686, 10.9282, 0.5, -17.1686, 8.92819, 0.5, -16.6686, 8.92819, 0.5, -10.9186, 12.4282, 0.5, -10.9186, -13.5718, 0.5, -8.66855, -16.5718, 0.5, -8.41855, -13.0718, 0.5, -8.16855, -13.0718, 0.5, -8.16855, -12.8218, 0.5, -7.66855, -11.8218, 0.5, -7.91855, -13.0718, 0.5, -8.16855, -11.8218, 0.5, -7.91855, -13.5718, 0.5, -8.66855, 10.9282, 0.5, -4.66855, 11.4282, 0.5, -5.16855, 10.6782, 0.5, -5.91855, 9.17819, 0.5, -5.91855, 16.4282, 0.5, -7.16855, 15.6782, 0.5, -7.16855, 15.4282, 0.5, -6.66855, 11.1782, 0.5, -6.41855, 10.6782, 0.5, -5.91855, 11.4282, 0.5, -5.16855, 12.6782, 0.5, -5.16855, 12.6782, 0.5, -5.91855, 16.6782, 0.5, -2.41855, 16.4282, 0.5, -7.16855, 15.4282, 0.5, -6.66855, 13.1782, 0.5, -4.66855, 13.1782, 0.5, -3.41855, 16.1782, 0.5, -2.16855, 6.67819, 0.5, -7.41855, 6.67819, 0.5, -8.41855, -5.32181, 0.5, -8.41855, -6.57181, 0.5, -6.66855, 12.6782, 0.5, -5.91855, 12.6782, 0.5, -5.16855, 13.1782, 0.5, -4.66855, 15.4282, 0.5, -6.66855, 13.1782, 0.5, -6.66855, 5.67819, 0.5, 19.0814, 6.67819, 0.5, 18.8314, 7.17819, 0.5, 18.0814, 4.42819, 0.5, 18.5814, -15.5718, 0.5, 14.0814, -14.0718, 0.5, 14.0814, -13.8218, 0.5, 13.5814, -15.8218, 0.5, 12.8314, -13.8218, 0.5, -1.91855, -14.0718, 0.5, -2.66855, -15.5718, 0.5, -2.66855, -15.8218, 0.5, -1.16855, -15.0718, 0.5, -0.418552, -11.8218, 0.5, 14.0814, -11.8218, 0.5, 15.3314, -9.57181, 0.5, 17.8314, -4.32181, 0.5, 18.0814, -0.82181, 0.5, 17.5814, 16.1782, 0.5, -2.16855, 13.1782, 0.5, -3.41855, 12.6782, 0.5, -2.91855, 11.4282, 0.5, 12.8314, 16.1782, 0.5, 11.0814, 16.6782, 0.5, 10.8314, 16.6782, 0.75, 3.83145, 16.1782, 0.5, 3.33145, -11.8218, 0.5, -2.41855, -12.3218, 0.5, -1.91855, -15.3218, 0.5, 2.58145, -16.3218, 0.5, 7.08145, -12.3218, 0.5, 13.5814, -11.8218, 0.5, 14.0814, -9.57181, 0.5, 17.8314, -9.07181, 0.5, 18.8314, -7.57181, 0.5, 18.5814, 2.42819, 0.5, 17.8314, 2.92819, 0.5, 18.8314, 4.42819, 0.5, 18.5814, 7.17819, 0.5, 18.0814, 16.1782, 0.5, 3.33145, 11.1782, 0.5, -2.91855, 6.67819, 0.5, -7.41855, -16.0718, 0.5, 10.5814, -16.3218, 0.5, 12.5814, -15.8218, 0.5, 12.8314, -11.8218, 0.5, 15.3314, -12.5718, 0.5, 15.8314, -12.3218, 0.5, 17.5814, -9.57181, 0.5, 17.8314, -12.5718, 0.5, -5.91855, -12.8218, 0.5, -4.16855, -11.8218, 0.5, -3.66855, -8.82181, 0.5, -6.41855, -9.57181, 0.5, -6.91855, -7.57181, 0.5, 18.5814, -6.82181, 0.5, 19.0814, -5.07181, 0.5, 18.8314, 10.9282, 0.5, 13.3314, 11.4282, 0.5, 12.8314, 16.1782, 0.5, 3.33145, 11.4282, 0.5, 17.5814, 11.4282, 0.5, 15.0814, 10.9282, 0.5, 14.8314, 7.17819, 0.5, 18.0814, 10.1782, 0.5, 18.3314, -15.3218, 0.5, 2.58145, -16.3218, 0.5, 3.33145, -16.0718, 0.5, 5.33145, 9.17819, 0.5, -5.91855, 8.42819, 0.5, -6.91855, 6.67819, 0.5, -7.41855, -15.3218, 0.5, 2.58145, -16.0718, 0.5, 5.33145, -16.3218, 0.5, 7.08145, -13.8218, 0.5, -1.91855, -15.0718, 0.5, -0.418552, -15.0718, 0.5, 0.831448, -16.3218, 0.5, 7.08145, -16.8218, 0.5, 7.33145, -16.5718, 0.5, 10.3314, -16.0718, 0.5, 10.5814, -7.57181, 0.5, 18.5814, -5.07181, 0.5, 18.8314, -4.32181, 0.5, 18.0814, -9.57181, 0.5, 17.8314, 10.9282, 0.5, 13.3314, 16.1782, 0.5, 3.33145, 6.67819, 0.5, -7.41855, -11.8218, 0.5, -2.41855, -11.8218, 0.5, 14.0814, -0.82181, 0.5, 17.5814, 11.4282, 0.5, 12.8314, 12.6782, 0.5, 12.8314, 16.1782, 0.5, 11.0814, -4.32181, 0.5, 18.0814, -1.57181, 0.5, 18.3314, -0.82181, 0.5, 17.5814, -15.8218, 0.5, 12.8314, -13.8218, 0.5, 13.5814, -12.3218, 0.5, 13.5814, -16.3218, 0.5, 7.08145, -16.0718, 0.5, 10.5814, 16.1782, 0.5, -2.16855, 12.6782, 0.5, -2.91855, 11.1782, 0.5, -2.91855, 16.1782, 0.5, 3.33145, 11.1782, 0.5, -2.91855, 10.9282, 0.5, -4.66855, 9.17819, 0.5, -5.91855, 6.67819, 0.5, -7.41855, 12.6782, 0.5, 12.8314, 13.1782, 0.5, 13.8314, 16.1782, 0.5, 13.8314, 16.1782, 0.5, 11.0814, -8.82181, 0.5, -6.41855, -11.8218, 0.5, -3.66855, -11.8218, 0.5, -2.41855, 6.67819, 0.5, -7.41855, -6.57181, 0.5, -6.66855, -12.3218, 0.5, -1.91855, -13.8218, 0.5, -1.91855, -15.0718, 0.5, 0.831448, -15.3218, 0.5, 2.58145, 7.17819, 0.5, 18.0814, 10.9282, 0.5, 14.8314, 10.9282, 0.5, 13.3314, -0.82181, 0.5, 17.5814, 2.42819, 0.5, 17.8314, -15.5718, 0.5, -2.66855, -14.0718, 0.5, -2.66855, -14.0718, 0.5, -3.66855, -16.0718, 0.5, -3.41855, -12.8218, 0.5, -4.16855, -12.5718, 0.5, -5.91855, -13.3218, 0.5, -5.91855, -13.8218, 0.5, -6.66855, -16.8218, 0.5, -6.41855, -16.0718, 0.5, -5.91855, -14.0718, 0.5, -3.66855, -12.8218, 0.5, -4.16855, -13.3218, 0.5, -5.91855, -13.8218, 0.5, -6.66855, -16.0718, 0.5, -5.91855, -16.0718, 0.5, -3.41855, 16.4282, 0.5, 18.8314, 16.6782, 0.75, 17.0814, 16.1782, 0.5, 16.5814, 14.1782, 0.5, 17.8314, 14.6782, 0.5, 18.8314, 11.4282, 0.5, 17.5814, 12.1782, 0.5, 18.0814, 14.1782, 0.5, 17.8314, 12.6782, 0.5, 15.0814, 11.4282, 0.5, 15.0814, 16.1782, 0.5, 13.8314, 13.1782, 0.5, 13.8314, 12.6782, 0.5, 15.0814, 14.1782, 0.5, 17.8314, 16.1782, 0.5, 16.5814, -14.0718, 0.5, 15.3314, -14.0718, 0.5, 14.0814, -15.5718, 0.5, 14.0814, -15.8218, 0.5, 16.3314, -13.5718, 0.5, 18.3314, -12.3218, 0.5, 17.5814, -12.5718, 0.5, 15.8314, -14.0718, 0.5, 15.3314, -15.8218, 0.5, 16.3314, -16.8218, 0.75, 18.3314, -15.8218, 0.5, 16.3314, -16.8218, 0.5, 17.0814, -16.8218, 0.75, 18.3314)
@@ -88,21 +89,21 @@ agent_max_slope = 0.02
 [sub_resource type="BoxMesh" id="BoxMesh_8c06b"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4mal"]
-next_pass = ExtResource("11_ocdvw")
+next_pass = ExtResource("17_880pw")
 albedo_color = Color(0.827813, 0.855938, 0.740861, 1)
-albedo_texture = ExtResource("7_xnx73")
+albedo_texture = ExtResource("13_ic4iy")
 metallic_specular = 0.35
-metallic_texture = ExtResource("10_psicc")
+metallic_texture = ExtResource("16_76ya8")
 roughness = 0.0
-roughness_texture = ExtResource("13_wrf5y")
+roughness_texture = ExtResource("19_p35b5")
 normal_enabled = true
 normal_scale = 0.66
-normal_texture = ExtResource("12_4hcxg")
+normal_texture = ExtResource("18_7oqpj")
 ao_enabled = true
 ao_light_affect = 1.0
-ao_texture = ExtResource("8_lnoto")
+ao_texture = ExtResource("14_a6w50")
 heightmap_scale = 3.396
-heightmap_texture = ExtResource("9_s33sf")
+heightmap_texture = ExtResource("15_aeuv8")
 uv1_scale = Vector3(3, 3, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ixfpw"]
@@ -110,7 +111,7 @@ margin = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceh21"]
 resource_name = "texture"
-albedo_texture = ExtResource("14_ckrwo")
+albedo_texture = ExtResource("20_004su")
 roughness = 0.45
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xoxr1"]
@@ -145,100 +146,37 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xoxr1")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bs6k6"]
-render_priority = -1
-shader = ExtResource("16_ctqv2")
-shader_parameter/outline_color = Color(0.0196078, 0, 0, 1)
-shader_parameter/outline_width = 2.0
+[node name="PrimaryLevel" type="Node3D"]
+script = ExtResource("1_saxjq")
+rock_cover_prefab = ExtResource("6_wkvp3")
+whelp_prefab = ExtResource("7_2qrho")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grqev"]
-next_pass = SubResource("ShaderMaterial_bs6k6")
-albedo_color = Color(0.864919, 0.805056, 0.716393, 1)
-albedo_texture = ExtResource("7_xnx73")
-metallic = 0.51
-metallic_specular = 0.25
-metallic_texture = ExtResource("15_24fnh")
-roughness_texture = ExtResource("19_bhppq")
-normal_enabled = true
-normal_scale = -2.55
-normal_texture = ExtResource("17_qf5f5")
-rim = 0.92
-rim_tint = 0.0
-rim_texture = ExtResource("18_padnq")
-anisotropy = 0.49
+[node name="CanvasLayer" type="CanvasLayer" parent="." node_paths=PackedStringArray("player", "dragon", "label1", "label2")]
+layer = -1
+follow_viewport_enabled = true
+script = ExtResource("2_75e4f")
+player = NodePath("../PlayerCharacter")
+dragon = NodePath("../dragon")
+label1 = NodePath("Label")
+label2 = NodePath("Label2")
 
-[node name="LevelManager" type="Node"]
-script = ExtResource("1_4gk15")
-rock_cover_prefab = ExtResource("2_mxjm6")
-whelp_prefab = ExtResource("3_itjih")
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Times Hit: 0"
 
-[node name="Points" type="Node" parent="."]
+[node name="Label2" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -91.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "Times Hit: 0"
 
-[node name="WhelpPoints" type="Node" parent="Points"]
+[node name="Geometry" type="Node" parent="."]
 
-[node name="WhelpPoint1" type="MeshInstance3D" parent="Points/WhelpPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -4)
-visible = false
-mesh = SubResource("SphereMesh_gu6dc")
-skeleton = NodePath("")
-
-[node name="WhelpPoint2" type="MeshInstance3D" parent="Points/WhelpPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, -3)
-visible = false
-mesh = SubResource("SphereMesh_gu6dc")
-skeleton = NodePath("")
-
-[node name="WhelpPoint3" type="MeshInstance3D" parent="Points/WhelpPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 14.665)
-visible = false
-mesh = SubResource("SphereMesh_gu6dc")
-skeleton = NodePath("")
-
-[node name="WhelpPoint4" type="MeshInstance3D" parent="Points/WhelpPoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 14)
-visible = false
-mesh = SubResource("SphereMesh_gu6dc")
-skeleton = NodePath("")
-
-[node name="Boundaries" type="Node" parent="."]
-
-[node name="Boundary" type="StaticBody3D" parent="Boundaries"]
-transform = Transform3D(3, 0, 0, 0, -1.31134e-07, 3, 0, -3, -1.31134e-07, -12.8089, -22.1141, 17.192)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/Boundary"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
-shape = SubResource("WorldBoundaryShape3D_voy8b")
-
-[node name="Boundary2" type="StaticBody3D" parent="Boundaries"]
-transform = Transform3D(3, 0, 0, 0, -1.31134e-07, -3, 0, 3, -1.31134e-07, 0, 17.36, -4.97754)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/Boundary2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
-shape = SubResource("WorldBoundaryShape3D_voy8b")
-
-[node name="Boundary3" type="StaticBody3D" parent="Boundaries"]
-transform = Transform3D(-1.31134e-07, -3, -1.31134e-07, 0, -1.31134e-07, 3, -3, 1.31134e-07, 5.73206e-15, 14.9244, -25.8301, 0)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/Boundary3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
-shape = SubResource("WorldBoundaryShape3D_voy8b")
-
-[node name="Boundary4" type="StaticBody3D" parent="Boundaries"]
-transform = Transform3D(-1.31134e-07, 3, 1.31134e-07, 0, -1.31134e-07, 3, 3, 1.31134e-07, 5.73206e-15, -14.828, -45.9008, 0)
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/Boundary4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
-shape = SubResource("WorldBoundaryShape3D_voy8b")
-
-[node name="Ashes" type="GPUParticles3D" parent="."]
+[node name="Ashes" type="GPUParticles3D" parent="Geometry"]
 transform = Transform3D(35.3553, -20.279, 5.79228, 0, 40.9576, 5.73576, -35.3553, -20.279, 5.79228, 3.98855, 3.94972, 3.98855)
 material_override = SubResource("ShaderMaterial_yyrh8")
 amount = 80
@@ -247,152 +185,248 @@ randomness = 0.11
 process_material = SubResource("ParticleProcessMaterial_jru4v")
 draw_pass_1 = SubResource("QuadMesh_agf2l")
 
-[node name="Background" type="MeshInstance3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Geometry"]
+transform = Transform3D(-0.866024, -0.433016, 0.25, 0, 0.499998, 0.866027, -0.500003, 0.75, -0.43301, 0, 0, 0)
+light_energy = 0.523
+shadow_enabled = true
+directional_shadow_split_1 = 0.48
+directional_shadow_split_2 = 0.471
+directional_shadow_split_3 = 0.601
+directional_shadow_blend_splits = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Geometry"]
+environment = ExtResource("10_e32ma")
+script = ExtResource("11_836p5")
+
+[node name="Points" type="Node" parent="Geometry"]
+
+[node name="WhelpPoints" type="Node" parent="Geometry/Points"]
+
+[node name="WhelpPoint1" type="MeshInstance3D" parent="Geometry/Points/WhelpPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -4)
+visible = false
+mesh = SubResource("SphereMesh_gu6dc")
+skeleton = NodePath("")
+
+[node name="WhelpPoint2" type="MeshInstance3D" parent="Geometry/Points/WhelpPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, -3)
+visible = false
+mesh = SubResource("SphereMesh_gu6dc")
+skeleton = NodePath("")
+
+[node name="WhelpPoint3" type="MeshInstance3D" parent="Geometry/Points/WhelpPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, 14.665)
+visible = false
+mesh = SubResource("SphereMesh_gu6dc")
+skeleton = NodePath("")
+
+[node name="WhelpPoint4" type="MeshInstance3D" parent="Geometry/Points/WhelpPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, 14)
+visible = false
+mesh = SubResource("SphereMesh_gu6dc")
+skeleton = NodePath("")
+
+[node name="Boundaries" type="Node" parent="Geometry"]
+
+[node name="Boundary" type="StaticBody3D" parent="Geometry/Boundaries"]
+transform = Transform3D(3, 0, 0, 0, -1.31134e-07, 3, 0, -3, -1.31134e-07, -12.8089, -22.1141, 17.192)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Boundaries/Boundary"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
+shape = SubResource("WorldBoundaryShape3D_voy8b")
+
+[node name="Boundary2" type="StaticBody3D" parent="Geometry/Boundaries"]
+transform = Transform3D(3, 0, 0, 0, -1.31134e-07, -3, 0, 3, -1.31134e-07, 0, 17.36, -4.97754)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Boundaries/Boundary2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
+shape = SubResource("WorldBoundaryShape3D_voy8b")
+
+[node name="Boundary3" type="StaticBody3D" parent="Geometry/Boundaries"]
+transform = Transform3D(-1.31134e-07, -3, -1.31134e-07, 0, -1.31134e-07, 3, -3, 1.31134e-07, 5.73206e-15, 14.9244, -25.8301, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Boundaries/Boundary3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
+shape = SubResource("WorldBoundaryShape3D_voy8b")
+
+[node name="Boundary4" type="StaticBody3D" parent="Geometry/Boundaries"]
+transform = Transform3D(-1.31134e-07, 3, 1.31134e-07, 0, -1.31134e-07, 3, 3, 1.31134e-07, 5.73206e-15, -14.828, -45.9008, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Boundaries/Boundary4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29154, -0.478648, 14.5776)
+shape = SubResource("WorldBoundaryShape3D_voy8b")
+
+[node name="Background" type="MeshInstance3D" parent="Geometry"]
 transform = Transform3D(35.3553, -20.279, 5.79228, 0, 40.9576, 5.73576, -35.3553, -20.279, 5.79228, -12.8824, 2.7987, -29.9457)
 mesh = SubResource("QuadMesh_xqfqx")
 skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("ShaderMaterial_fwoeg")
 
-[node name="LevelRegion" type="NavigationRegion3D" parent="."]
+[node name="LevelRegion" type="NavigationRegion3D" parent="Geometry"]
 navigation_mesh = SubResource("NavigationMesh_wjab8")
 script = SubResource("GDScript_5raeo")
 
-[node name="Arena" type="MeshInstance3D" parent="LevelRegion"]
+[node name="Arena" type="MeshInstance3D" parent="Geometry/LevelRegion"]
 transform = Transform3D(35, 0, 0, 0, 50, 0, 0, 0, 40, 0, -25, 0)
 mesh = SubResource("BoxMesh_8c06b")
 surface_material_override/0 = SubResource("StandardMaterial3D_p4mal")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="LevelRegion/Arena"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Geometry/LevelRegion/Arena"]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelRegion/Arena/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/LevelRegion/Arena/StaticBody3D"]
 shape = SubResource("BoxShape3D_ixfpw")
 
-[node name="rubble" type="Node3D" parent="LevelRegion/Arena"]
+[node name="rubble" type="Node3D" parent="Geometry/LevelRegion/Arena"]
 transform = Transform3D(-2.49779e-09, 0, -0.0571429, 0, 0.04, 0, 0.05, 0, -2.18557e-09, 0.528437, 0.408525, 0.262145)
 
-[node name="rubble_large" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.23923, 0.242122, 0.135395)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large4" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large4" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5.04252, 0.242122, 3.07778)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large5" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large5" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5.04252, 0.242122, 8.92667)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large6" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large6" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5.04252, 0.242122, 14.9297)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large16" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large16" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(-4.09906e-08, -1.51808e-08, 1, -0.347296, 0.937756, 0, -0.937756, -0.347296, -4.37114e-08, 5.2386, -5.62032, 13.1778)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large23" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large23" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(0.0330505, 0, 0.999454, 0, 1, 0, -0.999454, 0, 0.0330505, -15.1956, -0.371496, 12.3977)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large24" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large24" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(0.109717, 0, 0.993963, 0, 1, 0, -0.993963, 0, 0.109717, -16.3596, -1.30307, 6.10747)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large22" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large22" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(-0.0478037, 0, -0.998857, 0, 1, 0, 0.998857, 0, -0.0478037, -14.9491, 0.0655854, 3.86328)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large18" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large18" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(-0.3822, 0, 0.92408, 0, 1, 0, -0.92408, 0, -0.3822, -15.7236, 0.0855198, 16.0368)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large7" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large7" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.09079, 0.626399, 18.5611)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large8" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large8" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.80269, 0.650325, 18.3123)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large9" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large9" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7311, 0.242122, 18.3123)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large2" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large2" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.37659, 0.242122, 0.135395)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large15" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large15" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(0.866653, 0.498911, 5.82878e-09, -0.498911, 0.866653, 2.18081e-08, 5.82878e-09, -2.18081e-08, 1, -10.8406, -5.82105, 0.135394)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large17" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large17" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(0.997267, 0.0738823, 1.19464e-10, -0.0738823, 0.997267, 3.22949e-09, 1.19467e-10, -3.2295e-09, 1, -0.871612, -5.82105, 0.135394)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large3" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large3" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7124, 0.242122, 0.135394)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large13" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large13" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(0.0989376, 7.05431e-09, -0.995094, -0.22581, 0.973913, -0.0224512, 0.969135, 0.226923, 0.0963566, -9.608, 0.0706704, 3.23354)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
 
-[node name="rubble_large14" type="MeshInstance3D" parent="LevelRegion/Arena/rubble"]
+[node name="rubble_large14" type="MeshInstance3D" parent="Geometry/LevelRegion/Arena/rubble"]
 transform = Transform3D(0.0989376, -1.50736e-08, -0.995094, 0.27909, 0.959864, 0.0277486, 0.955155, -0.280466, 0.0949666, -9.608, 0.242122, 15.7804)
 layers = 2
 mesh = SubResource("ArrayMesh_n7kne")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
+surface_material_override/0 = ExtResource("18_ayyvc")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(0.707107, 0.122788, 0.696364, 0, 0.984808, -0.173648, -0.707107, 0.122788, 0.696364, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 75, 75)
+projection = 1
+current = true
+fov = 101.87
+size = 45.296
+near = 0.33
+far = 160.0
+
+[node name="dragon" parent="." instance=ExtResource("21_6hbue")]
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("22_64gcn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2129, 0.290466, 10.9295)

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://drbyw06gxe553"]
+
+[ext_resource type="Texture2D" uid="uid://jfrw0k848ldp" path="res://Textures/Cave Wall/7/7_diffuseOriginal.bmp" id="1_v7qqv"]
+[ext_resource type="Material" uid="uid://bwkkk4orcobti" path="res://Shaders/basic_outline_material.tres" id="2_6a3ll"]
+
+[resource]
+next_pass = ExtResource("2_6a3ll")
+albedo_color = Color(0.791999, 0.791999, 0.791999, 1)
+albedo_texture = ExtResource("1_v7qqv")
+metallic = 0.33
+metallic_specular = 0.53
+roughness = 0.97
+rim_enabled = true
+rim = 0.03
+rim_tint = 0.43
+clearcoat_enabled = true
+clearcoat = 0.2
+anisotropy_enabled = true
+ao_light_affect = 1.0

@@ -9,7 +9,7 @@ class_name RockCover
 var hasHitTerrain: bool = false
 
 func _ready():
-	Sound.Shoot.playing = true
+	SoundManager.Shoot.playing = true
 	await get_tree().create_timer(TimeLimit).timeout
 	GameManager.clear_cover_rock(self)
 	return
@@ -43,7 +43,7 @@ func _on_collision(collider):
 	var collisionLayerName = GameManager.get_layer(collisionLayer)
 
 	if collisionLayerName == "Terrain" && !hasHitTerrain:
-		Sound.Hit2.playing = true
+		SoundManager.Hit2.playing = true
 		hasHitTerrain = true
 
 func destroy_rock():
