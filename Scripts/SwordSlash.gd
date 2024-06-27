@@ -2,7 +2,7 @@ extends Projectile
 
 @export var knockback: float = 5
 @export var DamageArea: Area3D
-@export var particleSystem: GPUParticles3D
+@export var particleSystem: CPUParticles3D
 
 var hit_enemies = []
 
@@ -11,6 +11,7 @@ func _ready():
 	particleSystem.emitting = true
 	await get_tree().create_timer(0.35).timeout
 	queue_free()
+	pass
 
 func _physics_process(delta):
 	super._physics_process(delta)

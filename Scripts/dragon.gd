@@ -2,6 +2,7 @@ extends Node3D
 
 @export var dragon_animation_player: AnimationPlayer
 @export var dragon_animation_tree: AnimationTree
+@export var debug = false;
 
 enum State
 {
@@ -38,13 +39,15 @@ var isDead: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if(debug):
+		return
 	Ground_FSM = dragon_animation_tree.get("parameters/Ground_FSM/playback")
 	Stand_FSM = dragon_animation_tree.get("parameters/Stand_FSM/playback")
 	dragon_animation_tree.set("parameters/Transition/transition_request", "GroundState")
 	pass
 
 func _process(delta):
-	if(isDead):
+	if(isDead || debug):
 		return
 	animation_time_remaining -= delta
 
@@ -74,7 +77,7 @@ func _process(delta):
 	pass
 
 func take_damage(damage: int):
-	if(isDead):
+	if(isDead || debug):
 		return
 	currentHealth = currentHealth - damage
 	if currentState != State.Stand && currentHealth <= 50:

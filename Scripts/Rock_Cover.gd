@@ -1,4 +1,5 @@
 extends Projectile
+class_name RockCover
 
 @export var knockback: float = 15
 @export var TimeLimit: float = 30

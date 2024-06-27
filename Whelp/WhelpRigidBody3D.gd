@@ -1,4 +1,5 @@
 extends RigidBody3D
+class_name Whelp
 
 @export var health: int = 5
 @export var movement_speed: float = 5.0
@@ -21,6 +22,9 @@ var attacking = false
 func _ready():
 	anim_tree["parameters/State/transition_request"] = "BaseState"
 	nav_agent.velocity_computed.connect(Callable(_on_velocity_computed))
+
+func init(spawnLocation: Vector3):
+	global_position = spawnLocation
 
 func take_damage(amount: int):
 	health -= amount

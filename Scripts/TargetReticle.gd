@@ -1,7 +1,11 @@
 extends Node
+class_name TargetReticle
 
 @export var particleSystem: GPUParticles3D
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	particleSystem.emitting = true
+func init(pos: Vector3, time: float):
+	particleSystem.lifetime = time
+	self.global_position = pos
+	particleSystem.emitting = true;
+	await get_tree().create_timer(time).timeout
+	self.queue_free()

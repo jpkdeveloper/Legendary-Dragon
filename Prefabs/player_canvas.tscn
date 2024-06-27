@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://de1rcyoxbeq62"]
+
+[ext_resource type="Script" path="res://Scripts/Label.gd" id="1_5ybj1"]
+
+[node name="PlayerCanvas" type="CanvasLayer" node_paths=PackedStringArray("player", "label1", "label2")]
+layer = -1
+follow_viewport_enabled = true
+script = ExtResource("1_5ybj1")
+player = NodePath("")
+label1 = NodePath("")
+label2 = NodePath("")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Times Hit: 0"
+
+[node name="Label2" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -91.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "Times Hit: 0"

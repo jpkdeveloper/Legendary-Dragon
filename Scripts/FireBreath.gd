@@ -1,7 +1,7 @@
 extends Projectile
 
-@onready var particleSystem1 := $FireBreathTrail1 as GPUParticles3D
-@onready var particleSystem2 := $FireBreathTrail2 as GPUParticles3D
+@onready var particleSystem1 := $FireBreathTrail1 as CPUParticles3D
+@onready var particleSystem2 := $FireBreathTrail2 as CPUParticles3D
 @export var DamageArea: Area3D
 
 var timedOut: bool = false

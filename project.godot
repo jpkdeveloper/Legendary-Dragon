@@ -10,16 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Test"
+config/name="Godot-Wild-Jam-70"
 run/main_scene="res://Scenes/otherLevel.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-GameManager="*res://Scripts/GameManager.gd"
-Sound="*res://Prefabs/sound.tscn"
-Projectile="*res://Scripts/Projectile.gd"
+GameManager="*res://Prefabs/game_manager.tscn"
 
 [editor_plugins]
 

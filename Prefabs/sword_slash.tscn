@@ -28,11 +28,12 @@ orientation = 1
 [sub_resource type="BoxShape3D" id="BoxShape3D_x0nb6"]
 size = Vector3(2.10098, 1.5564, 2.06601)
 
-[node name="SwordSlash" type="CharacterBody3D" node_paths=PackedStringArray("DamageArea")]
+[node name="SwordSlash" type="CharacterBody3D" node_paths=PackedStringArray("DamageArea", "particleSystem")]
 collision_layer = 32
 collision_mask = 4
 script = ExtResource("1_3k3lk")
 DamageArea = NodePath("Area3D")
+particleSystem = NodePath("SwordSlashParticle")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.167313)

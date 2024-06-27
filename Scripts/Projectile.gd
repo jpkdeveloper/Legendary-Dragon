@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name Projectile
 
 func change_velocity(local_direction: Vector3, speed: float):
 	velocity = local_direction * speed
