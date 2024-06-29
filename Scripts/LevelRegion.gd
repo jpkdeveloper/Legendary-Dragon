@@ -1,4 +1,10 @@
 extends Node
+class_name LevelRegion
+
+@export var Camera: Camera3D
+@export var PlayerRef: PlayerCharacter
+@export var DragonRef: Dragon
+@export var ArenaRef: Arena
 
 @export var MAXROCKS: int = 2
 @export var MAXWHELPS: int = 20
@@ -18,39 +24,39 @@ var rock_cover_occupied_array: = []
 
 func _ready():
 	currentWhelps.resize(MAXWHELPS)
-	rock_cover_occupied_array.resize(MAXROCKS)
+	rock_cover_occupied_array.resize(rock_cover_points.size())
 
 func add_rock_cover() -> RockCover:
-	if count_non_null_elements(rock_cover_occupied_array) > MAXROCKS:
+	if count_non_null_elements(rock_cover_occupied_array) >= MAXROCKS:
 		remove_oldest_rock_cover()
 
 	var indices = find_empty_indices(rock_cover_occupied_array)
 	var index = select_random_element(indices)
 
-	var rock_cover = rock_cover_prefab.instantiate()
+	var rock_cover = rock_cover_prefab.instantiate() as RockCover
 	get_tree().root.get_child(0).add_child(rock_cover)
 
-	rock_cover_occupied_array[index][0] = rock_cover
-	rock_cover_occupied_array[index][1] = Time.get_unix_time_from_system()
+	rock_cover_occupied_array[index] = ([rock_cover, Time.get_unix_time_from_system()])
 	rock_cover.global_position = rock_cover_points[index].global_position
 
 	return rock_cover
 
 func remove_oldest_rock_cover():
 	var oldest_rock_index = find_oldest_cover_rock_index(rock_cover_occupied_array)
+	print("oldest index: ", oldest_rock_index)
 	if oldest_rock_index != -1:
 		rock_cover_occupied_array[oldest_rock_index][0].destroy_rock()
-		rock_cover_occupied_array[oldest_rock_index].remove()
+		rock_cover_occupied_array[oldest_rock_index] = null
 
 func remove_rock_cover(cover_rock: RockCover):
-	for i in rock_cover_occupied_array:
-		if rock_cover_occupied_array[i][0] == cover_rock:
+	for i in range(rock_cover_occupied_array.size()):
+		if rock_cover_occupied_array[i] != null && rock_cover_occupied_array[i][0] == cover_rock:
 			rock_cover_occupied_array[i][0].destroy_rock()
-			rock_cover_occupied_array[i].remove()
+			rock_cover_occupied_array[i] = null
 			return
 
 func remove_all_rock_covers():
-	for i in rock_cover_occupied_array:
+	for i in range(rock_cover_occupied_array.size()):
 		if rock_cover_occupied_array[i] != null:
 			rock_cover_occupied_array[i][0].destroy_rock()
 			rock_cover_occupied_array[i] = null
@@ -70,7 +76,7 @@ func add_whelp_spawns():
 				break
 
 func remove_whelp_spawn(whelp: Whelp):
-	for i in currentWhelps:
+	for i in range(currentWhelps.size()):
 		if(currentWhelps[i] == whelp):
 			whelp.queue_free()
 			currentWhelps[i] = null
@@ -85,19 +91,19 @@ func remove_whelp_spawns():
 			return
 	pass
 
-func count_non_null_elements(arr):
+func count_non_null_elements(arr: Array):
 	var count = 0
 	for element in arr:
 		if element != null:
 			count += 1
 	return count
 
-func find_oldest_cover_rock_index(arr):
+func find_oldest_cover_rock_index(arr: Array):
 	var oldest_index = -1
 	var oldest_time = INF
 	for i in range(len(arr)):
-		if arr[i] != null and arr[i].second < oldest_time:
-			oldest_time = arr[i].second
+		if arr[i] != null and arr[i][1] < oldest_time:
+			oldest_time = arr[i][1]
 			oldest_index = i
 	return oldest_index
 
@@ -108,7 +114,7 @@ func find_empty_indices(arr):
 			empty_indices.append(i)
 	return empty_indices
 
-func select_random_element(arr):
+func select_random_element(arr: Array):
 	if len(arr) > 0:
 		return arr[randi() % len(arr)]
 	return -1

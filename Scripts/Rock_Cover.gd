@@ -11,7 +11,7 @@ var hasHitTerrain: bool = false
 func _ready():
 	SoundManager.Shoot.playing = true
 	await get_tree().create_timer(TimeLimit).timeout
-	GameManager.clear_cover_rock(self)
+	GameManager.get_level_region().remove_rock_cover(self)
 	return
 
 func _physics_process(delta):

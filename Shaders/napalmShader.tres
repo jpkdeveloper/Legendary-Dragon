@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=22 format=3 uid="uid://def828knekiee"]
+[gd_resource type="VisualShader" load_steps=20 format=3 uid="uid://def828knekiee"]
 
 [sub_resource type="VisualShaderNodeVec2Parameter" id="VisualShaderNodeVec2Parameter_o746v"]
 parameter_name = "Tiling"
@@ -49,13 +49,6 @@ varying_type = 4
 source = 5
 
 [sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_ryw3y"]
-
-[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_x5d4r"]
-parameter_name = "Black_Is_Alpha"
-
-[sub_resource type="VisualShaderNodeSwitch" id="VisualShaderNodeSwitch_iu5um"]
-default_input_values = [0, false, 1, Vector3(1, 1, 1), 2, Vector3(0, 0, 0)]
-op_type = 4
 
 [sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_r2qir"]
 parameter_name = "Emissions"
@@ -168,12 +161,12 @@ void fragment() {
 
 // Output:0
 	ALBEDO = vec3(n_out20p0.xyz);
-	ALPHA = n_out20p4;
 	EMISSION = vec3(n_out41p0.xyz);
 
 
 }
 "
+graph_offset = Vector2(192.156, 99.3837)
 varyings/WorldPos = "0,4"
 nodes/vertex/2/node = SubResource("VisualShaderNodeInput_hqeij")
 nodes/vertex/2/position = Vector2(-912.858, 205.818)
@@ -213,10 +206,6 @@ nodes/fragment/21/node = SubResource("VisualShaderNodeVaryingGetter_di4hi")
 nodes/fragment/21/position = Vector2(-1640, -80)
 nodes/fragment/34/node = SubResource("VisualShaderNodeVectorOp_ryw3y")
 nodes/fragment/34/position = Vector2(-420, 100)
-nodes/fragment/37/node = SubResource("VisualShaderNodeBooleanParameter_x5d4r")
-nodes/fragment/37/position = Vector2(660, -80)
-nodes/fragment/39/node = SubResource("VisualShaderNodeSwitch_iu5um")
-nodes/fragment/39/position = Vector2(1180, 140)
 nodes/fragment/41/node = SubResource("VisualShaderNodeColorParameter_r2qir")
 nodes/fragment/41/position = Vector2(940, 680)
-nodes/fragment/connections = PackedInt32Array(10, 0, 11, 1, 11, 0, 12, 0, 13, 0, 12, 1, 16, 0, 17, 1, 15, 0, 17, 0, 3, 0, 20, 0, 14, 0, 3, 2, 12, 0, 34, 1, 17, 0, 34, 0, 34, 0, 3, 0, 37, 0, 39, 0, 18, 0, 20, 1, 20, 0, 39, 1, 20, 4, 39, 2, 41, 0, 0, 5, 20, 0, 0, 0, 8, 0, 11, 0, 39, 0, 0, 1, 20, 4, 0, 1)
+nodes/fragment/connections = PackedInt32Array(10, 0, 11, 1, 11, 0, 12, 0, 13, 0, 12, 1, 16, 0, 17, 1, 15, 0, 17, 0, 3, 0, 20, 0, 14, 0, 3, 2, 12, 0, 34, 1, 17, 0, 34, 0, 34, 0, 3, 0, 18, 0, 20, 1, 41, 0, 0, 5, 20, 0, 0, 0, 8, 0, 11, 0)

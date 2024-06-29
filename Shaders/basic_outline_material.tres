@@ -3,7 +3,7 @@
 [ext_resource type="Shader" path="res://Shaders/outline.gdshader" id="1_hxwgy"]
 
 [resource]
-render_priority = -1
+render_priority = 2
 shader = ExtResource("1_hxwgy")
 shader_parameter/outline_color = Color(0.0196078, 0, 0, 1)
 shader_parameter/outline_width = 2.0

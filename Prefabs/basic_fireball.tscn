@@ -8,8 +8,12 @@
 render_priority = 1
 shader = ExtResource("2_dtkuy")
 shader_parameter/Scroll_Speed = 2.0
+shader_parameter/Noise_Tiling = Vector2(1, 1)
+shader_parameter/Noise_Speed = 1.0
 shader_parameter/Tiling = Vector2(1, 1)
 shader_parameter/Offset = 0.0
+shader_parameter/Angle = 0.0
+shader_parameter/AngleAxis = Vector3(0, 1, 0)
 shader_parameter/Color = Color(0.896861, 0.0131756, 0, 1)
 shader_parameter/Fresnel_Power = 0.78
 shader_parameter/Fresnel_Color = Color(0.632271, 0.493593, 0, 1)

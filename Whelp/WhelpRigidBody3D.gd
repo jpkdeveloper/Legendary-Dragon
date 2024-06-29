@@ -8,7 +8,6 @@ class_name Whelp
 @export var attack_delay_seconds: float = 1.5
 @export var attack_time_seconds: float = 0.6
 
-@onready var player = $/root/Level/PlayerCharacter
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var anim_tree: AnimationTree = $Model/whelp_anim_tree
 @onready var anim_player: AnimationPlayer = $Model/whelp_anim_player
@@ -27,6 +26,8 @@ func init(spawnLocation: Vector3):
 	global_position = spawnLocation
 
 func take_damage(amount: int):
+	if(isDead):
+		return
 	health -= amount
 	if(health <= 0):
 		_die();
@@ -58,13 +59,15 @@ func look_follow(state: PhysicsDirectBodyState3D, current_transform: Transform3D
 		state.angular_velocity = local_speed * forward_dir.cross(target_dir) / state.step
 
 func _integrate_forces(state):
-	look_follow(state, global_transform, player.global_transform.origin)
+	var level = GameManager.get_level_region() as LevelRegion
+	look_follow(state, global_transform, level.PlayerRef.global_transform.origin)
 
 func _process(_delta):
 	if isDead:
 		return
+	var level = GameManager.get_level_region() as LevelRegion
 	var time = Time.get_unix_time_from_system()
-	var distance = global_position.distance_to(player.global_position)
+	var distance = global_position.distance_to(level.PlayerRef.global_position)
 
 	if attacking:
 		if time < last_attack_time + attack_time_seconds:
@@ -77,9 +80,9 @@ func _process(_delta):
 
 	if distance > attack_range:
 		# Move towards the player
-		if nav_agent.target_position != player.global_position:
+		if nav_agent.target_position != level.PlayerRef.global_position:
 			# Player has moved since the last path, update destination
-			nav_agent.target_position = player.global_position
+			nav_agent.target_position = level.PlayerRef.global_position
 	else:
 		# Within attack range
 		nav_agent.target_position = global_position # Stop moving

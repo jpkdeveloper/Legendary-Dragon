@@ -29,7 +29,6 @@ func _physics_process(delta):
 				var direction = rigidbody.global_position - global_position
 				rigidbody.apply_impulse(direction * knockback)
 
-			print("Attacked %s" % collisionLayerName)
 			SoundManager.Hit1.playing = true
 			collider.take_damage(1)
 

@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name PlayerCharacter
 
 const SPEED = 5.0
 
@@ -14,7 +15,6 @@ const SPEED = 5.0
 @export var knight_invincibility_time: float = 2
 @export var dash_knockback_amount: float = 12
 
-@onready var camera: Camera3D = $/root/Level/CameraPivot/Camera3D
 @onready var knight_model: Node3D = $KnightModel
 @onready var knight_animation_player: AnimationPlayer = $KnightModel/playerCharacter_anim_player
 @onready var knight_animation_tree: AnimationTree = $KnightModel/playerCharacter_anim_tree
@@ -52,8 +52,9 @@ func _ready():
 
 func _get_mouse_pos_3d(ray_length=1000):
 	var mouse_pos = get_viewport().get_mouse_position()
-	var from = camera.project_ray_origin(mouse_pos)
-	var to = from + camera.project_ray_normal(mouse_pos) * ray_length
+	var levelRegion = GameManager.get_level_region()
+	var from = levelRegion.Camera.project_ray_origin(mouse_pos)
+	var to = from + levelRegion.Camera.project_ray_normal(mouse_pos) * ray_length
 	return Plane(Vector3.UP, 0).intersects_ray(from, to)
 
 func _rotate_to_face_dir(direction):

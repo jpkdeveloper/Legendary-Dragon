@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://c1btqri4f3l0r"]
+
+[ext_resource type="Shader" uid="uid://b6fmowvo0dhga" path="res://Shaders/fresnelTexture.tres" id="1_7cjd5"]
+[ext_resource type="Texture2D" uid="uid://dblvqxebjxfn2" path="res://Textures/Noise_And_Decals/Noise/Perlin/Perlin_15-512x512.png" id="2_4wupr"]
+[ext_resource type="Texture2D" uid="uid://t7saw6quyif2" path="res://Textures/Volcano/4/4_diffuseOriginal.bmp" id="2_cnmaa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_13h28"]
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_13h28")
+shader = ExtResource("1_7cjd5")
+shader_parameter/Scroll_Speed = 0.2
+shader_parameter/Noise_Tiling = Vector2(2.365, 2.525)
+shader_parameter/Noise_Speed = 0.09
+shader_parameter/Tiling = Vector2(21.88, 34.28)
+shader_parameter/Offset = 0.0
+shader_parameter/Angle = 0.0
+shader_parameter/AngleAxis = Vector3(0, 1, 0)
+shader_parameter/Color = Color(0.40799, 0.437603, 0.762334, 1)
+shader_parameter/Fresnel_Power = 0.505
+shader_parameter/Fresnel_Color = Color(0.175068, 0.139945, 0.115246, 1)
+shader_parameter/Black_Is_Alpha = false
+shader_parameter/Noise_Texture = ExtResource("2_4wupr")
+shader_parameter/Texture2DParameter = ExtResource("2_cnmaa")

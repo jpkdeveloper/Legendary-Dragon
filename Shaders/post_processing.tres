@@ -1,17 +1,21 @@
 [gd_resource type="Environment" format=3 uid="uid://bckojtyky0xlo"]
 
 [resource]
-background_color = Color(0.112912, 0.131517, 0.11951, 1)
-background_energy_multiplier = 0.72
+background_color = Color(0.200098, 0.227878, 0.209941, 1)
+background_energy_multiplier = 0.0
 background_canvas_max_layer = -1
 ambient_light_source = 2
-ambient_light_color = Color(0.172981, 0.15165, 0.121332, 1)
-ambient_light_energy = 5.08
+ambient_light_color = Color(0.250705, 0.167734, 0.0812658, 1)
+ambient_light_energy = 6.71
 tonemap_mode = 2
-tonemap_exposure = 0.9
-tonemap_white = 0.3
+tonemap_exposure = 0.82
+tonemap_white = 0.38
 glow_normalized = true
 glow_intensity = 2.59
 glow_strength = 0.9
 glow_bloom = 0.43
 glow_hdr_threshold = 1.03
+fog_light_color = Color(0.0148753, 0.0180037, 0.0236408, 1)
+fog_light_energy = 7.1
+fog_sun_scatter = 7.8
+fog_height = -2.3

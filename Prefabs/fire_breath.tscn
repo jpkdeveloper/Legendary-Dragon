@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://nq0cj4vf2nq8" path="res://Textures/Noise_And_Decals/Decals/Flames/fire_29.png" id="2_hs2uq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7m87k"]
+render_priority = 5
 transparency = 4
 blend_mode = 1
 vertex_color_use_as_albedo = true
@@ -44,6 +45,7 @@ offsets = PackedFloat32Array(0.0205128, 0.723077, 0.998291, 1)
 colors = PackedColorArray(1, 0.227451, 0.0705882, 1, 0.728599, 0, 0.13755, 1, 1, 0.54902, 0, 1, 0.999977, 0.734197, 0.691055, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxinl"]
+render_priority = 5
 transparency = 4
 blend_mode = 1
 vertex_color_use_as_albedo = true

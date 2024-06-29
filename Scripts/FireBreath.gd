@@ -10,7 +10,6 @@ func _ready():
 	SoundManager.Fire.playing = true
 	await get_tree().create_timer(3.0).timeout
 	_time_out()
-	queue_free()
 
 func _physics_process(delta):
 	if(timedOut):
@@ -41,5 +40,5 @@ func _time_out():
 	timedOut = true
 	particleSystem1.emitting = false
 	particleSystem2.emitting = false
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.1).timeout
 	queue_free()

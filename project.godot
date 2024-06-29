@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Godot-Wild-Jam-70"
-run/main_scene="res://Scenes/primaryLevel.tscn"
+run/main_scene="res://Scenes/load_scene.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,7 +19,6 @@ config/icon="res://icon.svg"
 
 GameManager="*res://Prefabs/game_manager.tscn"
 SoundManager="*res://Prefabs/sound_manager.tscn"
-PrimaryLevel="*res://Scenes/primaryLevel.tscn"
 ParticleManager="*res://Prefabs/particle_manager.tscn"
 
 [editor_plugins]

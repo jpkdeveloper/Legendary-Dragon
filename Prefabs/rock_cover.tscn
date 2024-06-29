@@ -76,7 +76,7 @@ transform = Transform3D(1, 0, -1.15849e-14, 0, 1, 0, 1.15849e-14, 0, 1, 8.28637,
 collision_layer = 4
 script = ExtResource("1_8apon")
 knockback = 5.0
-TimeLimit = 8.0
+TimeLimit = 12.0
 DamageArea = NodePath("Area3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

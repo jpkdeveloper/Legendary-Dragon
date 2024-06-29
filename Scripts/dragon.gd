@@ -1,7 +1,9 @@
 extends Node3D
+class_name Dragon
 
 @export var dragon_animation_player: AnimationPlayer
 @export var dragon_animation_tree: AnimationTree
+@export var transitionTime: float = 1.0
 @export var debug = false;
 
 enum State
@@ -11,29 +13,35 @@ enum State
 }
 
 var groundPatterns: Array = [
-	["Ground_Roar_Summon", "Ground_UpwardFireball", "Ground_UpwardFireball", "Ground_UpwardFireball"],
-	["Ground_Roar_Summon", "Ground_Roar_Summon", "Ground_Roar_Rocks", "Ground_FireBreath1"],
-	["Ground_Roar_Rocks", "Ground_FireBreath1"],
-	["Ground_Roar_Rocks", "Ground_FireBreath2"],
-	["Ground_UpwardFireball", "Ground_UpwardFireball", "Ground_Roar_Rocks", "Ground_FireBreath1"],
-	["Ground_UpwardFireball", "Ground_Roar_Summon", "Ground_UpwardFireball", "Ground_UpwardFireball"],
+	["Ground_Fireball_Points_Player", "Ground_Roar_Summon"],
+	["Ground_Roar_Rocks", "Ground_FireBreath_1"],
+	["Ground_Roar_Rocks", "Ground_FireBreath_2"],
+	["Ground_Fireball_Points_Player", "Ground_Roar_Rocks", "Ground_FireBreath_1"],
+	["Ground_Roar_Rocks", "Ground_Fireball_Points_Player", "Ground_FireBreath_2"],
+	["Ground_Fireball_Points_Even", "Ground_Pound", "Ground_Roar_Summon"],
+	["Ground_Fireball_Points_Odd", "Ground_Pound", "Ground_Roar_Summon"],
+	["Ground_Fireball_Points_All", "Ground_Roar_Rocks", "Ground_Pound"],
+	["Ground_Roar_Rocks", "Ground_Pound", "Ground_FireBreath_1"],
+	["Ground_Pound", "Ground_Roar_Rocks", "Ground_FireBreath_2"],
+	["Ground_Fireball_Points_Player", "Ground_Pound"],
+	["Ground_Roar_Summon", "Ground_Roar_Summon", "Ground_Pound"]
 ]
 
 var standPatterns: Array = [
 	["Stand_Roar_Summon", "Stand_Roar_Rocks", "Stand_Gust"],
-	["Stand_Fireball", "Stand_Fireball", "Stand_Gust"],
-	["Stand_Roar_Summon", "Stand_Gust", "Stand_Roar_Rocks"],
+	["Stand_Fireball_Points_Player", "Stand_Gust"],
+	["Stand_Roar_Summon", "Stand_Fireball_Points_Player", "Stand_Roar_Rocks"],
+	["Stand_Fireball_Points_All", "Stand_Roar_Rocks", "Stand_Gust"],
 ]
 
 var animationQueue: Array = []
 
 var currentState: State
 var currentHealth: int = 100
-var transitionTime: float = 0.5
 var Ground_FSM: AnimationNodeStateMachinePlayback
 var Stand_FSM: AnimationNodeStateMachinePlayback
 
-var animation_time_remaining = 0.0  # Remaining cooldown time
+var transition_time_remaining = 0.0  # Remaining cooldown time
 
 var isDead: bool = false
 
@@ -49,9 +57,18 @@ func _ready():
 func _process(delta):
 	if(isDead || debug):
 		return
-	animation_time_remaining -= delta
 
-	if(animation_time_remaining > 0):
+	if(currentState == State.Ground):
+		var current_animation = Ground_FSM.get_current_node()
+		if(current_animation != "Ground_Idle"):
+			return
+	else:
+		var current_animation = Stand_FSM.get_current_node()
+		if(current_animation != "Stand_Idle"):
+			return
+
+	transition_time_remaining -= delta
+	if(transition_time_remaining > 0):
 		return
 
 	if animationQueue != null && animationQueue.size() > 0:
@@ -63,10 +80,11 @@ func _process(delta):
 			Stand_FSM.travel(animationQueue[0])
 			time = Stand_FSM.get_current_length()
 		animationQueue.pop_front()
-		animation_time_remaining = time + transitionTime
+
+		transition_time_remaining = transitionTime
 		return
 
-	if(currentState == State.Ground):
+	elif(currentState == State.Ground):
 		var randomIndex = randi() % groundPatterns.size()
 		var selectedPattern = groundPatterns[randomIndex]
 		animationQueue = groundPatterns[randomIndex].duplicate()
@@ -80,9 +98,10 @@ func take_damage(damage: int):
 	if(isDead || debug):
 		return
 	currentHealth = currentHealth - damage
-	if currentState != State.Stand && currentHealth <= 50:
+	if currentState != State.Stand && currentHealth <= 90:
 		dragon_animation_tree.set("parameters/Transition/transition_request", "StandState")
 		animationQueue.clear()
+		transition_time_remaining = 0
 		currentState = State.Stand
 	if(currentHealth <= 0):
 		die()
