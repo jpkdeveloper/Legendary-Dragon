@@ -3,11 +3,14 @@ class_name LevelRegion
 
 @export var Camera: Camera3D
 @export var PlayerRef: PlayerCharacter
+@export var PlayerHealthRef: PlayerHealth
 @export var DragonRef: Dragon
+@export var FrameBufferRef: FrameBuffer
 @export var ArenaRef: Arena
+@export var WindRef: Winds
 
 @export var MAXROCKS: int = 2
-@export var MAXWHELPS: int = 20
+@export var MAXWHELPS: int = 12
 
 @export var RockSpawnHeight: float = 30
 @export var WhelpSpawnHeight: float = 30
@@ -71,7 +74,7 @@ func add_whelp_spawns():
 		var pointLocation = spawn_point.global_position;
 		whelp_summon.init(Vector3(pointLocation.x, WhelpSpawnHeight, pointLocation.z))
 		for j in range(currentWhelps.size()):
-			if(currentWhelps[j] != null):
+			if(currentWhelps[j] == null):
 				currentWhelps[j] = whelp_summon
 				break
 
@@ -119,7 +122,7 @@ func select_random_element(arr: Array):
 		return arr[randi() % len(arr)]
 	return -1
 
-func is_array_full(arr) -> bool:
+func is_array_full(arr: Array) -> bool:
 	for element in arr:
 		if element == null:
 			return false

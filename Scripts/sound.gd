@@ -7,6 +7,13 @@ extends Node
 @export var Fire: AudioStreamPlayer
 @export var Roar1: AudioStreamPlayer
 @export var Roar2: AudioStreamPlayer
+@export var PlayerAttack: AudioStreamPlayer
+@export var PlayerHurt: AudioStreamPlayer
+@export var PlayerDeath : AudioStreamPlayer
+@export var Charge: AudioStreamPlayer
+@export var WhelpAttack: AudioStreamPlayer
+@export var WhelpDeath : AudioStreamPlayer
+@export var Wind : AudioStreamPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready():

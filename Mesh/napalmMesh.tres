@@ -7,8 +7,6 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u2xb4"]
 render_priority = -1
 shader = ExtResource("1_nm7oo")
-shader_parameter/outline_color = Color(0, 0, 0, 1)
-shader_parameter/outline_width = 2.265
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fl115"]
 render_priority = 0

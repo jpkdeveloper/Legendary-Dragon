@@ -8,3 +8,6 @@ func playRoar1():
 
 func playRoar2():
 	SoundManager.Roar2.playing = true;
+
+func playHit2():
+	SoundManager.Hit2.playing = true;

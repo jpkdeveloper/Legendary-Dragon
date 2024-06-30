@@ -5,6 +5,7 @@ const SPEED = 5.0
 
 @export var knight_attack_animation: String = "1H_Attack_Horizontal"
 @export var knight_attack_particle_prefab: PackedScene
+@export var knight_material: Material
 @export var damage_taken: int = 0
 @export var knight_damage: int = 10
 @export var knight_base_attack_speed: float = 0.5
@@ -14,11 +15,15 @@ const SPEED = 5.0
 @export var knight_base_dash_time_secs: float = 0.12
 @export var knight_invincibility_time: float = 2
 @export var dash_knockback_amount: float = 12
+@export var hit_color: Color
+@export var flicker_duration: float
 
 @onready var knight_model: Node3D = $KnightModel
 @onready var knight_animation_player: AnimationPlayer = $KnightModel/playerCharacter_anim_player
 @onready var knight_animation_tree: AnimationTree = $KnightModel/playerCharacter_anim_tree
 @onready var dash_knockback_area: Area3D = $KnightModel/DashKnockbackCollider
+
+var delta_time: float
 
 var attack_cooldown_timer: float = 0
 var dash_cooldown_timer: float = 0
@@ -33,12 +38,25 @@ var dash_time: float = 0
 var dashing = false
 var dash_knockback_set = {}
 
+var _knight_shader: StandardMaterial3D
+var originalColor: Color
+var _current_color: Color
+var current_color: Color:
+	get:
+		return _current_color
+	set(value):
+		_knight_shader.albedo_color = value
+		_current_color = value
+
+var isFlickering: bool = false
+
 func take_damage():
 	if(invincibility_timer > 0):
 		return
 	damage_taken += 1
-	SoundManager.Hit1.playing = true
+	SoundManager.PlayerHurt.playing = true
 	invincibility_timer = knight_invincibility_time
+	_flicker()
 
 func set_knockback(direction: Vector3, magnitude: float):
 	knockback = direction.normalized() * magnitude
@@ -49,6 +67,11 @@ func _ready():
 	var speed_factor = original_duration / knight_base_attack_speed
 	knight_animation_tree["parameters/AttackScale1/scale"] = speed_factor;
 	knight_animation_tree["parameters/AttackScale2/scale"] = speed_factor;
+	knight_animation_tree["parameters/ChargeScale/scale"] = 2.5
+	_knight_shader = knight_material as StandardMaterial3D
+	originalColor = _knight_shader.albedo_color
+	current_color = originalColor
+
 
 func _get_mouse_pos_3d(ray_length=1000):
 	var mouse_pos = get_viewport().get_mouse_position()
@@ -72,8 +95,14 @@ func _dash():
 				var push_dir = rigidbody.global_position - global_position
 				rigidbody.apply_impulse(push_dir * dash_knockback_amount)
 				dash_knockback_set[rigidbody.get_instance_id()] = true
+				var collisionLayerName = GameManager.get_layer(collider.get_collision_layer())
+				if collisionLayerName == "Enemy":
+					collider.take_damage(1)
+					SoundManager.Hit1.playing = true
+
 
 func _physics_process(delta):
+	delta_time = delta
 	attack_cooldown_timer -= delta
 	dash_cooldown_timer -= delta
 	invincibility_timer -= delta
@@ -88,6 +117,7 @@ func _physics_process(delta):
 	if dashing:
 		if time >= dash_time + knight_base_dash_time_secs || velocity.length() < SPEED:
 			dashing = false
+			velocity = Vector3(0,0,0)
 			return
 		else:
 			_dash()
@@ -97,7 +127,8 @@ func _physics_process(delta):
 		dash_time = time
 		dash_direction = mouse_dir
 		dash_cooldown_timer = knight_base_dash_cooldown
-		# TODO: Dash animation
+		knight_animation_tree["parameters/ChargeAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+		SoundManager.Charge.playing = true
 		velocity = mouse_dir * knight_base_dash_velocity
 		dash_knockback_set.clear()
 		_dash()
@@ -144,8 +175,10 @@ func _physics_process(delta):
 		velocity += knockback
 
 	move_and_slide()
-
+	if(dashing):
+		return
 	if Input.is_action_pressed("Attack") && attack_cooldown_timer <= 0:
+		SoundManager.PlayerAttack.playing = true
 		knight_animation_tree["parameters/RunAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 		knight_animation_tree["parameters/IdleAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 		attack_cooldown_timer = knight_base_attack_speed;
@@ -159,3 +192,26 @@ func _physics_process(delta):
 		attack_particle.global_position -= forward * 1.5
 
 		attack_particle.change_velocity(mouse_dir, knight_attack_particle_speed)
+
+func _flicker():
+	if(isFlickering):
+		return
+	isFlickering = true
+
+	var flicker_hit = true;
+	while(invincibility_timer * 0.90 > 0 || flicker_hit == false):
+		if(flicker_hit):
+			var tween = create_tween()
+			tween.set_trans(Tween.TRANS_LINEAR)
+			tween.set_ease(Tween.EASE_IN_OUT)
+			tween.tween_property(self, "current_color", hit_color, flicker_duration)
+			await tween.finished
+			flicker_hit = false
+		else:
+			var tween = create_tween()
+			tween.set_trans(Tween.TRANS_LINEAR)
+			tween.set_ease(Tween.EASE_IN_OUT)
+			tween.tween_property(self, "current_color", originalColor, flicker_duration)
+			await tween.finished
+			flicker_hit = true
+	isFlickering = false

@@ -12,6 +12,7 @@ func _ready():
 	SoundManager.Shoot.playing = true
 	await get_tree().create_timer(TimeLimit).timeout
 	GameManager.get_level_region().remove_rock_cover(self)
+	collision_layer = 0
 	return
 
 func _physics_process(delta):
@@ -26,11 +27,9 @@ func _physics_process(delta):
 		for collider in DamageArea.get_overlapping_bodies():
 			var collisionLayerName = GameManager.get_layer(collider.get_collision_layer())
 			if collisionLayerName == "Player":
-				print("Attacked %s" % collider.name)
 				return
 
 			if collisionLayerName == "Enemy":
-				print("Attacked %s" % collider.name)
 				if collider is RigidBody3D:
 					var rigidbody = collider as RigidBody3D
 					var direction = rigidbody.global_position - global_position
@@ -43,7 +42,9 @@ func _on_collision(collider):
 	var collisionLayerName = GameManager.get_layer(collisionLayer)
 
 	if collisionLayerName == "Terrain" && !hasHitTerrain:
+		collision_layer = GameManager.get_bitmask("Rock")
 		SoundManager.Hit2.playing = true
+		ParticleManager.request_shock_wave(global_position, 15)
 		hasHitTerrain = true
 
 func destroy_rock():

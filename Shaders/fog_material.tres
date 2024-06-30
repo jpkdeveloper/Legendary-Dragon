@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dnh6wq12mqd85" path="res://Textures/Noise_And_Decals/Noise/Perlin/Perlin_08-512x512.png" id="2_kda8a"]
 
 [resource]
-render_priority = 1
+render_priority = 4
 shader = ExtResource("1_wvhi5")
 shader_parameter/Scroll_Speed = 0.25
 shader_parameter/Noise_Tiling = Vector2(1, 1)
@@ -13,8 +13,8 @@ shader_parameter/Tiling = Vector2(-30, -10)
 shader_parameter/Offset = 0.0
 shader_parameter/Angle = 80.0
 shader_parameter/AngleAxis = Vector3(1, 1, 1)
-shader_parameter/Color = Color(0.206073, 0.22112, 0.459086, 1)
+shader_parameter/Color = Color(0.191426, 0.204487, 0.429001, 1)
 shader_parameter/Fresnel_Power = 0.505
-shader_parameter/Fresnel_Color = Color(0.36809, 0.303483, 0.262414, 0.529412)
+shader_parameter/Fresnel_Color = Color(0.444562, 0.367973, 0.322962, 0.984314)
 shader_parameter/Black_Is_Alpha = true
 shader_parameter/Texture2DParameter = ExtResource("2_kda8a")

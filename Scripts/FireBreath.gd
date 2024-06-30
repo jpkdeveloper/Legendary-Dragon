@@ -19,7 +19,6 @@ func _physics_process(delta):
 	for collider in DamageArea.get_overlapping_bodies():
 		var collisionLayerName = GameManager.get_layer(collider.get_collision_layer())
 		if collisionLayerName == "Player":
-			print("Attacked %s" % collider.name)
 			collider.take_damage()
 
 	for i in get_slide_collision_count():

@@ -30,6 +30,7 @@ func _physics_process(delta):
 				rigidbody.apply_impulse(direction * knockback)
 
 			SoundManager.Hit1.playing = true
+			ParticleManager.request_hit_particles(global_position)
 			collider.take_damage(1)
 
 	for i in get_slide_collision_count():
@@ -40,9 +41,9 @@ func _physics_process(delta):
 
 func _on_collision(collider):
 	var collisionLayer = collider.get_collision_layer()
+	#print("bits are: ", collisionLayer)
 	var collisionLayerName = GameManager.get_layer(collisionLayer)
-	print("Attacked %s" % collisionLayerName)
 	if collisionLayerName == "Rock":
-		print("Attacked %s" % collider.name)
+		ParticleManager.request_hit_particles(global_position)
 		queue_free()
 		return

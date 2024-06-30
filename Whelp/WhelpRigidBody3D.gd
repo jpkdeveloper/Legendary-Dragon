@@ -59,6 +59,8 @@ func look_follow(state: PhysicsDirectBodyState3D, current_transform: Transform3D
 		state.angular_velocity = local_speed * forward_dir.cross(target_dir) / state.step
 
 func _integrate_forces(state):
+	if isDead:
+		return
 	var level = GameManager.get_level_region() as LevelRegion
 	look_follow(state, global_transform, level.PlayerRef.global_transform.origin)
 
@@ -66,8 +68,9 @@ func _process(_delta):
 	if isDead:
 		return
 	var level = GameManager.get_level_region() as LevelRegion
+	var player = level.PlayerRef as PlayerCharacter
 	var time = Time.get_unix_time_from_system()
-	var distance = global_position.distance_to(level.PlayerRef.global_position)
+	var distance = global_position.distance_to(player.global_position)
 
 	if attacking:
 		if time < last_attack_time + attack_time_seconds:
@@ -76,7 +79,7 @@ func _process(_delta):
 		else:
 			attacking = false
 			if distance < attack_range:
-				print("TODO: Do damage to player")
+				player.take_damage()
 
 	if distance > attack_range:
 		# Move towards the player
@@ -89,11 +92,13 @@ func _process(_delta):
 		if time >= last_attack_time + attack_delay_seconds:
 			attacking = true
 			last_attack_time = time
+			SoundManager.WhelpAttack.playing = true
 			anim_tree["parameters/Attack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
 func _die():
 	isDead = true
 	anim_tree["parameters/State/transition_request"] = "DeathState"
+	SoundManager.WhelpDeath.playing = true
 	#stop agent from moving
 	await get_tree().create_timer(2.0).timeout
 	queue_free()

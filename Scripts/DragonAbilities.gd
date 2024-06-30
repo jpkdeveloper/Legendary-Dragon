@@ -153,6 +153,7 @@ func ground_pound():
 	doing_knockback = true
 
 func wing_gust():
+	SoundManager.Wind.playing = true
 	knockback_magnitude_change_per_second = (gust_magnitude_max - gust_magnitude_min) / gust_time_secs
 	current_knockback_magnitude = gust_magnitude_min
 	max_knockback_magnitude = gust_magnitude_max
@@ -168,6 +169,8 @@ func _physics_process(delta):
 		if knockback_time <= 0:
 			doing_knockback = false
 			current_knockback_magnitude = 0.0
+			player.set_knockback(knockback_los_raycast_dest, current_knockback_magnitude)
+			return
 		else:
 			current_knockback_magnitude += knockback_magnitude_change_per_second * delta
 		# Raycast from player in opposite direction of gust
@@ -180,6 +183,7 @@ func _physics_process(delta):
 		var collision = world3d.direct_space_state.intersect_ray(query)
 		if collision.is_empty():
 			player.set_knockback(knockback_los_raycast_dest, current_knockback_magnitude)
+
 
 func _spawn_target_reticle(pos: Vector3, dir: Vector3):
 	var rayHit = _get_raycast_hit(pos, dir)
