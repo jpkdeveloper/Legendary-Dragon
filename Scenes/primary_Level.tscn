@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://b53a0rn3ek2ec"]
+[gd_scene load_steps=55 format=3 uid="uid://b53a0rn3ek2ec"]
 
 [ext_resource type="Script" path="res://Scripts/LevelRegion.gd" id="1_saxjq"]
 [ext_resource type="Shader" path="res://Shaders/distortion_pp.gdshader" id="6_rgntr"]
@@ -28,6 +28,8 @@
 [ext_resource type="Material" uid="uid://drbyw06gxe553" path="res://Shaders/rock_texture.tres" id="22_qrrbe"]
 [ext_resource type="Script" path="res://Scripts/CrossFadeRect.gd" id="25_a4q31"]
 [ext_resource type="Script" path="res://Scripts/PlayerHealthUI.gd" id="25_rwpv6"]
+[ext_resource type="Script" path="res://Scripts/retryTransition.gd" id="26_aha8e"]
+[ext_resource type="Script" path="res://Scripts/DragonHPBar.gd" id="29_occdd"]
 [ext_resource type="Material" uid="uid://cxn7irr5ue4ku" path="res://Shaders/fullHeartMaterial.tres" id="30_amp5v"]
 [ext_resource type="Material" uid="uid://cakvdgeslntvc" path="res://Shaders/emptyHeartMaterial.tres" id="31_1bsje"]
 
@@ -191,6 +193,9 @@ shader_parameter/strength = 0.008
 shader_parameter/direction = Vector2(1, 0)
 shader_parameter/noise_texture = ExtResource("6_whk54")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_uygas"]
+viewport_path = NodePath("CameraPivot/WorldUI/DragonHPViewport")
+
 [sub_resource type="QuadMesh" id="QuadMesh_vunx0"]
 material = ExtResource("31_1bsje")
 size = Vector2(5, 5)
@@ -220,18 +225,17 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_uygas"]
-viewport_path = NodePath("CameraPivot/WorldUI/SubViewport")
-
-[node name="PrimaryLevel" type="Node3D" node_paths=PackedStringArray("Camera", "PlayerRef", "PlayerHealthRef", "DragonRef", "FrameBufferRef", "ArenaRef", "WindRef", "rock_cover_points", "whelp_spawn_points", "fireball_hit_points")]
+[node name="PrimaryLevel" type="Node3D" node_paths=PackedStringArray("Camera", "PlayerRef", "PlayerHealthRef", "DragonRef", "DragonHealthRef", "FrameBufferRef", "ArenaRef", "WindRef", "RetryRef", "rock_cover_points", "whelp_spawn_points", "fireball_hit_points")]
 script = ExtResource("1_saxjq")
 Camera = NodePath("CameraPivot/Camera3D")
 PlayerRef = NodePath("PlayerCharacter")
 PlayerHealthRef = NodePath("CameraPivot/WorldUI/PlayerHealth")
 DragonRef = NodePath("dragon")
+DragonHealthRef = NodePath("CameraPivot/WorldUI/DragonHPViewport/DragonHPBarUI")
 FrameBufferRef = NodePath("CameraPivot/CanvasLayer/FrameBuffers")
 ArenaRef = NodePath("Geometry/LevelRegion/Arena")
 WindRef = NodePath("Geometry/Winds")
+RetryRef = NodePath("CameraPivot/transitionViewport")
 rock_cover_prefab = ExtResource("6_wkvp3")
 whelp_prefab = ExtResource("7_2qrho")
 rock_cover_points = [NodePath("Geometry/Points/RockPoints/RockPoint1"), NodePath("Geometry/Points/RockPoints/RockPoint2"), NodePath("Geometry/Points/RockPoints/RockPoint3"), NodePath("Geometry/Points/RockPoints/RockPoint4"), NodePath("Geometry/Points/RockPoints/RockPoint5")]
@@ -753,6 +757,7 @@ transisition_duration = 3.0
 [node name="dragonViewport" type="SubViewport" parent="CameraPivot"]
 transparent_bg = true
 canvas_cull_mask = 4293918720
+size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="dragonCamera" type="Camera3D" parent="CameraPivot/dragonViewport"]
@@ -768,11 +773,34 @@ far = 160.0
 [node name="playerViewport" type="SubViewport" parent="CameraPivot"]
 transparent_bg = true
 canvas_cull_mask = 4293918720
+size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="playerCamera" type="Camera3D" parent="CameraPivot/playerViewport"]
 transform = Transform3D(0.707107, -0.40558, 0.579228, 0, 0.819152, 0.573576, -0.707107, -0.40558, 0.579228, 61.4364, 60.837, 61.4364)
 cull_mask = 4
+projection = 1
+current = true
+fov = 101.87
+size = 45.296
+near = 0.001
+far = 160.0
+
+[node name="DragonHPBar" type="Sprite3D" parent="CameraPivot"]
+transform = Transform3D(0.691588, 0, -0.722291, 0.125424, 0.984807, 0.120093, 0.711318, -0.173648, 0.681082, 20.7777, -3.90255, -22.1325)
+pixel_size = 0.05
+texture = SubResource("ViewportTexture_uygas")
+region_rect = Rect2(55, 55, 555, 555)
+
+[node name="transitionViewport" type="SubViewport" parent="CameraPivot"]
+transparent_bg = true
+canvas_cull_mask = 4293918720
+size = Vector2i(1152, 648)
+render_target_update_mode = 0
+script = ExtResource("26_aha8e")
+
+[node name="transitionCamera" type="Camera3D" parent="CameraPivot/transitionViewport"]
+transform = Transform3D(0.707107, -0.40558, 0.579228, 0, 0.819152, 0.573576, -0.707107, -0.40558, 0.579228, 61.4364, 60.837, 61.4364)
 projection = 1
 current = true
 fov = 101.87
@@ -824,11 +852,11 @@ mesh = SubResource("QuadMesh_vunx0")
 skeleton = NodePath("../..")
 surface_material_override/0 = ExtResource("30_amp5v")
 
-[node name="SubViewport" type="SubViewport" parent="CameraPivot/WorldUI"]
+[node name="DragonHPViewport" type="SubViewport" parent="CameraPivot/WorldUI"]
 transparent_bg = true
 render_target_update_mode = 4
 
-[node name="ProgressBar" type="ProgressBar" parent="CameraPivot/WorldUI/SubViewport"]
+[node name="DragonHPBarUI" type="ProgressBar" parent="CameraPivot/WorldUI/DragonHPViewport"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -844,14 +872,10 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/background = SubResource("StyleBoxFlat_nakcw")
 theme_override_styles/fill = SubResource("StyleBoxFlat_o3jmu")
-value = 50.0
+value = 75.0
+fill_mode = 1
 show_percentage = false
-
-[node name="DragonHPBar" type="Sprite3D" parent="CameraPivot/WorldUI"]
-transform = Transform3D(0.999764, 0, -0.0217102, 0, 1, 0, 0.0217102, 0, 0.999764, -1.19943, 1.90735e-06, -30.5835)
-pixel_size = 0.05
-texture = SubResource("ViewportTexture_uygas")
-region_rect = Rect2(55, 55, 555, 555)
+script = ExtResource("29_occdd")
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("22_64gcn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2129, 0.290466, 10.9295)

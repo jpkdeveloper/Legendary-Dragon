@@ -5,9 +5,11 @@ class_name LevelRegion
 @export var PlayerRef: PlayerCharacter
 @export var PlayerHealthRef: PlayerHealth
 @export var DragonRef: Dragon
+@export var DragonHealthRef:DragonHP
 @export var FrameBufferRef: FrameBuffer
 @export var ArenaRef: Arena
 @export var WindRef: Winds
+@export var RetryRef: RetryTransition
 
 @export var MAXROCKS: int = 2
 @export var MAXWHELPS: int = 12

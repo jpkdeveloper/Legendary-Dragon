@@ -60,7 +60,16 @@ func take_damage():
 	healthRef.change_health(knight_current_health)
 	SoundManager.PlayerHurt.playing = true
 	invincibility_timer = knight_invincibility_time
+
+	if(knight_current_health <= 0):
+		_die()
+
 	_flicker()
+
+func _die():
+	var level = GameManager.get_level_region() as LevelRegion
+	var retryRef = level.RetryRef as RetryTransition
+	retryRef.retry()
 
 func set_knockback(direction: Vector3, magnitude: float):
 	knockback = direction.normalized() * magnitude

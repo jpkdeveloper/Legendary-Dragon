@@ -4,6 +4,7 @@ class_name Dragon
 @export var dragon_animation_player: AnimationPlayer
 @export var dragon_animation_tree: AnimationTree
 @export var transitionTime: float = 1.0
+@export var dragon_max_hp: float = 150
 @export var debug = false;
 
 enum State
@@ -37,7 +38,7 @@ var standPatterns: Array = [
 var animationQueue: Array = []
 
 var currentState: State
-var currentHealth: int = 100
+var currentHealth: int
 var Ground_FSM: AnimationNodeStateMachinePlayback
 var Stand_FSM: AnimationNodeStateMachinePlayback
 
@@ -49,6 +50,12 @@ var isDead: bool = false
 func _ready():
 	if(debug):
 		return
+	currentHealth = dragon_max_hp
+	var level = GameManager.get_level_region() as LevelRegion
+	var hpBar = level.DragonHealthRef as DragonHP
+	hpBar.set_max_hp(dragon_max_hp)
+	hpBar.set_hp_amount(currentHealth)
+
 	Ground_FSM = dragon_animation_tree.get("parameters/Ground_FSM/playback")
 	Stand_FSM = dragon_animation_tree.get("parameters/Stand_FSM/playback")
 	dragon_animation_tree.set("parameters/Transition/transition_request", "GroundState")
@@ -98,7 +105,10 @@ func take_damage(damage: int):
 	if(isDead || debug):
 		return
 	currentHealth = currentHealth - damage
-	if currentState != State.Stand && currentHealth <= 90:
+	var level = GameManager.get_level_region() as LevelRegion
+	var hpBar = level.DragonHealthRef as DragonHP
+	hpBar.set_hp_amount(currentHealth)
+	if currentState != State.Stand && currentHealth <= dragon_max_hp / 2:
 		dragon_animation_tree.set("parameters/Transition/transition_request", "StandState")
 		animationQueue.clear()
 		transition_time_remaining = 0

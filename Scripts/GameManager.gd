@@ -40,16 +40,17 @@ func change_scene(state: GameState):
 	call_deferred("_deferred_switch_scene", state)
 
 func _deferred_switch_scene(state: GameState):
+	for child in get_children():
+		child.queue_free()
+
 	current_scene.free()
 	game_state = state
 	current_scene = scene_paths[state].instantiate()
+	if(game_state == GameState.Game || game_state == GameState.Intro):
+		_level_region = current_scene as LevelRegion
 	get_tree().root.add_child(current_scene)
 	get_tree().current_scene = current_scene
 
-	if(game_state == GameState.Game || game_state == GameState.Intro):
-		_level_region = current_scene as LevelRegion
-		print(_level_region)
-	pass
 
 func get_level_region() -> LevelRegion:
 	return _level_region
