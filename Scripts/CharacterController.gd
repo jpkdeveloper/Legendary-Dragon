@@ -6,7 +6,6 @@ const SPEED = 5.0
 @export var knight_attack_animation: String = "1H_Attack_Horizontal"
 @export var knight_attack_particle_prefab: PackedScene
 @export var knight_material: Material
-@export var damage_taken: int = 0
 @export var knight_damage: int = 10
 @export var knight_base_attack_speed: float = 0.5
 @export var knight_attack_particle_speed: float = 20
@@ -49,11 +48,16 @@ var current_color: Color:
 		_current_color = value
 
 var isFlickering: bool = false
+var knight_max_health: int = 5
+var knight_current_health: int = 5
 
 func take_damage():
 	if(invincibility_timer > 0):
 		return
-	damage_taken += 1
+	knight_current_health -= 1
+	var level = GameManager.get_level_region() as LevelRegion
+	var healthRef = level.PlayerHealthRef as PlayerHealth
+	healthRef.change_health(knight_current_health)
 	SoundManager.PlayerHurt.playing = true
 	invincibility_timer = knight_invincibility_time
 	_flicker()

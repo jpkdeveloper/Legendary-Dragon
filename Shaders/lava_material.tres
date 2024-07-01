@@ -7,7 +7,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_13h28"]
 
 [resource]
-render_priority = 0
+render_priority = -1
 next_pass = SubResource("ShaderMaterial_13h28")
 shader = ExtResource("1_7cjd5")
 shader_parameter/Scroll_Speed = 0.2

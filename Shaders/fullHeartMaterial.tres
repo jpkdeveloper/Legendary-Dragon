@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cxn7irr5ue4ku"]
+
+[ext_resource type="Texture2D" uid="uid://buo52owldci05" path="res://Textures/heartFull2.png" id="1_7ej7b"]
+
+[resource]
+render_priority = 1
+transparency = 1
+albedo_texture = ExtResource("1_7ej7b")
+emission_enabled = true
+emission = Color(0.0177324, 0.0177324, 0.0177324, 1)
+emission_energy_multiplier = 2.43
+rim_enabled = true
+rim = 0.61
+rim_tint = 0.18

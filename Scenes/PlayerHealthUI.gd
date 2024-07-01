@@ -18,8 +18,10 @@ func change_health(amount: int):
 	elif(amount < 0):
 		amount = 0
 
+	print("HI", amount)
+
 	for i in range(healthMesh.size()):
 		if(amount <= i):
-			healthMesh[i].set_surface_override_material(0, fullHeart)
+			healthMesh[i].material_override = emptyHeart
 		else:
-			healthMesh[i].set_surface_override_material(0, emptyHeart)
+			healthMesh[i].material_override = fullHeart

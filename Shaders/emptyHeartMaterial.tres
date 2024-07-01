@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cakvdgeslntvc"]
+
+[ext_resource type="Texture2D" uid="uid://br5pl46dicefe" path="res://Textures/heartEmpty.png" id="1_rmwt3"]
+
+[resource]
+render_priority = 1
+transparency = 1
+blend_mode = 1
+albedo_texture = ExtResource("1_rmwt3")
+metallic_specular = 0.0
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.79
+rim_enabled = true
+rim_tint = 1.0

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c03a1t255jp7m" path="res://Textures/Noise_And_Decals/Noise/Milky/Milky_01-512x512.png" id="3_572fa"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vwijf"]
-render_priority = 1
+render_priority = 5
 shader = ExtResource("2_oqh02")
 shader_parameter/Scroll_Speed = 2.0
 shader_parameter/Noise_Tiling = Vector2(1, 1)

@@ -8,5 +8,5 @@ extends CanvasLayer
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	label1.text = "Damage taken: " + str(player.damage_taken)
+	#label1.text = "Damage taken: " + str(player.damage_taken)
 	label2.text = "Dragon health: " + str(dragon.currentHealth)
