@@ -14925,7 +14925,7 @@ bones/91/rotation = Quaternion(-0.433189, 1.10435e-07, -5.30215e-08, 0.901303)
 bones/91/scale = Vector3(1, 1, 1)
 
 [node name="Cube_007" type="BoneAttachment3D" parent="dragon/Armature/Skeleton3D"]
-transform = Transform3D(-0.0227838, 0.0140061, 0.00495731, -0.0144972, -0.0189707, -0.0130302, 0.00325216, 0.0135568, -0.0233556, -0.136747, 2.86089, 3.83113)
+transform = Transform3D(-0.0227838, 0.0140061, 0.00495731, -0.0144972, -0.0189707, -0.0130302, 0.00325215, 0.0135567, -0.0233556, -0.136747, 2.86089, 3.83114)
 bone_name = "Cube.007"
 bone_idx = 14
 
@@ -14934,7 +14934,7 @@ mesh = SubResource("ArrayMesh_0knf1")
 skeleton = NodePath("")
 
 [node name="Cube_039" type="BoneAttachment3D" parent="dragon/Armature/Skeleton3D"]
-transform = Transform3D(0.0225104, -0.000765968, -9.06511e-05, 0.000132053, 0.00121915, 0.0224902, 0.000759921, 0.0224776, -0.00122292, -0.117517, 3.00516, 3.79452)
+transform = Transform3D(0.0225104, -0.000765966, -9.06512e-05, 0.000132052, 0.00121913, 0.0224903, 0.00075992, 0.0224776, -0.0012229, -0.117516, 3.00516, 3.79452)
 bone_name = "Cube.039"
 bone_idx = 17
 
@@ -14943,7 +14943,7 @@ mesh = SubResource("ArrayMesh_yah85")
 skeleton = NodePath("")
 
 [node name="Eye" type="BoneAttachment3D" parent="dragon/Armature/Skeleton3D"]
-transform = Transform3D(0.047217, 0.00138971, -0.00219958, -8.53816e-05, 0.040784, 0.0239347, 0.00260042, -0.0238946, 0.0407246, -0.0276899, 3.25911, 3.558)
+transform = Transform3D(0.047217, 0.00138971, -0.00219957, -8.53842e-05, 0.040784, 0.0239346, 0.00260041, -0.0238945, 0.0407246, -0.0276894, 3.25911, 3.558)
 bone_name = "Eye"
 bone_idx = 18
 

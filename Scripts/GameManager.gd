@@ -4,7 +4,8 @@ extends Node
 
 enum GameState {
 	Load = 0,
-	Game = 1
+	Intro = 1,
+	Game = 2,
 }
 
 var layer_names = {
@@ -18,10 +19,12 @@ var layer_names = {
 }
 
 @export var load_scene: PackedScene
+@export var intro_scene: PackedScene
 @export var game_scene: PackedScene
 
 var _level_region: LevelRegion
 var current_scene: Node
+var full_screen_texture: Texture
 
 var scene_paths = {}
 var game_state: GameState = GameState.Load
@@ -30,6 +33,7 @@ func _ready():
 	var root = get_tree().root
 	current_scene = root.get_child(root.get_child_count() - 1)
 	scene_paths[GameState.Load] = load_scene
+	scene_paths[GameState.Intro] = intro_scene
 	scene_paths[GameState.Game] = game_scene
 
 func change_scene(state: GameState):
@@ -42,7 +46,7 @@ func _deferred_switch_scene(state: GameState):
 	get_tree().root.add_child(current_scene)
 	get_tree().current_scene = current_scene
 
-	if(game_state == GameState.Game):
+	if(game_state == GameState.Game || game_state == GameState.Intro):
 		_level_region = current_scene as LevelRegion
 		print(_level_region)
 	pass

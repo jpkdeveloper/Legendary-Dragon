@@ -4,6 +4,8 @@ extends Projectile
 
 func _ready():
 	SoundManager.Shoot.playing = true
+	await get_tree().create_timer(10).timeout
+	queue_free()
 
 func _physics_process(delta):
 	super._physics_process(delta)

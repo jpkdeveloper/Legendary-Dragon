@@ -1,7 +1,6 @@
 [gd_scene load_steps=53 format=3 uid="uid://b53a0rn3ek2ec"]
 
 [ext_resource type="Script" path="res://Scripts/LevelRegion.gd" id="1_saxjq"]
-[ext_resource type="Script" path="res://Scripts/Label.gd" id="2_75e4f"]
 [ext_resource type="Shader" path="res://Shaders/distortion_pp.gdshader" id="6_rgntr"]
 [ext_resource type="Texture2D" uid="uid://clep4l5508i0v" path="res://Textures/Noise_And_Decals/Noise/Super Noise/SuperNoise_06-512x512.png" id="6_whk54"]
 [ext_resource type="PackedScene" uid="uid://b7mctbqlpt01p" path="res://Prefabs/rock_cover.tscn" id="6_wkvp3"]
@@ -27,7 +26,8 @@
 [ext_resource type="PackedScene" uid="uid://bqkl7wqkgjt41" path="res://Prefabs/dragon.tscn" id="21_6hbue"]
 [ext_resource type="PackedScene" uid="uid://bcm7onxy8muxt" path="res://Prefabs/player_character.tscn" id="22_64gcn"]
 [ext_resource type="Material" uid="uid://drbyw06gxe553" path="res://Shaders/rock_texture.tres" id="22_qrrbe"]
-[ext_resource type="Script" path="res://Scenes/PlayerHealthUI.gd" id="29_2ctsu"]
+[ext_resource type="Script" path="res://Scripts/CrossFadeRect.gd" id="25_a4q31"]
+[ext_resource type="Script" path="res://Scripts/PlayerHealthUI.gd" id="25_rwpv6"]
 [ext_resource type="Material" uid="uid://cxn7irr5ue4ku" path="res://Shaders/fullHeartMaterial.tres" id="30_amp5v"]
 [ext_resource type="Material" uid="uid://cakvdgeslntvc" path="res://Shaders/emptyHeartMaterial.tres" id="31_1bsje"]
 
@@ -626,14 +626,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot" node_paths=PackedStringArray("player", "dragon", "label1", "label2")]
+[node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot"]
 layer = -1
 follow_viewport_enabled = true
-script = ExtResource("2_75e4f")
-player = NodePath("../../PlayerCharacter")
-dragon = NodePath("../../dragon")
-label1 = NodePath("Label")
-label2 = NodePath("Label2")
 
 [node name="FrameBuffers" type="Node" parent="CameraPivot/CanvasLayer" node_paths=PackedStringArray("dragonViewport", "playerViewport", "dragon_texture_rects", "player_texture_rects")]
 script = ExtResource("8_uxvsi")
@@ -745,19 +740,15 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="CameraPivot/CanvasLayer"]
-offset_right = 91.0
-offset_bottom = 23.0
-text = "Times Hit: 0"
-
-[node name="Label2" type="Label" parent="CameraPivot/CanvasLayer"]
-anchors_preset = 1
-anchor_left = 1.0
+[node name="CrossFadeRect" type="TextureRect" parent="CameraPivot/CanvasLayer/FrameBuffers"]
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -91.0
-offset_bottom = 23.0
-grow_horizontal = 0
-text = "Times Hit: 0"
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+script = ExtResource("25_a4q31")
+transisition_duration = 3.0
 
 [node name="dragonViewport" type="SubViewport" parent="CameraPivot"]
 transparent_bg = true
@@ -793,7 +784,7 @@ far = 160.0
 
 [node name="PlayerHealth" type="Node3D" parent="CameraPivot/WorldUI" node_paths=PackedStringArray("healthMesh")]
 transform = Transform3D(0.99863, 0, -0.052336, 0, 1, 0, 0.052336, 0, 0.99863, 0, 0, 0)
-script = ExtResource("29_2ctsu")
+script = ExtResource("25_rwpv6")
 healthMesh = [NodePath("PlayerHeart1"), NodePath("PlayerHeart2"), NodePath("PlayerHeart3"), NodePath("PlayerHeart4"), NodePath("PlayerHeart5")]
 fullHeart = ExtResource("30_amp5v")
 emptyHeart = ExtResource("31_1bsje")
@@ -865,51 +856,54 @@ region_rect = Rect2(55, 55, 555, 555)
 [node name="dragon" parent="." instance=ExtResource("21_6hbue")]
 
 [node name="Skeleton3D" parent="dragon/Armature" index="0"]
-bones/0/position = Vector3(-0.156431, 1.94933, -0.332281)
-bones/5/rotation = Quaternion(-0.194336, -1.06854e-05, -1.22644e-06, 0.980935)
-bones/6/rotation = Quaternion(-0.227167, -0.0116767, -0.00343014, 0.97378)
-bones/7/rotation = Quaternion(-0.0267786, -0.00499077, -0.000748443, 0.999629)
-bones/8/rotation = Quaternion(0.0822332, -0.00464116, 0.000591855, 0.996602)
-bones/19/rotation = Quaternion(0.87259, 0.0543439, -0.147104, 0.462595)
-bones/20/rotation = Quaternion(-0.379403, -0.467215, 0.429952, 0.672982)
-bones/26/rotation = Quaternion(0.845799, -0.304691, -0.227464, 0.37423)
-bones/27/rotation = Quaternion(-0.548276, 0.622929, -0.199018, 0.521292)
-bones/64/rotation = Quaternion(0.602605, 0.00990756, -0.0213906, 0.797692)
-bones/65/rotation = Quaternion(0.888372, -0.261458, 0.0454062, -0.374665)
-bones/66/rotation = Quaternion(-0.455796, -0.440985, -0.26044, 0.727979)
-bones/68/rotation = Quaternion(-0.397044, -0.769524, 0.327858, 0.377753)
-bones/70/rotation = Quaternion(0.621703, -0.0628473, -0.0554554, 0.778755)
-bones/71/rotation = Quaternion(0.886789, 0.0289302, -0.0274565, -0.46045)
-bones/72/rotation = Quaternion(-0.482421, 0.191474, 0.0338952, 0.854084)
-bones/74/rotation = Quaternion(-0.503591, -0.0281033, -0.360186, 0.784776)
-bones/75/rotation = Quaternion(0.938547, 0.0021621, 0.00315958, -0.34513)
-bones/76/rotation = Quaternion(-0.274139, 0.00502973, -0.00224822, 0.961674)
-bones/77/rotation = Quaternion(0.10785, 0.0052534, -0.00149994, 0.994152)
-bones/78/rotation = Quaternion(0.371088, 0.00392045, -0.00367432, 0.928582)
-bones/79/rotation = Quaternion(0.31512, 0.000700694, -0.00505263, 0.949038)
-bones/80/rotation = Quaternion(0.238747, -0.00200006, -0.00425892, 0.971071)
-bones/81/rotation = Quaternion(0.0792028, -0.00324284, -0.00293887, 0.996849)
-bones/82/rotation = Quaternion(-0.0801452, -0.00336558, -0.00231891, 0.996775)
-bones/83/rotation = Quaternion(-0.33875, -0.00247441, -0.00290411, 0.940869)
-bones/84/rotation = Quaternion(-0.261274, -0.000758788, -0.00318975, 0.965259)
-bones/85/rotation = Quaternion(-0.305978, 0.000724866, -0.00253548, 0.952035)
-bones/86/rotation = Quaternion(-0.106171, 0.00152379, -0.00138511, 0.994346)
-bones/87/rotation = Quaternion(0.265223, 0.00145941, -0.000934579, 0.964185)
-bones/88/rotation = Quaternion(0.383538, 0.000784852, -0.00117406, 0.923524)
-bones/89/rotation = Quaternion(0.187936, 0.000145351, -0.000791478, 0.982181)
-bones/90/position = Vector3(0.0937512, 0.769578, -3.51878)
+bones/0/position = Vector3(-0.157152, 1.97623, -0.339656)
+bones/5/rotation = Quaternion(-0.195953, -8.29629e-05, -1.1395e-05, 0.980613)
+bones/6/rotation = Quaternion(-0.257359, -0.0129414, -0.00380164, 0.966222)
+bones/7/rotation = Quaternion(-0.0203187, -0.00470969, -0.000706298, 0.999782)
+bones/8/rotation = Quaternion(0.111953, -0.00333559, 0.000425289, 0.993708)
+bones/19/rotation = Quaternion(0.866846, 0.052282, -0.147275, 0.473449)
+bones/20/rotation = Quaternion(-0.365318, -0.47118, 0.417793, 0.685551)
+bones/26/rotation = Quaternion(0.8412, -0.307686, -0.223168, 0.384589)
+bones/27/rotation = Quaternion(-0.529383, 0.62936, -0.201452, 0.53205)
+bones/64/rotation = Quaternion(0.59213, 0.00544358, -0.0165417, 0.805654)
+bones/65/rotation = Quaternion(0.886231, -0.263661, 0.0448303, -0.378244)
+bones/66/rotation = Quaternion(-0.441107, -0.443507, -0.259611, 0.73575)
+bones/68/rotation = Quaternion(-0.384715, -0.77852, 0.32078, 0.378155)
+bones/70/rotation = Quaternion(0.610599, -0.0605864, -0.0591176, 0.787403)
+bones/71/rotation = Quaternion(0.885991, 0.0292683, -0.027637, -0.461952)
+bones/72/rotation = Quaternion(-0.467954, 0.189775, 0.0333355, 0.862493)
+bones/74/rotation = Quaternion(-0.489731, -0.0230683, -0.364155, 0.791848)
+bones/75/rotation = Quaternion(0.935863, 0.00247911, 0.00319639, -0.35234)
+bones/76/rotation = Quaternion(-0.270446, 0.00498231, -0.00242783, 0.962719)
+bones/77/rotation = Quaternion(0.106067, 0.0052486, -0.00152481, 0.994344)
+bones/78/rotation = Quaternion(0.365797, 0.00393781, -0.00360789, 0.93068)
+bones/79/rotation = Quaternion(0.308528, 0.000784287, -0.00494263, 0.951202)
+bones/80/rotation = Quaternion(0.233689, -0.00185407, -0.00415764, 0.972301)
+bones/81/rotation = Quaternion(0.0772187, -0.00306753, -0.00285917, 0.997005)
+bones/82/rotation = Quaternion(-0.0784705, -0.00319605, -0.00223046, 0.996909)
+bones/83/rotation = Quaternion(-0.334025, -0.0023402, -0.00274466, 0.942557)
+bones/84/rotation = Quaternion(-0.255432, -0.00072741, -0.00299517, 0.966822)
+bones/85/rotation = Quaternion(-0.301247, 0.000660014, -0.00237511, 0.953543)
+bones/86/rotation = Quaternion(-0.104815, 0.00142208, -0.00130835, 0.99449)
+bones/87/rotation = Quaternion(0.26308, 0.00135543, -0.000874539, 0.964773)
+bones/88/rotation = Quaternion(0.379987, 0.000723819, -0.00108646, 0.924991)
+bones/89/rotation = Quaternion(0.185229, 0.000134133, -0.000732484, 0.982695)
+bones/90/position = Vector3(0.0928357, 0.769772, -3.56093)
 
 [node name="CastPoints" parent="dragon/Armature/Skeleton3D" index="0"]
-transform = Transform3D(0.998712, -0.0507149, -0.00148391, -0.00185444, -0.00725985, -0.99997, 0.0507027, 0.998687, -0.00734502, -0.237577, 3.17178, 2.84769)
+transform = Transform3D(0.998725, -0.0504763, -0.00131637, -0.00204384, -0.0143629, -0.999893, 0.050452, 0.998622, -0.0144482, -0.237761, 3.20603, 2.80765)
 
 [node name="Cube_007" parent="dragon/Armature/Skeleton3D" index="1"]
-transform = Transform3D(-0.0227884, 0.0139968, 0.00496202, -0.0144577, -0.0188348, -0.013269, 0.00339207, 0.0137543, -0.0232198, -0.136953, 2.82367, 3.8916)
+transform = Transform3D(-0.0227852, 0.0140033, 0.00495875, -0.0144853, -0.0189297, -0.0131028, 0.00329467, 0.0136169, -0.0233146, -0.13683, 2.85053, 3.84904)
 
 [node name="Cube_039" parent="dragon/Armature/Skeleton3D" index="2"]
-transform = Transform3D(0.0225102, -0.000773291, -8.47034e-05, 0.000134337, 0.00144853, 0.0224766, 0.000766226, 0.0224638, -0.00145227, -0.117675, 2.96756, 3.85352)
+transform = Transform3D(0.0225103, -0.000768197, -8.88537e-05, 0.000132739, 0.00128878, 0.0224864, 0.000761837, 0.0224737, -0.00129254, -0.117585, 2.99469, 3.81198)
 
 [node name="Eye" parent="dragon/Armature/Skeleton3D" index="3"]
-transform = Transform3D(0.0472161, 0.00140785, -0.0022075, -7.03067e-05, 0.0405378, 0.0243493, 0.00261728, -0.0243088, 0.0404776, -0.0277054, 3.21906, 3.61445)
+transform = Transform3D(0.0472167, 0.00139521, -0.002202, -8.08258e-05, 0.0407097, 0.0240608, 0.00260555, -0.0240206, 0.0406501, -0.027715, 3.2479, 3.57469)
+
+[node name="Dragonlp" parent="dragon/Armature/Skeleton3D" index="4"]
+surface_material_override/0 = null
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("22_64gcn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2129, 0.290466, 10.9295)
