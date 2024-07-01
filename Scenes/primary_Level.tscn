@@ -853,60 +853,8 @@ pixel_size = 0.05
 texture = SubResource("ViewportTexture_uygas")
 region_rect = Rect2(55, 55, 555, 555)
 
-[node name="dragon" parent="." instance=ExtResource("21_6hbue")]
-
-[node name="Skeleton3D" parent="dragon/Armature" index="0"]
-bones/0/position = Vector3(-0.157152, 1.97623, -0.339656)
-bones/5/rotation = Quaternion(-0.195953, -8.29629e-05, -1.1395e-05, 0.980613)
-bones/6/rotation = Quaternion(-0.257359, -0.0129414, -0.00380164, 0.966222)
-bones/7/rotation = Quaternion(-0.0203187, -0.00470969, -0.000706298, 0.999782)
-bones/8/rotation = Quaternion(0.111953, -0.00333559, 0.000425289, 0.993708)
-bones/19/rotation = Quaternion(0.866846, 0.052282, -0.147275, 0.473449)
-bones/20/rotation = Quaternion(-0.365318, -0.47118, 0.417793, 0.685551)
-bones/26/rotation = Quaternion(0.8412, -0.307686, -0.223168, 0.384589)
-bones/27/rotation = Quaternion(-0.529383, 0.62936, -0.201452, 0.53205)
-bones/64/rotation = Quaternion(0.59213, 0.00544358, -0.0165417, 0.805654)
-bones/65/rotation = Quaternion(0.886231, -0.263661, 0.0448303, -0.378244)
-bones/66/rotation = Quaternion(-0.441107, -0.443507, -0.259611, 0.73575)
-bones/68/rotation = Quaternion(-0.384715, -0.77852, 0.32078, 0.378155)
-bones/70/rotation = Quaternion(0.610599, -0.0605864, -0.0591176, 0.787403)
-bones/71/rotation = Quaternion(0.885991, 0.0292683, -0.027637, -0.461952)
-bones/72/rotation = Quaternion(-0.467954, 0.189775, 0.0333355, 0.862493)
-bones/74/rotation = Quaternion(-0.489731, -0.0230683, -0.364155, 0.791848)
-bones/75/rotation = Quaternion(0.935863, 0.00247911, 0.00319639, -0.35234)
-bones/76/rotation = Quaternion(-0.270446, 0.00498231, -0.00242783, 0.962719)
-bones/77/rotation = Quaternion(0.106067, 0.0052486, -0.00152481, 0.994344)
-bones/78/rotation = Quaternion(0.365797, 0.00393781, -0.00360789, 0.93068)
-bones/79/rotation = Quaternion(0.308528, 0.000784287, -0.00494263, 0.951202)
-bones/80/rotation = Quaternion(0.233689, -0.00185407, -0.00415764, 0.972301)
-bones/81/rotation = Quaternion(0.0772187, -0.00306753, -0.00285917, 0.997005)
-bones/82/rotation = Quaternion(-0.0784705, -0.00319605, -0.00223046, 0.996909)
-bones/83/rotation = Quaternion(-0.334025, -0.0023402, -0.00274466, 0.942557)
-bones/84/rotation = Quaternion(-0.255432, -0.00072741, -0.00299517, 0.966822)
-bones/85/rotation = Quaternion(-0.301247, 0.000660014, -0.00237511, 0.953543)
-bones/86/rotation = Quaternion(-0.104815, 0.00142208, -0.00130835, 0.99449)
-bones/87/rotation = Quaternion(0.26308, 0.00135543, -0.000874539, 0.964773)
-bones/88/rotation = Quaternion(0.379987, 0.000723819, -0.00108646, 0.924991)
-bones/89/rotation = Quaternion(0.185229, 0.000134133, -0.000732484, 0.982695)
-bones/90/position = Vector3(0.0928357, 0.769772, -3.56093)
-
-[node name="CastPoints" parent="dragon/Armature/Skeleton3D" index="0"]
-transform = Transform3D(0.998725, -0.0504763, -0.00131637, -0.00204384, -0.0143629, -0.999893, 0.050452, 0.998622, -0.0144482, -0.237761, 3.20603, 2.80765)
-
-[node name="Cube_007" parent="dragon/Armature/Skeleton3D" index="1"]
-transform = Transform3D(-0.0227852, 0.0140033, 0.00495875, -0.0144853, -0.0189297, -0.0131028, 0.00329467, 0.0136169, -0.0233146, -0.13683, 2.85053, 3.84904)
-
-[node name="Cube_039" parent="dragon/Armature/Skeleton3D" index="2"]
-transform = Transform3D(0.0225103, -0.000768197, -8.88537e-05, 0.000132739, 0.00128878, 0.0224864, 0.000761837, 0.0224737, -0.00129254, -0.117585, 2.99469, 3.81198)
-
-[node name="Eye" parent="dragon/Armature/Skeleton3D" index="3"]
-transform = Transform3D(0.0472167, 0.00139521, -0.002202, -8.08258e-05, 0.0407097, 0.0240608, 0.00260555, -0.0240206, 0.0406501, -0.027715, 3.2479, 3.57469)
-
-[node name="Dragonlp" parent="dragon/Armature/Skeleton3D" index="4"]
-surface_material_override/0 = null
-
 [node name="PlayerCharacter" parent="." instance=ExtResource("22_64gcn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2129, 0.290466, 10.9295)
 hit_color = Color(0.705882, 0, 0, 1)
 
-[editable path="dragon"]
+[node name="dragon" parent="." instance=ExtResource("21_6hbue")]
