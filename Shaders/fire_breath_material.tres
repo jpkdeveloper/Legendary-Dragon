@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://uc8oku00x8lj"]
+
+[ext_resource type="Texture2D" uid="uid://nq0cj4vf2nq8" path="res://Textures/Noise_And_Decals/Decals/Flames/fire_29.png" id="1_lh2rh"]
+
+[resource]
+render_priority = 5
+transparency = 4
+blend_mode = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.532608, 0.55405, 0.556938, 1)
+albedo_texture = ExtResource("1_lh2rh")
+metallic = 0.24
+metallic_specular = 0.27
+roughness = 0.75
+emission_enabled = true
+emission = Color(0.622016, 0.191647, 0, 1)
+emission_energy_multiplier = 3.1
+emission_operator = 1
+normal_enabled = true
+rim_enabled = true
+rim_tint = 0.51
+disable_receive_shadows = true
+billboard_mode = 1

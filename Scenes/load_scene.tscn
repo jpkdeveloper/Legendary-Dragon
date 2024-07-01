@@ -1,6 +1,213 @@
-[gd_scene load_steps=2 format=3 uid="uid://bpno2ut5r71hg"]
+[gd_scene load_steps=26 format=3 uid="uid://bpno2ut5r71hg"]
 
 [ext_resource type="Script" path="res://Scripts/load.gd" id="1_kfw41"]
+[ext_resource type="Texture2D" uid="uid://5j35pqduvl2y" path="res://Textures/Legendary-Dragon-7-1-2024.png" id="2_1rhj0"]
+[ext_resource type="Texture2D" uid="uid://t7saw6quyif2" path="res://Textures/Volcano/4/4_diffuseOriginal.bmp" id="2_5xia6"]
+[ext_resource type="Material" uid="uid://dt34i3f75fodi" path="res://DragonWAnimation/dragon_material.tres" id="2_ek2ue"]
+[ext_resource type="Material" uid="uid://bwkkk4orcobti" path="res://Shaders/basic_outline_material.tres" id="3_w2hiu"]
+[ext_resource type="Material" uid="uid://cakvdgeslntvc" path="res://Shaders/emptyHeartMaterial.tres" id="4_e5q4x"]
+[ext_resource type="Material" uid="uid://dphln87jqjb62" path="res://Shaders/fog_material.tres" id="5_uhog1"]
+[ext_resource type="Material" uid="uid://cxn7irr5ue4ku" path="res://Shaders/fullHeartMaterial.tres" id="6_duhyg"]
+[ext_resource type="Material" uid="uid://dum66j5wvf0gu" path="res://Shaders/heat_material.tres" id="7_368m2"]
+[ext_resource type="Material" uid="uid://dp3qqmlm6qw6" path="res://Shaders/knight_material.tres" id="8_e70em"]
+[ext_resource type="Material" uid="uid://kc4kopcswye8" path="res://Shaders/large_outline_material.tres" id="9_v07wa"]
+[ext_resource type="Material" uid="uid://c1btqri4f3l0r" path="res://Shaders/lava_material.tres" id="10_yswi7"]
+[ext_resource type="Material" uid="uid://dyklc30b1fscg" path="res://Shaders/napalmMaterial.tres" id="11_dw743"]
+[ext_resource type="Material" uid="uid://bqqkf1g02ftpo" path="res://Shaders/win_text_material.tres" id="12_8g0yo"]
+[ext_resource type="Material" uid="uid://bl8kq0u2b8wql" path="res://Shaders/fog_material_2.tres" id="13_coxei"]
+[ext_resource type="Material" uid="uid://drbyw06gxe553" path="res://Shaders/rock_texture.tres" id="14_okk1n"]
+[ext_resource type="Material" uid="uid://32pp2a5mrj7f" path="res://Whelp/whelp_material.tres" id="15_ypnma"]
+[ext_resource type="Material" uid="uid://cetjce6301i5v" path="res://Shaders/sword_slash_material.tres" id="16_630k7"]
+[ext_resource type="Material" uid="uid://1jsplyuf3g1d" path="res://Shaders/napalm_fireball_material.tres" id="17_pa8cn"]
+[ext_resource type="Material" uid="uid://uc8oku00x8lj" path="res://Shaders/fire_breath_material.tres" id="18_bkrbu"]
+[ext_resource type="SphereMesh" uid="uid://bn4a6rywk2h7f" path="res://Mesh/napalmMesh.tres" id="19_ely4e"]
+[ext_resource type="ArrayMesh" uid="uid://byn4uya78tfhr" path="res://KayKit_DungeonRemastered_1.1_FREE/gold_mesh.tres" id="20_fh32i"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_mwuw8"]
+diffuse_texture = ExtResource("2_1rhj0")
+
+[sub_resource type="QuadMesh" id="QuadMesh_tdmth"]
+material = ExtResource("2_ek2ue")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5l0kr"]
 
 [node name="LoadScene" type="Node3D"]
 script = ExtResource("1_kfw41")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer"]
+self_modulate = Color(0.720467, 0.720468, 0.720467, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -282.0
+offset_top = -133.0
+offset_right = 250.0
+offset_bottom = 243.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("2_5xia6")
+stretch_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 22.0
+offset_right = 18.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.96875, 0.951219)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = SubResource("CanvasTexture_mwuw8")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -179.0
+offset_right = 489.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.35366, 0.204007, 1)
+theme_override_colors/font_shadow_color = Color(0.0649107, 6.70822e-07, 0.0419247, 1)
+theme_override_colors/font_outline_color = Color(0.0923971, 0.0923971, 0.0923971, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 5
+theme_override_constants/line_spacing = 5
+theme_override_font_sizes/font_size = 50
+text = "Loading . . ."
+vertical_alignment = 2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.55621)
+current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.913351, -1.22991, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_tdmth")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.26329, 0, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("3_w2hiu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09852, -1.02813, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("4_e5q4x")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37732, 0, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("5_uhog1")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70389, -0.880181, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("6_duhyg")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.807517, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("7_368m2")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.932528, 0.950564, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("8_e70em")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02842, 1.10676, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("9_v07wa")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87659, 0, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("10_yswi7")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.20928, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("11_dw743")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.736963, 0.417927, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("12_8g0yo")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.937901, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("13_coxei")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.851217, 0, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("14_okk1n")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.590108, 0.505315, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("15_ypnma")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7694, 0, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("16_630k7")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.467999, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("17_pa8cn")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.594423, 0, 0)
+ignore_occlusion_culling = true
+mesh = SubResource("QuadMesh_5l0kr")
+surface_material_override/0 = ExtResource("18_bkrbu")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.244607, 0)
+ignore_occlusion_culling = true
+mesh = ExtResource("19_ely4e")
+surface_material_override/0 = ExtResource("18_bkrbu")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.649116, 0, 0)
+ignore_occlusion_culling = true
+mesh = ExtResource("20_fh32i")
+surface_material_override/0 = ExtResource("18_bkrbu")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017817, -0.600758, 0)
+ignore_occlusion_culling = true
+mesh = ExtResource("20_fh32i")
+surface_material_override/0 = ExtResource("18_bkrbu")

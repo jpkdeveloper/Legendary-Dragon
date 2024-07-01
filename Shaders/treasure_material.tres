@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bw0osahjs6vow"]
+
+[ext_resource type="Texture2D" uid="uid://dabasnisukuin" path="res://KayKit_DungeonRemastered_1.1_FREE/Assets/gltf/dungeon_texture.png" id="1_o3wkt"]
+
+[resource]
+resource_name = "texture"
+render_priority = 7
+transparency = 4
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_o3wkt")
+roughness = 0.45

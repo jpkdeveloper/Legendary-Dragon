@@ -30735,7 +30735,7 @@ bones/49/rotation = Quaternion(0.660813, -0.462481, -0.534894, 0.251646)
 bones/49/scale = Vector3(1, 1, 1)
 
 [node name="Knight_Cape" type="BoneAttachment3D" parent="KnightModel/RootNode/Rig/Skeleton3D"]
-transform = Transform3D(0.98016, 0.0376901, 0.19459, 0.0611332, 0.876403, -0.477682, -0.188543, 0.480101, 0.856711, 0.000233467, 0.0118797, 0.00304545)
+transform = Transform3D(0.98016, 0.03769, 0.19459, 0.0611332, 0.876403, -0.477682, -0.188543, 0.480101, 0.856712, 0.000233467, 0.0118797, 0.00304545)
 bone_name = "Knight_Cape"
 bone_idx = 4
 
@@ -30746,7 +30746,7 @@ skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_ppest")
 
 [node name="Spike_Shield" type="BoneAttachment3D" parent="KnightModel/RootNode/Rig/Skeleton3D"]
-transform = Transform3D(-0.342065, -3.94768e-05, 0.939675, 0.763609, 0.582767, 0.277998, -0.547623, 0.812638, -0.199314, 0.00688364, 0.00784597, 0.00251757)
+transform = Transform3D(-0.342065, -3.824e-05, 0.939676, 0.763609, 0.582768, 0.277997, -0.547624, 0.812638, -0.199315, 0.00688364, 0.00784597, 0.00251757)
 bone_name = "Spike_Shield"
 bone_idx = 12
 
@@ -30757,7 +30757,7 @@ skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_ppest")
 
 [node name="2H_Sword" type="BoneAttachment3D" parent="KnightModel/RootNode/Rig/Skeleton3D"]
-transform = Transform3D(-0.342148, 0.000360477, -0.939645, -0.763591, 0.582663, 0.278267, 0.547596, 0.812713, -0.199082, -0.00545727, 0.00749621, 0.00279706)
+transform = Transform3D(-0.342147, 0.000361088, -0.939646, -0.76359, 0.582664, 0.278266, 0.547598, 0.812712, -0.199081, -0.00545727, 0.00749621, 0.00279707)
 visible = false
 bone_name = "2H_Sword"
 bone_idx = 20
@@ -30768,7 +30768,7 @@ mesh = SubResource("ArrayMesh_ve2pt")
 skeleton = NodePath("")
 
 [node name="1H_Sword" type="BoneAttachment3D" parent="KnightModel/RootNode/Rig/Skeleton3D"]
-transform = Transform3D(-0.342148, 0.000360477, -0.939645, -0.763591, 0.582663, 0.278267, 0.547596, 0.812713, -0.199082, -0.00545727, 0.00749621, 0.00279706)
+transform = Transform3D(-0.342147, 0.000361088, -0.939646, -0.76359, 0.582664, 0.278266, 0.547598, 0.812712, -0.199081, -0.00545727, 0.00749621, 0.00279707)
 bone_name = "1H_Sword"
 bone_idx = 21
 
@@ -30785,7 +30785,7 @@ skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_ppest")
 
 [node name="Knight_Helmet" type="BoneAttachment3D" parent="KnightModel/RootNode/Rig/Skeleton3D"]
-transform = Transform3D(0.999447, -0.00245147, 0.0331667, 0.0103623, 0.970589, -0.240518, -0.0316017, 0.240729, 0.970078, 0.000243722, 0.0118557, 0.00310658)
+transform = Transform3D(0.999447, -0.00245161, 0.033167, 0.0103625, 0.97059, -0.240517, -0.0316019, 0.240728, 0.970078, 0.000243722, 0.0118557, 0.00310657)
 bone_name = "Knight_Helmet"
 bone_idx = 23
 

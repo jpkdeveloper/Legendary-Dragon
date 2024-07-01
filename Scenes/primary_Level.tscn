@@ -982,11 +982,10 @@ fit_content = true
 scroll_active = false
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("22_64gcn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2129, 0.290466, 10.9295)
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.449814, 0.719333, 8.1913)
 hit_color = Color(0.705882, 0, 0, 1)
 
 [node name="dragon" parent="." instance=ExtResource("21_6hbue")]
-dragon_max_hp = 10.0
 
 [node name="gold_particles" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02379, 4.1445, -11.484)
