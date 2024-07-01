@@ -5,15 +5,17 @@
 
 [resource]
 next_pass = ExtResource("2_6a3ll")
-albedo_color = Color(0.791999, 0.791999, 0.791999, 1)
+albedo_color = Color(0.959966, 0.873287, 0.857185, 1)
 albedo_texture = ExtResource("1_v7qqv")
-metallic = 0.33
-metallic_specular = 0.53
-roughness = 0.97
+metallic = 0.48
+metallic_specular = 0.23
+roughness = 0.62
 rim_enabled = true
-rim = 0.03
-rim_tint = 0.43
+rim = 0.57
+rim_tint = 0.4
 clearcoat_enabled = true
-clearcoat = 0.2
+clearcoat = 0.71
+clearcoat_roughness = 0.58
 anisotropy_enabled = true
 ao_light_affect = 1.0
+subsurf_scatter_strength = 0.3

@@ -1,4 +1,4 @@
-[gd_scene load_steps=65 format=3 uid="uid://b53a0rn3ek2ec"]
+[gd_scene load_steps=68 format=3 uid="uid://b53a0rn3ek2ec"]
 
 [ext_resource type="Script" path="res://Scripts/LevelRegion.gd" id="1_saxjq"]
 [ext_resource type="Shader" path="res://Shaders/distortion_pp.gdshader" id="6_rgntr"]
@@ -36,7 +36,9 @@
 [ext_resource type="Texture2D" uid="uid://bn2tw43l0akkm" path="res://Textures/Noise_And_Decals/Noise/Voronoi/Voronoi_01-512x512.png" id="31_ernyu"]
 [ext_resource type="Script" path="res://Scripts/WinText.gd" id="32_73rme"]
 [ext_resource type="ArrayMesh" uid="uid://byn4uya78tfhr" path="res://KayKit_DungeonRemastered_1.1_FREE/gold_mesh.tres" id="34_llev5"]
+[ext_resource type="Material" uid="uid://c4f2serlier3r" path="res://Shaders/pointer_material.tres" id="35_72hfe"]
 [ext_resource type="Script" path="res://Scripts/gold_particles.gd" id="35_yyu2l"]
+[ext_resource type="Script" path="res://Scripts/PlayerIdentifier.gd" id="36_mj27h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyrh8"]
 render_priority = 0
@@ -251,6 +253,12 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
+[sub_resource type="QuadMesh" id="QuadMesh_6soxl"]
+lightmap_size_hint = Vector2i(15, 15)
+material = ExtResource("35_72hfe")
+uv2_padding = 0.0
+size = Vector2(3, 3)
+
 [sub_resource type="Curve" id="Curve_sluob"]
 _data = [Vector2(0.00214133, 1), 0.0, 0.0, 0, 0, Vector2(0.899358, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
@@ -301,9 +309,12 @@ fireball_hit_points = [NodePath("Geometry/Points/NapalmPoints/NapalmPoint1"), No
 environment = ExtResource("7_ga2yb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.790211, -0.606501, 0.0878842, -0.308538, 0.517633, 0.798035, -0.529501, 0.6035, -0.596168, 0.971873, 0, 2.6169)
-light_color = Color(0.834614, 0.834614, 0.834614, 1)
+transform = Transform3D(-0.842142, -0.458545, 0.283783, -0.102107, 0.652322, 0.751033, -0.529501, 0.6035, -0.596168, 0.971873, 0, 2.6169)
+light_color = Color(0.93963, 0.933746, 0.921126, 1)
 light_energy = 0.487
+light_indirect_energy = 1.042
+light_volumetric_fog_energy = 0.0
+light_angular_distance = 0.61
 shadow_enabled = true
 directional_shadow_split_1 = 0.48
 directional_shadow_split_2 = 0.471
@@ -982,8 +993,13 @@ fit_content = true
 scroll_active = false
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("22_64gcn")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.449814, 0.719333, 8.1913)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.449814, 0.719333, 8.1913)
 hit_color = Color(0.705882, 0, 0, 1)
+
+[node name="PlayerIdentifier" type="MeshInstance3D" parent="PlayerCharacter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.92353, 0)
+mesh = SubResource("QuadMesh_6soxl")
+script = ExtResource("36_mj27h")
 
 [node name="dragon" parent="." instance=ExtResource("21_6hbue")]
 
