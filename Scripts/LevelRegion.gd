@@ -1,7 +1,7 @@
 extends Node
 class_name LevelRegion
 
-@export var Camera: Camera3D
+@export var Camera: MainCamera
 @export var PlayerRef: PlayerCharacter
 @export var PlayerHealthRef: PlayerHealth
 @export var DragonRef: Dragon
@@ -10,6 +10,8 @@ class_name LevelRegion
 @export var ArenaRef: Arena
 @export var WindRef: Winds
 @export var RetryRef: RetryTransition
+@export var GoldParticleRef: GoldParticles
+@export var WinTextRef: WinText
 
 @export var MAXROCKS: int = 2
 @export var MAXWHELPS: int = 12
@@ -88,12 +90,11 @@ func remove_whelp_spawn(whelp: Whelp):
 			return
 	pass
 
-func remove_whelp_spawns():
+func kill_and_remove_whelp_spawns():
 	for i in range(currentWhelps.size()):
 		if currentWhelps[i] != null:
-			currentWhelps[i].queue_free()
+			currentWhelps[i]._die()
 			currentWhelps[i] = null
-			return
 	pass
 
 func count_non_null_elements(arr: Array):
@@ -129,3 +130,11 @@ func is_array_full(arr: Array) -> bool:
 		if element == null:
 			return false
 	return true
+
+func win_game():
+	kill_and_remove_whelp_spawns()
+	SoundManager.Victory_Music.playing = true
+	PlayerHealthRef._blend_out()
+	await get_tree().create_timer(6).timeout
+	WinTextRef._blend_in()
+	GoldParticleRef.activate()

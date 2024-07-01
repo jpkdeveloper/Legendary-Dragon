@@ -54,7 +54,7 @@ func _ready():
 	var level = GameManager.get_level_region() as LevelRegion
 	var hpBar = level.DragonHealthRef as DragonHP
 	hpBar.set_max_hp(dragon_max_hp)
-	hpBar.set_hp_amount(currentHealth)
+	hpBar.set_hp_amount(dragon_max_hp)
 
 	Ground_FSM = dragon_animation_tree.get("parameters/Ground_FSM/playback")
 	Stand_FSM = dragon_animation_tree.get("parameters/Stand_FSM/playback")
@@ -122,4 +122,6 @@ func die():
 		Stand_FSM.travel("Stand_Death")
 	else:
 		Ground_FSM.travel("Ground_Death")
-	pass
+	var level = GameManager.get_level_region() as LevelRegion
+	var knightRef = level.PlayerRef as PlayerCharacter
+	knightRef.immune = true

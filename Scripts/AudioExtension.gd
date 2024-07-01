@@ -11,3 +11,9 @@ func playRoar2():
 
 func playHit2():
 	SoundManager.Hit2.playing = true;
+
+func stop_music():
+	SoundManager.BG_Music.playing = false;
+
+func start_music():
+	SoundManager.BG_Music.playing = true;

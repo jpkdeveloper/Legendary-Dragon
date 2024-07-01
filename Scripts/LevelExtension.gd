@@ -19,3 +19,12 @@ func activate_player_frame_buffer(time: float):
 	var level = GameManager.get_level_region() as LevelRegion
 	var bufferRef = level.FrameBufferRef as FrameBuffer
 	bufferRef.activate_player_frame_buffer(time)
+
+func camera_shake():
+	var level = GameManager.get_level_region() as LevelRegion
+	var cameraRef = level.Camera as MainCamera
+	cameraRef.shake_camera()
+
+func win_game():
+	var level = GameManager.get_level_region() as LevelRegion
+	level.win_game()

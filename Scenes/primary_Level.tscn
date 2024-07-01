@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://b53a0rn3ek2ec"]
+[gd_scene load_steps=65 format=3 uid="uid://b53a0rn3ek2ec"]
 
 [ext_resource type="Script" path="res://Scripts/LevelRegion.gd" id="1_saxjq"]
 [ext_resource type="Shader" path="res://Shaders/distortion_pp.gdshader" id="6_rgntr"]
@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://dabasnisukuin" path="res://KayKit_DungeonRemastered_1.1_FREE/Assets/gltf/dungeon_texture.png" id="20_004su"]
 [ext_resource type="Script" path="res://Scripts/Arena.gd" id="21_3mqus"]
 [ext_resource type="PackedScene" uid="uid://bqkl7wqkgjt41" path="res://Prefabs/dragon.tscn" id="21_6hbue"]
+[ext_resource type="Script" path="res://Scripts/Camera.gd" id="22_5chlc"]
 [ext_resource type="PackedScene" uid="uid://bcm7onxy8muxt" path="res://Prefabs/player_character.tscn" id="22_64gcn"]
 [ext_resource type="Material" uid="uid://drbyw06gxe553" path="res://Shaders/rock_texture.tres" id="22_qrrbe"]
 [ext_resource type="Script" path="res://Scripts/CrossFadeRect.gd" id="25_a4q31"]
@@ -32,6 +33,10 @@
 [ext_resource type="Script" path="res://Scripts/DragonHPBar.gd" id="29_occdd"]
 [ext_resource type="Material" uid="uid://cxn7irr5ue4ku" path="res://Shaders/fullHeartMaterial.tres" id="30_amp5v"]
 [ext_resource type="Material" uid="uid://cakvdgeslntvc" path="res://Shaders/emptyHeartMaterial.tres" id="31_1bsje"]
+[ext_resource type="Texture2D" uid="uid://bn2tw43l0akkm" path="res://Textures/Noise_And_Decals/Noise/Voronoi/Voronoi_01-512x512.png" id="31_ernyu"]
+[ext_resource type="Script" path="res://Scripts/WinText.gd" id="32_73rme"]
+[ext_resource type="ArrayMesh" uid="uid://byn4uya78tfhr" path="res://KayKit_DungeonRemastered_1.1_FREE/gold_mesh.tres" id="34_llev5"]
+[ext_resource type="Script" path="res://Scripts/gold_particles.gd" id="35_yyu2l"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyrh8"]
 render_priority = 0
@@ -119,7 +124,7 @@ shader_parameter/Angle = 0.13
 shader_parameter/AngleAxis = Vector3(0, 1, 0)
 shader_parameter/Color = Color(0, 0, 0, 0)
 shader_parameter/Fresnel_Power = -0.09
-shader_parameter/Fresnel_Color = Color(0.0994286, 0.0293001, 0.0189309, 1)
+shader_parameter/Fresnel_Color = Color(0.168662, 0.0659706, 0.0458749, 1)
 shader_parameter/Black_Is_Alpha = false
 shader_parameter/Texture2DParameter = ExtResource("16_8hc76")
 
@@ -200,6 +205,27 @@ viewport_path = NodePath("CameraPivot/WorldUI/DragonHPViewport")
 material = ExtResource("31_1bsje")
 size = Vector2(5, 5)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1otn1"]
+render_priority = 0
+shader = ExtResource("8_nt5pi")
+shader_parameter/Scroll_Speed = 0.16
+shader_parameter/Noise_Tiling = Vector2(1, 1)
+shader_parameter/Noise_Speed = 1.0
+shader_parameter/Tiling = Vector2(1, 1)
+shader_parameter/Offset = 0.0
+shader_parameter/Angle = 0.0
+shader_parameter/AngleAxis = Vector3(0, 1, 0)
+shader_parameter/Color = Color(0.875305, 0.72398, 0, 1)
+shader_parameter/Fresnel_Power = 0.43
+shader_parameter/Fresnel_Color = Color(0.432395, 0, 0.151866, 1)
+shader_parameter/Black_Is_Alpha = false
+shader_parameter/Texture2DParameter = ExtResource("31_ernyu")
+
+[sub_resource type="TextMesh" id="TextMesh_jtl0i"]
+material = SubResource("ShaderMaterial_1otn1")
+text = "YOU WIN"
+pixel_size = 0.4
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nakcw"]
 bg_color = Color(0, 0, 0, 0)
 border_width_left = 10
@@ -225,7 +251,33 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
-[node name="PrimaryLevel" type="Node3D" node_paths=PackedStringArray("Camera", "PlayerRef", "PlayerHealthRef", "DragonRef", "DragonHealthRef", "FrameBufferRef", "ArenaRef", "WindRef", "RetryRef", "rock_cover_points", "whelp_spawn_points", "fireball_hit_points")]
+[sub_resource type="Curve" id="Curve_sluob"]
+_data = [Vector2(0.00214133, 1), 0.0, 0.0, 0, 0, Vector2(0.899358, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_c31wx"]
+curve = SubResource("Curve_sluob")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2r85a"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 3.5
+angle_min = -363.6
+angle_max = 367.3
+direction = Vector3(0, 1.01, 1)
+spread = 26.69
+initial_velocity_min = 4.04
+initial_velocity_max = 18.8
+angular_velocity_min = 43.8
+angular_velocity_max = 175.21
+gravity = Vector3(0, -9, 0)
+attractor_interaction_enabled = false
+alpha_curve = SubResource("CurveTexture_c31wx")
+collision_mode = 1
+collision_friction = 0.07
+collision_bounce = 0.55
+
+[node name="PrimaryLevel" type="Node3D" node_paths=PackedStringArray("Camera", "PlayerRef", "PlayerHealthRef", "DragonRef", "DragonHealthRef", "FrameBufferRef", "ArenaRef", "WindRef", "RetryRef", "GoldParticleRef", "WinTextRef", "rock_cover_points", "whelp_spawn_points", "fireball_hit_points")]
 script = ExtResource("1_saxjq")
 Camera = NodePath("CameraPivot/Camera3D")
 PlayerRef = NodePath("PlayerCharacter")
@@ -236,6 +288,9 @@ FrameBufferRef = NodePath("CameraPivot/CanvasLayer/FrameBuffers")
 ArenaRef = NodePath("Geometry/LevelRegion/Arena")
 WindRef = NodePath("Geometry/Winds")
 RetryRef = NodePath("CameraPivot/transitionViewport")
+GoldParticleRef = NodePath("gold_particles")
+WinTextRef = NodePath("CameraPivot/WorldUI/WinText")
+MAXWHELPS = 20
 rock_cover_prefab = ExtResource("6_wkvp3")
 whelp_prefab = ExtResource("7_2qrho")
 rock_cover_points = [NodePath("Geometry/Points/RockPoints/RockPoint1"), NodePath("Geometry/Points/RockPoints/RockPoint2"), NodePath("Geometry/Points/RockPoints/RockPoint3"), NodePath("Geometry/Points/RockPoints/RockPoint4"), NodePath("Geometry/Points/RockPoints/RockPoint5")]
@@ -426,6 +481,11 @@ script = ExtResource("13_1vsyo")
 wind_color_change_duration = 2.0
 target_color = Color(0.576471, 0.611765, 0.87451, 1)
 
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.835557, 2.7021)
+layers = 625707
+size = Vector3(40, 2, 40)
+
 [node name="LevelRegion" type="NavigationRegion3D" parent="Geometry"]
 navigation_mesh = SubResource("NavigationMesh_wjab8")
 
@@ -435,6 +495,7 @@ layers = 524288
 mesh = SubResource("BoxMesh_8c06b")
 surface_material_override/0 = SubResource("StandardMaterial3D_bqjln")
 script = ExtResource("21_3mqus")
+crack_duration = 1.5
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Geometry/LevelRegion/Arena"]
 collision_mask = 0
@@ -617,6 +678,9 @@ fov = 101.87
 size = 45.296
 near = 0.001
 far = 160.0
+script = ExtResource("22_5chlc")
+shake_magnitude = 0.3
+shake_dampening = 1.5
 
 [node name="PostProcessing" type="CanvasLayer" parent="CameraPivot"]
 
@@ -816,6 +880,7 @@ script = ExtResource("25_rwpv6")
 healthMesh = [NodePath("PlayerHeart1"), NodePath("PlayerHeart2"), NodePath("PlayerHeart3"), NodePath("PlayerHeart4"), NodePath("PlayerHeart5")]
 fullHeart = ExtResource("30_amp5v")
 emptyHeart = ExtResource("31_1bsje")
+fadeInDuration = 3.0
 
 [node name="PlayerHeart1" type="MeshInstance3D" parent="CameraPivot/WorldUI/PlayerHealth"]
 transform = Transform3D(-6.33299e-08, -0.0784591, 0.996917, 0, 0.996917, 0.0784591, -1, 3.25963e-09, -4.09782e-08, -26.453, 2, 15.2551)
@@ -852,6 +917,12 @@ mesh = SubResource("QuadMesh_vunx0")
 skeleton = NodePath("../..")
 surface_material_override/0 = ExtResource("30_amp5v")
 
+[node name="WinText" type="MeshInstance3D" parent="CameraPivot/WorldUI"]
+transform = Transform3D(0.0522622, -0.131163, 0.989983, 0.00277827, 0.991352, 0.131198, -0.998631, -0.00410624, 0.0521746, -25.9592, 2, 0.110302)
+layers = 8
+mesh = SubResource("TextMesh_jtl0i")
+script = ExtResource("32_73rme")
+
 [node name="DragonHPViewport" type="SubViewport" parent="CameraPivot/WorldUI"]
 transparent_bg = true
 render_target_update_mode = 4
@@ -870,15 +941,62 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+tooltip_text = "TOOOL
+"
 theme_override_styles/background = SubResource("StyleBoxFlat_nakcw")
 theme_override_styles/fill = SubResource("StyleBoxFlat_o3jmu")
 value = 75.0
 fill_mode = 1
 show_percentage = false
 script = ExtResource("29_occdd")
+fadeInDuration = 3.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CameraPivot/WorldUI/DragonHPViewport/DragonHPBarUI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/table_odd_row_bg = Color(0, 0, 0, 1)
+theme_override_colors/table_even_row_bg = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_constants/line_separation = 2
+theme_override_constants/table_h_separation = 5
+theme_override_constants/table_v_separation = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/text_highlight_h_padding = 3
+theme_override_constants/text_highlight_v_padding = 2
+theme_override_font_sizes/normal_font_size = 37
+theme_override_font_sizes/bold_font_size = 1
+bbcode_enabled = true
+text = "[center]LEGENDARY DRAGON[center]"
+fit_content = true
+scroll_active = false
 
 [node name="PlayerCharacter" parent="." instance=ExtResource("22_64gcn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2129, 0.290466, 10.9295)
 hit_color = Color(0.705882, 0, 0, 1)
 
 [node name="dragon" parent="." instance=ExtResource("21_6hbue")]
+dragon_max_hp = 10.0
+
+[node name="gold_particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02379, 4.1445, -11.484)
+emitting = false
+amount = 43
+lifetime = 7.16
+speed_scale = 1.63
+explosiveness = 0.07
+fixed_fps = 0
+collision_base_size = 0.05
+process_material = SubResource("ParticleProcessMaterial_2r85a")
+draw_pass_1 = ExtResource("34_llev5")
+script = ExtResource("35_yyu2l")

@@ -48,11 +48,12 @@ var current_color: Color:
 		_current_color = value
 
 var isFlickering: bool = false
+var immune: bool = false
 var knight_max_health: int = 5
 var knight_current_health: int = 5
 
 func take_damage():
-	if(invincibility_timer > 0):
+	if(invincibility_timer > 0 || immune):
 		return
 	knight_current_health -= 1
 	var level = GameManager.get_level_region() as LevelRegion
@@ -67,6 +68,8 @@ func take_damage():
 	_flicker()
 
 func _die():
+	if(immune):
+		return
 	var level = GameManager.get_level_region() as LevelRegion
 	var retryRef = level.RetryRef as RetryTransition
 	retryRef.retry()

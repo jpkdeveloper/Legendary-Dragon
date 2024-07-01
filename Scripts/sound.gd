@@ -1,6 +1,7 @@
 extends Node
 
 @export var BG_Music: AudioStreamPlayer
+@export var Victory_Music: AudioStreamPlayer
 @export var Hit1: AudioStreamPlayer
 @export var Hit2: AudioStreamPlayer
 @export var Shoot: AudioStreamPlayer
@@ -14,6 +15,10 @@ extends Node
 @export var WhelpAttack: AudioStreamPlayer
 @export var WhelpDeath : AudioStreamPlayer
 @export var Wind : AudioStreamPlayer
+@export var Coin1 : AudioStreamPlayer
+@export var Coin2 : AudioStreamPlayer
+@export var Coin3 : AudioStreamPlayer
+@export var Coin4 : AudioStreamPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
