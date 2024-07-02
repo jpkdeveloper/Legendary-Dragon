@@ -1,10 +1,9 @@
-extends Projectile
 class_name RockCover
+extends Projectile
 
 @export var knockback: float = 15
 @export var TimeLimit: float = 30
 @export var DamageArea: Area3D
-#@export var particleSystem: GPUParticles3D
 
 var hasHitTerrain: bool = false
 
