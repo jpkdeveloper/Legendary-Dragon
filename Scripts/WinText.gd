@@ -4,6 +4,7 @@ class_name WinText
 @export var fadeInDuration: float = 2
 var shader_material: ShaderMaterial
 var target_color: Color
+var original_color: Color
 
 var _current_color: Color
 var current_color: Color:
@@ -18,6 +19,7 @@ func _ready():
 	var meshMaterial = mesh.surface_get_material(0) as Material
 	shader_material = meshMaterial as ShaderMaterial
 	target_color = shader_material.get_shader_parameter("Color") as Color
+	original_color = target_color
 	var hidden_color = target_color as Color
 	hidden_color.a = 0
 	current_color = hidden_color

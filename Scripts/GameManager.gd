@@ -28,6 +28,8 @@ var full_screen_texture: Texture
 
 var scene_paths = {}
 var game_state: GameState = GameState.Load
+var gameSceneToStart : Node
+var loadedScene = true
 
 func _ready():
 	var root = get_tree().root
@@ -45,9 +47,21 @@ func _deferred_switch_scene(state: GameState):
 
 	current_scene.free()
 	game_state = state
-	current_scene = scene_paths[state].instantiate()
-	if(game_state == GameState.Game || game_state == GameState.Intro):
+	if(game_state == GameState.Load):
+		current_scene = scene_paths[GameState.Load].instantiate()
+
+	elif(game_state == GameState.Intro):
+		current_scene = scene_paths[GameState.Intro].instantiate()
 		_level_region = current_scene as LevelRegion
+
+	elif(game_state == GameState.Game):
+		if(loadedScene):
+			current_scene = gameSceneToStart
+			loadedScene = false
+		else:
+			current_scene = scene_paths[GameState.Game].instantiate()
+		_level_region = current_scene as LevelRegion
+
 	get_tree().root.add_child(current_scene)
 	get_tree().current_scene = current_scene
 
@@ -64,3 +78,5 @@ func get_layer(bitmask: int) -> String:
 func get_bitmask(layer_name: String) -> int:
 	return layer_names.get(layer_name, 0)
 
+func load_game_scene():
+	gameSceneToStart = scene_paths[GameState.Game].instantiate()
