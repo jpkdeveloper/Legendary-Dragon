@@ -14,10 +14,7 @@ func _physics_process(delta):
 		var collider = collision.get_collider()
 		var collisionLayer = collider.get_collision_layer()
 		var collisionLayerName = GameManager.get_layer(collisionLayer)
-		print(collisionLayer)
-		#print("I collided with ", collisionLayerName)
 		if collisionLayerName == "Terrain":
-			print("collisional layer name")
 			_on_collision(collider)
 
 func _on_collision(collider):

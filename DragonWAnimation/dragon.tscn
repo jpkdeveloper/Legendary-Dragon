@@ -15805,7 +15805,7 @@ bones/90/rotation = Quaternion(-0.433189, 1.10435e-07, -5.30215e-08, 0.901303)
 bones/90/scale = Vector3(1, 1, 1)
 
 [node name="CastPoints" type="BoneAttachment3D" parent="Armature/Skeleton3D"]
-transform = Transform3D(0.998722, -0.050521, -0.00134758, -0.00200848, -0.013033, -0.999911, 0.0504991, 0.998638, -0.0131181, -0.237734, 3.19985, 2.81512)
+transform = Transform3D(0.998722, -0.050521, -0.0013476, -0.00200857, -0.0130342, -0.999911, 0.050499, 0.998638, -0.0131195, -0.237734, 3.19985, 2.81513)
 bone_name = "Neck_end"
 bone_idx = 11
 
@@ -15818,7 +15818,7 @@ transform = Transform3D(0.25, 0, -2.03727e-09, 0, 0.25, 1.16415e-09, -8.61473e-0
 mesh = SubResource("PrismMesh_m8tlb")
 
 [node name="Cube_007" type="BoneAttachment3D" parent="Armature/Skeleton3D"]
-transform = Transform3D(-0.0227858, 0.0140021, 0.00495937, -0.0144802, -0.018912, -0.013134, 0.00331292, 0.0136427, -0.0232969, -0.13686, 2.84573, 3.85699)
+transform = Transform3D(-0.0227858, 0.0140021, 0.00495937, -0.0144802, -0.018912, -0.013134, 0.0033129, 0.0136426, -0.023297, -0.136861, 2.84573, 3.85699)
 bone_name = "Cube.007"
 bone_idx = 14
 
@@ -15827,7 +15827,7 @@ mesh = SubResource("ArrayMesh_4wrpf")
 skeleton = NodePath("")
 
 [node name="Cube_039" type="BoneAttachment3D" parent="Armature/Skeleton3D"]
-transform = Transform3D(0.0225103, -0.000769153, -8.80801e-05, 0.000133037, 0.00131869, 0.0224846, 0.00076266, 0.0224719, -0.00132246, -0.117609, 2.98984, 3.81973)
+transform = Transform3D(0.0225103, -0.000769152, -8.80796e-05, 0.000133035, 0.00131867, 0.0224846, 0.000762659, 0.0224719, -0.00132243, -0.11761, 2.98984, 3.81973)
 bone_name = "Cube.039"
 bone_idx = 17
 
@@ -15836,7 +15836,7 @@ mesh = SubResource("ArrayMesh_tyrlr")
 skeleton = NodePath("")
 
 [node name="Eye" type="BoneAttachment3D" parent="Armature/Skeleton3D"]
-transform = Transform3D(0.0472166, 0.00139757, -0.00220304, -7.88608e-05, 0.0406777, 0.0241149, 0.00260775, -0.0240746, 0.040618, -0.0277204, 3.24273, 3.58211)
+transform = Transform3D(0.0472166, 0.00139757, -0.00220304, -7.88652e-05, 0.0406777, 0.0241148, 0.00260775, -0.0240746, 0.040618, -0.0277209, 3.24273, 3.58211)
 bone_name = "Eye"
 bone_idx = 18
 

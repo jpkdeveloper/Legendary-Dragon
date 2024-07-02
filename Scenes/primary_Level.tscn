@@ -696,6 +696,7 @@ shake_dampening = 1.5
 [node name="PostProcessing" type="CanvasLayer" parent="CameraPivot"]
 
 [node name="HeatDistortionPP" type="ColorRect" parent="CameraPivot/PostProcessing"]
+visible = false
 light_mask = 0
 visibility_layer = 524288
 material = SubResource("ShaderMaterial_ky8i8")

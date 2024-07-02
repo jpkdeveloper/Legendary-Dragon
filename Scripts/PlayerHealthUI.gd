@@ -26,8 +26,6 @@ func change_health(amount: int):
 	elif(amount < 0):
 		amount = 0
 
-	print("HI", amount)
-
 	for i in range(healthMesh.size()):
 		if(amount <= i):
 			healthMesh[i].material_override = emptyHeart
