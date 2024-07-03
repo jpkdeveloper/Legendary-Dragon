@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3 uid="uid://b53a0rn3ek2ec"]
+[gd_scene load_steps=64 format=3 uid="uid://b53a0rn3ek2ec"]
 
 [ext_resource type="Script" path="res://Scripts/LevelRegion.gd" id="1_saxjq"]
 [ext_resource type="Shader" path="res://Shaders/distortion_pp.gdshader" id="6_rgntr"]
@@ -35,10 +35,9 @@
 [ext_resource type="Material" uid="uid://cakvdgeslntvc" path="res://Shaders/emptyHeartMaterial.tres" id="31_1bsje"]
 [ext_resource type="Texture2D" uid="uid://bn2tw43l0akkm" path="res://Textures/Noise_And_Decals/Noise/Voronoi/Voronoi_01-512x512.png" id="31_ernyu"]
 [ext_resource type="Script" path="res://Scripts/WinText.gd" id="32_73rme"]
-[ext_resource type="ArrayMesh" uid="uid://byn4uya78tfhr" path="res://KayKit_DungeonRemastered_1.1_FREE/gold_mesh.tres" id="34_llev5"]
 [ext_resource type="Material" uid="uid://c4f2serlier3r" path="res://Shaders/pointer_material.tres" id="35_72hfe"]
-[ext_resource type="Script" path="res://Scripts/gold_particles.gd" id="35_yyu2l"]
 [ext_resource type="Script" path="res://Scripts/PlayerIdentifier.gd" id="36_mj27h"]
+[ext_resource type="PackedScene" uid="uid://83rb1y7sgbud" path="res://Prefabs/gold_particles.tscn" id="38_av0m7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yyrh8"]
 render_priority = 0
@@ -259,32 +258,6 @@ material = ExtResource("35_72hfe")
 uv2_padding = 0.0
 size = Vector2(3, 3)
 
-[sub_resource type="Curve" id="Curve_sluob"]
-_data = [Vector2(0.00214133, 1), 0.0, 0.0, 0, 0, Vector2(0.899358, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_c31wx"]
-curve = SubResource("Curve_sluob")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2r85a"]
-particle_flag_rotate_y = true
-emission_shape = 1
-emission_sphere_radius = 3.5
-angle_min = -363.6
-angle_max = 367.3
-direction = Vector3(0, 1.01, 1)
-spread = 26.69
-initial_velocity_min = 4.04
-initial_velocity_max = 18.8
-angular_velocity_min = 43.8
-angular_velocity_max = 175.21
-gravity = Vector3(0, -9, 0)
-attractor_interaction_enabled = false
-alpha_curve = SubResource("CurveTexture_c31wx")
-collision_mode = 1
-collision_friction = 0.07
-collision_bounce = 0.55
-
 [node name="PrimaryLevel" type="Node3D" node_paths=PackedStringArray("Camera", "PlayerRef", "PlayerHealthRef", "DragonRef", "DragonHealthRef", "FrameBufferRef", "ArenaRef", "WindRef", "RetryRef", "GoldParticleRef", "WinTextRef", "rock_cover_points", "whelp_spawn_points", "fireball_hit_points")]
 script = ExtResource("1_saxjq")
 Camera = NodePath("CameraPivot/Camera3D")
@@ -298,7 +271,6 @@ WindRef = NodePath("Geometry/Winds")
 RetryRef = NodePath("CameraPivot/transitionViewport")
 GoldParticleRef = NodePath("gold_particles")
 WinTextRef = NodePath("CameraPivot/WorldUI/WinText")
-MAXWHELPS = 20
 rock_cover_prefab = ExtResource("6_wkvp3")
 whelp_prefab = ExtResource("7_2qrho")
 rock_cover_points = [NodePath("Geometry/Points/RockPoints/RockPoint1"), NodePath("Geometry/Points/RockPoints/RockPoint2"), NodePath("Geometry/Points/RockPoints/RockPoint3"), NodePath("Geometry/Points/RockPoints/RockPoint4"), NodePath("Geometry/Points/RockPoints/RockPoint5")]
@@ -1004,15 +976,4 @@ script = ExtResource("36_mj27h")
 
 [node name="dragon" parent="." instance=ExtResource("21_6hbue")]
 
-[node name="gold_particles" type="GPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02379, 4.1445, -11.484)
-emitting = false
-amount = 43
-lifetime = 7.16
-speed_scale = 1.63
-explosiveness = 0.07
-fixed_fps = 0
-collision_base_size = 0.05
-process_material = SubResource("ParticleProcessMaterial_2r85a")
-draw_pass_1 = ExtResource("34_llev5")
-script = ExtResource("35_yyu2l")
+[node name="gold_particles" parent="." instance=ExtResource("38_av0m7")]

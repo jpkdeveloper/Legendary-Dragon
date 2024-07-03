@@ -113,7 +113,7 @@ func _dash():
 				dash_knockback_set[rigidbody.get_instance_id()] = true
 				var collisionLayerName = GameManager.get_layer(collider.get_collision_layer())
 				if collisionLayerName == "Enemy":
-					collider.take_damage(1)
+					collider.take_damage(2)
 					SoundManager.Hit1.playing = true
 
 

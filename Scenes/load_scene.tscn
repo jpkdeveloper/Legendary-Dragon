@@ -1,4 +1,4 @@
-[gd_scene load_steps=144 format=3 uid="uid://bpno2ut5r71hg"]
+[gd_scene load_steps=149 format=3 uid="uid://bpno2ut5r71hg"]
 
 [ext_resource type="Script" path="res://Scripts/load.gd" id="1_kfw41"]
 [ext_resource type="Texture2D" uid="uid://5j35pqduvl2y" path="res://Textures/Legendary-Dragon-7-1-2024.png" id="2_1rhj0"]
@@ -62,6 +62,10 @@ diffuse_texture = ExtResource("2_1rhj0")
 material = ExtResource("2_ek2ue")
 
 [sub_resource type="QuadMesh" id="QuadMesh_5l0kr"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_nccb2"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_jesfv"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_ahqqf"]
 material = ExtResource("23_f6c3y")
@@ -567,6 +571,32 @@ orientation = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x0nb6"]
 size = Vector3(2.10098, 1.5564, 2.06601)
+
+[sub_resource type="Curve" id="Curve_2xbly"]
+_data = [Vector2(0.00214133, 1), 0.0, 0.0, 0, 0, Vector2(0.899358, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_j1p22"]
+curve = SubResource("Curve_2xbly")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ady65"]
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 3.5
+angle_min = -363.6
+angle_max = 367.3
+direction = Vector3(0, 1.01, 1)
+spread = 26.69
+initial_velocity_min = 4.04
+initial_velocity_max = 18.8
+angular_velocity_min = 43.8
+angular_velocity_max = 175.21
+gravity = Vector3(0, -9, 0)
+attractor_interaction_enabled = false
+alpha_curve = SubResource("CurveTexture_j1p22")
+collision_mode = 1
+collision_friction = 0.07
+collision_bounce = 0.55
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c06t2"]
 render_priority = 2
@@ -1702,126 +1732,126 @@ current = true
 near = 0.001
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.913351, -1.22991, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -4.02965, 2.61854, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_tdmth")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.26329, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 3.36016, 1.86279, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("3_w2hiu")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09852, -1.02813, 0.332624)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.60185, 2.70646, 2.88765)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("4_e5q4x")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37732, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.37129, 9.93026, -0.0106964)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("5_uhog1")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70389, -0.880181, 0.49421)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -4.49749, 9.38345, 0.49421)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("6_duhyg")
 
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.807517, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 6.33077, 9.85032, -0.993382)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("7_368m2")
 
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.932528, 0.950564, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 4.34733, 1.39251, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("8_e70em")
 
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02842, 1.10676, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -1.05186, 9.92462, 1.93788)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("9_v07wa")
 
 [node name="MeshInstance3D9" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.87659, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 1.98389, 9.82877, -0.386102)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("10_yswi7")
 
 [node name="MeshInstance3D10" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.20928, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 4.3634, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("11_dw743")
 
 [node name="MeshInstance3D11" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.736963, 0.417927, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 6.79464, 0.417927, 1.32757)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("12_8g0yo")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.782638, 0.374175, 0.849016)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 6.05978, 2.99539, 0.849016)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("13_coxei")
 
 [node name="MeshInstance3D13" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.851217, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -5.54251, 6.74135, -0.0145674)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("14_okk1n")
 
 [node name="MeshInstance3D14" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.590108, 0.505315, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 5.51506, 7.7858, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("15_ypnma")
 
 [node name="MeshInstance3D15" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7694, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 5.4367, 5.25696, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("16_630k7")
 
 [node name="MeshInstance3D16" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.467999, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 7.65452, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("17_pa8cn")
 
 [node name="MeshInstance3D17" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.594423, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 2.11554, 5.62451, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_5l0kr")
 surface_material_override/0 = ExtResource("18_bkrbu")
 
 [node name="MeshInstance3D18" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.244607, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 7.30285, 1.52229, 0)
 ignore_occlusion_culling = true
 mesh = ExtResource("19_ely4e")
 surface_material_override/0 = ExtResource("18_bkrbu")
 
 [node name="MeshInstance3D19" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.649116, 0, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 5.57619, 6.17535, 0)
 ignore_occlusion_culling = true
-mesh = ExtResource("20_fh32i")
+mesh = SubResource("QuadMesh_nccb2")
 surface_material_override/0 = ExtResource("18_bkrbu")
 
 [node name="MeshInstance3D20" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017817, -0.600758, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -6.53325, 5.32526, 0)
 ignore_occlusion_culling = true
-mesh = ExtResource("20_fh32i")
+mesh = SubResource("QuadMesh_jesfv")
 surface_material_override/0 = ExtResource("18_bkrbu")
 
 [node name="MeshInstance3D21" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017817, -0.600758, 0)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.017817, -0.600758, 0)
 ignore_occlusion_culling = true
 mesh = SubResource("QuadMesh_ahqqf")
 surface_material_override/0 = ExtResource("18_bkrbu")
@@ -2569,6 +2599,17 @@ collision_mask = 16
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SwordSlash/Area3D"]
 shape = SubResource("BoxShape3D_x0nb6")
 
+[node name="gold_particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02379, 4.1445, -11.484)
+amount = 43
+lifetime = 7.16
+speed_scale = 1.63
+explosiveness = 0.07
+fixed_fps = 0
+collision_base_size = 0.05
+process_material = SubResource("ParticleProcessMaterial_ady65")
+draw_pass_1 = ExtResource("20_fh32i")
+
 [node name="TargetReticle" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.54279, 3.69512, 5.67969)
 
@@ -2603,7 +2644,7 @@ bones/0/name = "spine"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 0.968339, -0.24964, 0, 0.24964, 0.968339, 0.000400491, 1.7322, 0.340507)
 bones/0/enabled = true
-bones/0/position = Vector3(0.000400491, 1.57935, 0.340507)
+bones/0/position = Vector3(0.000400491, 1.58493, 0.340507)
 bones/0/rotation = Quaternion(0.12582, 0, 0, 0.992053)
 bones/0/scale = Vector3(1, 1, 1)
 bones/1/name = "spine.001"
@@ -2646,14 +2687,14 @@ bones/6/parent = 5
 bones/6/rest = Transform3D(1, -0.00013639, 4.12619e-05, 0.00013639, 0.832301, -0.554323, 4.12619e-05, 0.554323, 0.832301, -1.23691e-10, 0.187781, 9.21204e-09)
 bones/6/enabled = true
 bones/6/position = Vector3(-1.23691e-10, 0.187781, 9.21204e-09)
-bones/6/rotation = Quaternion(0.447284, 4.91127e-11, 0.000110054, 0.894392)
+bones/6/rotation = Quaternion(0.441153, -3.00133e-11, 0.000108545, 0.897432)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/name = "spine.006"
 bones/7/parent = 4
 bones/7/rest = Transform3D(1, -0.000222677, 0.000350712, 0.000222675, -0.425386, -0.905012, 0.000350713, 0.905012, -0.425386, 2.54659e-10, 0.143111, -2.05902e-08)
 bones/7/enabled = true
 bones/7/position = Vector3(2.54659e-10, 0.143111, -2.05902e-08)
-bones/7/rotation = Quaternion(0.81217, -4.10182e-10, 0.000199832, 0.583421)
+bones/7/rotation = Quaternion(0.813474, -3.73802e-10, 0.000200153, 0.581602)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/name = "spine.007"
 bones/8/parent = 7
@@ -2674,7 +2715,7 @@ bones/10/parent = 9
 bones/10/rest = Transform3D(-0.829809, -0.285376, -0.47956, -0.233355, 0.95806, -0.166335, 0.506915, -0.0261182, -0.8616, 3.72529e-09, 0.169687, -5.21541e-08)
 bones/10/enabled = true
 bones/10/position = Vector3(3.72529e-09, 0.169687, -5.21541e-08)
-bones/10/rotation = Quaternion(-0.119277, 0.956329, -0.16091, -0.212875)
+bones/10/rotation = Quaternion(-0.119909, 0.956532, -0.156918, -0.214583)
 bones/10/scale = Vector3(1, 1, 1)
 bones/11/name = "arm3_r"
 bones/11/parent = 10
@@ -2709,7 +2750,7 @@ bones/15/parent = 14
 bones/15/rest = Transform3D(-0.829809, 0.285376, 0.47956, 0.233355, 0.958059, -0.166335, -0.506915, -0.0261182, -0.8616, 5.21541e-08, 0.169687, 5.58794e-08)
 bones/15/enabled = true
 bones/15/position = Vector3(5.21541e-08, 0.169687, 5.58794e-08)
-bones/15/rotation = Quaternion(0.153939, 0.933512, 0.0917353, 0.310552)
+bones/15/rotation = Quaternion(0.15334, 0.934693, 0.0865869, 0.30877)
 bones/15/scale = Vector3(1, 1, 1)
 bones/16/name = "arm3_l"
 bones/16/parent = 15
@@ -2751,21 +2792,21 @@ bones/21/parent = 0
 bones/21/rest = Transform3D(1, 0, 0, 0, -0.437467, 0.899234, 0, -0.899234, -0.437467, -0.00474228, -0.313626, -0.452036)
 bones/21/enabled = true
 bones/21/position = Vector3(-0.00474228, -0.313626, -0.452036)
-bones/21/rotation = Quaternion(-0.828245, -0.154788, -0.146966, 0.518124)
+bones/21/rotation = Quaternion(-0.829777, -0.148662, -0.141149, 0.519082)
 bones/21/scale = Vector3(1, 1, 1)
 bones/22/name = "thigh.R.002"
 bones/22/parent = 21
 bones/22/rest = Transform3D(1, 0, 2.38419e-07, 3.33941e-08, 0.990142, -0.140065, -2.36068e-07, 0.140065, 0.990142, 0, 0.295696, -3.72529e-08)
 bones/22/enabled = true
 bones/22/position = Vector3(0, 0.295696, -3.72529e-08)
-bones/22/rotation = Quaternion(0.211626, 0.0137743, 0.179346, 0.960656)
+bones/22/rotation = Quaternion(0.206122, 0.0132311, 0.172272, 0.963152)
 bones/22/scale = Vector3(1, 1, 1)
 bones/23/name = "thigh.R.003"
 bones/23/parent = 22
 bones/23/rest = Transform3D(1, -2.76105e-08, -2.36814e-07, -5.32907e-15, 0.993272, -0.115807, 2.38419e-07, 0.115807, 0.993272, 3.14948e-11, 0.251154, 1.03273e-07)
 bones/23/enabled = true
 bones/23/position = Vector3(3.14948e-11, 0.251154, 1.03273e-07)
-bones/23/rotation = Quaternion(0.0577308, -0.000184534, 0.0964101, 0.993666)
+bones/23/rotation = Quaternion(0.0577501, -0.000177835, 0.0929083, 0.993998)
 bones/23/scale = Vector3(1, 1, 1)
 bones/24/name = "leg1_l"
 bones/24/parent = 0
@@ -2779,7 +2820,7 @@ bones/25/parent = 24
 bones/25/rest = Transform3D(0.773428, 0.607878, 0.179703, -0.6064, 0.626967, 0.489072, 0.184628, -0.487233, 0.853531, 1.49012e-08, 0.193474, -2.23517e-08)
 bones/25/enabled = true
 bones/25/position = Vector3(1.49012e-08, 0.193474, -2.23517e-08)
-bones/25/rotation = Quaternion(-0.230648, -0.003205, -0.292869, 0.927911)
+bones/25/rotation = Quaternion(-0.231874, -0.00314941, -0.294212, 0.92718)
 bones/25/scale = Vector3(1, 1, 1)
 bones/26/name = "leg3_l"
 bones/26/parent = 25
@@ -2807,35 +2848,35 @@ bones/29/parent = 28
 bones/29/rest = Transform3D(0.957925, 0.259524, 0.122585, -0.256012, 0.965678, -0.0438562, -0.129759, 0.0106276, 0.991489, -4.34811e-08, 0.176823, 5.2969e-09)
 bones/29/enabled = true
 bones/29/position = Vector3(-4.34811e-08, 0.176823, 5.2969e-09)
-bones/29/rotation = Quaternion(0.0266215, 0.0534251, -0.154604, 0.986172)
+bones/29/rotation = Quaternion(0.0826627, 0.0075636, -0.259605, 0.962141)
 bones/29/scale = Vector3(1, 1, 1)
 bones/30/name = "wing3_l"
 bones/30/parent = 29
 bones/30/rest = Transform3D(0.597421, -0.211682, 0.773485, 0.472381, -0.686537, -0.552742, 0.648031, 0.695599, -0.310157, -6.70552e-08, 0.247391, 3.72529e-08)
 bones/30/enabled = true
 bones/30/position = Vector3(-6.70552e-08, 0.247391, 3.72529e-08)
-bones/30/rotation = Quaternion(0.802899, 0.0971967, 0.441706, 0.388331)
+bones/30/rotation = Quaternion(0.789914, 0.167408, 0.442111, 0.390574)
 bones/30/scale = Vector3(1, 1, 1)
 bones/31/name = "wing4_l"
 bones/31/parent = 29
 bones/31/rest = Transform3D(0.871024, 0.165608, -0.462484, 0.445835, -0.661821, 0.602681, -0.206274, -0.731141, -0.650296, -6.70552e-08, 0.247391, 3.72529e-08)
 bones/31/enabled = true
 bones/31/position = Vector3(-6.70552e-08, 0.247391, 3.72529e-08)
-bones/31/rotation = Quaternion(0.893204, 0.17778, -0.18338, -0.370071)
+bones/31/rotation = Quaternion(0.897367, 0.205389, -0.165779, -0.353645)
 bones/31/scale = Vector3(1, 1, 1)
 bones/32/name = "wing5_l"
 bones/32/parent = 29
 bones/32/rest = Transform3D(0.984998, -0.0218649, 0.171174, 0.0789664, 0.939101, -0.334445, -0.153437, 0.342945, 0.926739, -6.70552e-08, 0.247391, 3.72529e-08)
 bones/32/enabled = true
 bones/32/position = Vector3(-6.70552e-08, 0.247391, 3.72529e-08)
-bones/32/rotation = Quaternion(0.174476, 0.0941343, 0.0200426, 0.979947)
+bones/32/rotation = Quaternion(0.182274, 0.143393, -0.00444184, 0.972726)
 bones/32/scale = Vector3(1, 1, 1)
 bones/33/name = "wing6_l"
 bones/33/parent = 29
 bones/33/rest = Transform3D(0.650333, 0.241997, -0.720072, 0.612194, 0.394258, 0.685404, 0.44976, -0.886565, 0.10825, -6.70552e-08, 0.247391, 3.72529e-08)
 bones/33/enabled = true
 bones/33/position = Vector3(-6.70552e-08, 0.247391, 3.72529e-08)
-bones/33/rotation = Quaternion(-0.533706, -0.379257, 0.132119, 0.744222)
+bones/33/rotation = Quaternion(-0.521809, -0.29249, 0.157287, 0.785765)
 bones/33/scale = Vector3(1, 1, 1)
 bones/34/name = "leg1_r"
 bones/34/parent = 0
@@ -2849,7 +2890,7 @@ bones/35/parent = 34
 bones/35/rest = Transform3D(0.773428, -0.607878, -0.179703, 0.6064, 0.626967, 0.489072, -0.184629, -0.487233, 0.853531, 2.98023e-08, 0.193474, 2.98023e-08)
 bones/35/enabled = true
 bones/35/position = Vector3(2.98023e-08, 0.193474, 2.98023e-08)
-bones/35/rotation = Quaternion(-0.35105, -0.00252659, 0.423986, 0.834861)
+bones/35/rotation = Quaternion(-0.34823, -0.00238536, 0.420934, 0.837583)
 bones/35/scale = Vector3(1, 1, 1)
 bones/36/name = "leg3_r"
 bones/36/parent = 35
@@ -2877,35 +2918,35 @@ bones/39/parent = 38
 bones/39/rest = Transform3D(0.899891, -0.404846, -0.162161, 0.433495, 0.87105, 0.230987, 0.0477363, -0.278159, 0.959348, 2.98023e-08, 0.184361, 1.69966e-08)
 bones/39/enabled = true
 bones/39/position = Vector3(2.98023e-08, 0.184361, 1.69966e-08)
-bones/39/rotation = Quaternion(-0.119793, -0.039424, 0.239353, 0.962707)
+bones/39/rotation = Quaternion(-0.0659119, 0.0263284, 0.334687, 0.939653)
 bones/39/scale = Vector3(1, 1, 1)
 bones/40/name = "wing3_r"
 bones/40/parent = 39
 bones/40/rest = Transform3D(0.601548, 0.168341, -0.780898, -0.352427, -0.821342, -0.448545, -0.716893, 0.545031, -0.434749, 0, 0.252729, -1.19209e-07)
 bones/40/enabled = true
 bones/40/position = Vector3(0, 0.252729, -1.19209e-07)
-bones/40/rotation = Quaternion(0.842631, -0.0705505, -0.445143, 0.294692)
+bones/40/rotation = Quaternion(0.82873, -0.140135, -0.452972, 0.297298)
 bones/40/scale = Vector3(1, 1, 1)
 bones/41/name = "wing4_r"
 bones/41/parent = 39
 bones/41/rest = Transform3D(0.850614, -0.215788, 0.479469, -0.499112, -0.618169, 0.607251, 0.165355, -0.755846, -0.633526, 0, 0.252729, -1.19209e-07)
 bones/41/enabled = true
 bones/41/position = Vector3(0, 0.252729, -1.19209e-07)
-bones/41/rotation = Quaternion(0.881676, -0.209258, 0.178758, -0.38328)
+bones/41/rotation = Quaternion(0.88529, -0.236373, 0.160069, -0.367106)
 bones/41/scale = Vector3(1, 1, 1)
 bones/42/name = "wing5_r"
 bones/42/parent = 39
 bones/42/rest = Transform3D(0.966275, 0.179636, -0.184508, -0.233725, 0.912564, -0.33556, 0.108096, 0.367368, 0.923773, 0, 0.252729, -1.19209e-07)
 bones/42/enabled = true
 bones/42/position = Vector3(0, 0.252729, -1.19209e-07)
-bones/42/rotation = Quaternion(0.181327, -0.0866696, -0.100478, 0.97443)
+bones/42/rotation = Quaternion(0.185702, -0.136893, -0.0764385, 0.970017)
 bones/42/scale = Vector3(1, 1, 1)
 bones/43/name = "wing6_r"
 bones/43/parent = 39
 bones/43/rest = Transform3D(0.617018, -0.260057, 0.742738, -0.544781, 0.539942, 0.64162, -0.567893, -0.80052, 0.19148, 0, 0.252729, -1.19209e-07)
 bones/43/enabled = true
 bones/43/position = Vector3(0, 0.252729, -1.19209e-07)
-bones/43/rotation = Quaternion(-0.468048, 0.408958, -0.100609, 0.776893)
+bones/43/rotation = Quaternion(-0.454356, 0.325161, -0.133567, 0.81853)
 bones/43/scale = Vector3(1, 1, 1)
 
 [node name="Whelp" type="MeshInstance3D" parent="Whelp/Model/metarig/Skeleton3D"]
