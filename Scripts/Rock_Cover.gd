@@ -6,6 +6,7 @@ extends Projectile
 @export var DamageArea: Area3D
 
 var hasHitTerrain: bool = false
+var was_touching_player: bool = false
 
 func _ready():
 	SoundManager.Shoot.playing = true
@@ -22,11 +23,12 @@ func _physics_process(delta):
 		var collider = collision.get_collider()
 		_on_collision(collider)
 
+	var touching_player = false
 	if !hasHitTerrain:
 		for collider in DamageArea.get_overlapping_bodies():
 			var collisionLayerName = GameManager.get_layer(collider.get_collision_layer())
 			if collisionLayerName == "Player":
-				return
+				touching_player = true
 
 			if collisionLayerName == "Enemy":
 				if collider is RigidBody3D:
@@ -35,6 +37,23 @@ func _physics_process(delta):
 					rigidbody.apply_impulse(direction * knockback)
 					collider.take_damage(100)
 
+	var level = GameManager.get_level_region() as LevelRegion
+	var player = level.PlayerRef as PlayerCharacter
+	var push_direction = player.global_position - global_position
+	push_direction.y = 0
+	push_direction = push_direction.normalized()
+	if push_direction == Vector3.ZERO:
+		push_direction = Vector3(0, 0, 1)
+	var push_magnitude = 30
+	if touching_player:
+		# Push the player so that they don't get stuck
+		player.set_movement_allowed(false)
+		player.set_knockback(push_direction, push_magnitude)
+	elif was_touching_player:
+		# Stop pushing the player
+		player.set_movement_allowed(true)
+		player.set_knockback(push_direction, 0)
+	was_touching_player = touching_player
 
 func _on_collision(collider):
 	var collisionLayer = collider.get_collision_layer()

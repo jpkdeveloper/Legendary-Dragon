@@ -33,6 +33,7 @@ var _velocity = Vector3.ZERO
 var mouse_dir = Vector3(0, 0, 1)
 var dash_direction = Vector3(0, 0, 1)
 var dash_time: float = 0
+var movement_allowed: bool = true
 
 var dashing = false
 var dash_knockback_set = {}
@@ -76,6 +77,9 @@ func _die():
 
 func set_knockback(direction: Vector3, magnitude: float):
 	knockback = direction.normalized() * magnitude
+
+func set_movement_allowed(allowed: bool):
+	movement_allowed = allowed
 
 func _ready():
 	var animation = knight_animation_player.get_animation(knight_attack_animation)
@@ -130,57 +134,58 @@ func _physics_process(delta):
 		mouse_pos_3d.y = global_position.y
 		mouse_dir = (mouse_pos_3d - global_position).normalized()
 
-	if dashing:
-		if time >= dash_time + knight_base_dash_time_secs || velocity.length() < SPEED:
-			dashing = false
-			velocity = Vector3(0,0,0)
-			return
-		else:
+	if movement_allowed:
+		if dashing:
+			if time >= dash_time + knight_base_dash_time_secs || velocity.length() < SPEED:
+				dashing = false
+				velocity = Vector3(0,0,0)
+				return
+			else:
+				_dash()
+				return
+		elif Input.is_action_pressed("Dash") && dash_cooldown_timer <= 0:
+			dashing = true
+			dash_time = time
+			dash_direction = mouse_dir
+			dash_cooldown_timer = knight_base_dash_cooldown
+			knight_animation_tree["parameters/ChargeAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+			SoundManager.Charge.playing = true
+			velocity = mouse_dir * knight_base_dash_velocity
+			dash_knockback_set.clear()
 			_dash()
 			return
-	elif Input.is_action_pressed("Dash") && dash_cooldown_timer <= 0:
-		dashing = true
-		dash_time = time
-		dash_direction = mouse_dir
-		dash_cooldown_timer = knight_base_dash_cooldown
-		knight_animation_tree["parameters/ChargeAttack/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
-		SoundManager.Charge.playing = true
-		velocity = mouse_dir * knight_base_dash_velocity
-		dash_knockback_set.clear()
-		_dash()
-		return
 
-	# Get the input direction and handle the movement/deceleration.
-	var input_dir = Input.get_vector("Left", "Right", "Up", "Down")
+		# Get the input direction and handle the movement/deceleration.
+		var input_dir = Input.get_vector("Left", "Right", "Up", "Down")
 
-	# Isometric direction mapping
-	var isometric_dir = Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x).normalized()
+		# Isometric direction mapping
+		var isometric_dir = Vector3(input_dir.x + input_dir.y, 0, input_dir.y - input_dir.x).normalized()
 
-	if isometric_dir.length() > 0:
-		_velocity.x = isometric_dir.x * SPEED
-		_velocity.z = isometric_dir.z * SPEED
+		if isometric_dir.length() > 0:
+			_velocity.x = isometric_dir.x * SPEED
+			_velocity.z = isometric_dir.z * SPEED
 
-		# Calculate the target rotation
-		var target_rotation = Quaternion(Vector3.UP, atan2(isometric_dir.x, isometric_dir.z))
+			# Calculate the target rotation
+			var target_rotation = Quaternion(Vector3.UP, atan2(isometric_dir.x, isometric_dir.z))
 
-		# Smoothly interpolate the current rotation towards the target rotation
-		var current_rotation = knight_model.global_transform.basis.get_rotation_quaternion()
-		var new_rotation = current_rotation.slerp(target_rotation, delta * 10)
+			# Smoothly interpolate the current rotation towards the target rotation
+			var current_rotation = knight_model.global_transform.basis.get_rotation_quaternion()
+			var new_rotation = current_rotation.slerp(target_rotation, delta * 10)
 
-		# Apply the new rotation
-		knight_model.global_transform.basis = Basis(new_rotation)
+			# Apply the new rotation
+			knight_model.global_transform.basis = Basis(new_rotation)
 
-		if knight_animation_player:
-			knight_animation_player.set_speed_scale(2.0)
-			#knight_animation_player.play(knight_run_animation)
-			#knight_animation_tree["parameters/Run/blend_amount"] = 1.0
-			knight_animation_tree.set("parameters/Transition/transition_request", "RunState")
+			if knight_animation_player:
+				knight_animation_player.set_speed_scale(2.0)
+				#knight_animation_player.play(knight_run_animation)
+				#knight_animation_tree["parameters/Run/blend_amount"] = 1.0
+				knight_animation_tree.set("parameters/Transition/transition_request", "RunState")
 
-	else:
-		_velocity.x = move_toward(_velocity.x, 0, SPEED)
-		_velocity.z = move_toward(_velocity.z, 0, SPEED)
-		#knight_animation_tree["parameters/Run/blend_amount"] = 0.0
-		knight_animation_tree.set("parameters/Transition/transition_request", "IdleState")
+		else:
+			_velocity.x = move_toward(_velocity.x, 0, SPEED)
+			_velocity.z = move_toward(_velocity.z, 0, SPEED)
+			#knight_animation_tree["parameters/Run/blend_amount"] = 0.0
+			knight_animation_tree.set("parameters/Transition/transition_request", "IdleState")
 
 	velocity = _velocity
 	# Apply knockback vector
