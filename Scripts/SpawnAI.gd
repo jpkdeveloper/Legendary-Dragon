@@ -55,5 +55,4 @@ func _process(delta):
 		sleeping = true
 
 func _attack_player():
-	print("Attacking!")
 	pass

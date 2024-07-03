@@ -21,6 +21,11 @@ GameManager="*res://Prefabs/game_manager.tscn"
 SoundManager="*res://Prefabs/sound_manager.tscn"
 ParticleManager="*res://Prefabs/particle_manager.tscn"
 
+[display]
+
+window/size/mode=1
+window/size/resizable=false
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/jigglebones/plugin.cfg")

@@ -13,6 +13,9 @@ func retry():
 	var windRef = level.WindRef as Winds
 	windRef.current_wind_color = windRef.default_wind_color_value
 
+	var winRef = level.WinTextRef as WinText
+	winRef.current_color = winRef.original_color
+
 
 	var image_texture: ImageTexture = ImageTexture.new()
 	var viewport_texture = get_texture() as ViewportTexture

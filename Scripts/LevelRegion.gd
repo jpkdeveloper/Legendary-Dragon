@@ -50,7 +50,6 @@ func add_rock_cover() -> RockCover:
 
 func remove_oldest_rock_cover():
 	var oldest_rock_index = find_oldest_cover_rock_index(rock_cover_occupied_array)
-	print("oldest index: ", oldest_rock_index)
 	if oldest_rock_index != -1:
 		rock_cover_occupied_array[oldest_rock_index][0].destroy_rock()
 		rock_cover_occupied_array[oldest_rock_index] = null

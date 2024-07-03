@@ -63,7 +63,7 @@ func _process(_delta):
 		else:
 			attacking = false
 			if distance < attack_range:
-				print("TODO: Do damage to player")
+				pass
 
 	if distance > attack_range:
 		# Move towards the player
