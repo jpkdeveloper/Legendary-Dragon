@@ -55,8 +55,9 @@ func look_follow(state: PhysicsDirectBodyState3D, current_transform: Transform3D
 	var forward_dir: Vector3 = (current_transform.basis * forward_local_axis).normalized()
 	var target_dir: Vector3 = (target_position - current_transform.origin).normalized()
 	var local_speed: float = clampf(rotation_speed, 0, acos(forward_dir.dot(target_dir)))
-	if forward_dir.dot(target_dir) > 1e-4:
-		state.angular_velocity = local_speed * forward_dir.cross(target_dir) / state.step
+
+	#if forward_dir.dot(target_dir) > 1e-4:
+	state.angular_velocity = local_speed * forward_dir.cross(target_dir) / state.step
 
 func _integrate_forces(state):
 	if isDead:
