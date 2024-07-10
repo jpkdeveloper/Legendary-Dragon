@@ -8,7 +8,7 @@ func change_pos(pos: Vector3):
 	global_transform.origin = pos
 
 func rotate_towards_dir(dir: Vector3):
-	global_transform.basis.looking_at(dir)
+	basis.looking_at(dir)
 
 func _physics_process(delta):
 	move_and_slide()

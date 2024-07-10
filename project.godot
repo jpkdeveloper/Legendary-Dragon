@@ -28,7 +28,7 @@ window/size/resizable=false
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/jigglebones/plugin.cfg")
+enabled=PackedStringArray()
 
 [file_customization]
 
