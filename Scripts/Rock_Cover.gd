@@ -29,6 +29,7 @@ func _physics_process(delta):
 			var collisionLayerName = GameManager.get_layer(collider.get_collision_layer())
 			if collisionLayerName == "Player":
 				touching_player = true
+				collider.take_damage()
 
 			if collisionLayerName == "Enemy":
 				if collider is RigidBody3D:
