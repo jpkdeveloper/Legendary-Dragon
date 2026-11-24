@@ -805,7 +805,7 @@ transisition_duration = 3.0
 [node name="dragonViewport" type="SubViewport" parent="CameraPivot"]
 transparent_bg = true
 canvas_cull_mask = 4293918720
-size = Vector2i(1152, 648)
+size = Vector2i(576, 324)
 render_target_update_mode = 4
 
 [node name="dragonCamera" type="Camera3D" parent="CameraPivot/dragonViewport"]
@@ -821,7 +821,7 @@ far = 160.0
 [node name="playerViewport" type="SubViewport" parent="CameraPivot"]
 transparent_bg = true
 canvas_cull_mask = 4293918720
-size = Vector2i(1152, 648)
+size = Vector2i(576, 324)
 render_target_update_mode = 4
 
 [node name="playerCamera" type="Camera3D" parent="CameraPivot/playerViewport"]
