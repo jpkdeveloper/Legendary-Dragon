@@ -17,13 +17,44 @@ const WARMUP_PREFABS: Array[PackedScene] = [
 ]
 
 func _ready():
-	_warm_up_shaders()
-	await get_tree().create_timer(1).timeout
+	# Hide the warm-up geometry so the title can be drawn immediately, then bring
+	# it in a piece at a time. Each new material compiles its shader on first draw,
+	# which can take a while in a browser; doing it one piece per frame keeps the
+	# page responsive and means nothing compiles later during gameplay.
+	var warm_nodes: Array[Node3D] = []
+	for child in get_children():
+		if child is MeshInstance3D or child.name == "PrimaryLevel":
+			child.visible = false
+			warm_nodes.append(child)
+
+	# Draw the title (2D only) before any 3D rendering, since the first 3D frame
+	# is what triggers the long shader compiles.
+	var progress := _make_progress_label()
+	get_viewport().disable_3d = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_viewport().disable_3d = false
+
+	var total := warm_nodes.size() + WARMUP_PREFABS.size() + 1
+	var done := 0
+	for node in warm_nodes:
+		done += 1
+		progress.text = "Preparing effects %d%%" % (100 * done / total)
+		await get_tree().process_frame
+		node.visible = true
+		await get_tree().process_frame
+	await _warm_up_prefabs(progress, done, total)
+
+	# Keep the load screen up until the big scenes have finished loading.
+	progress.text = "Loading..."
+	GameManager.request_scene_loading()
+	while not GameManager.scenes_loaded():
+		await get_tree().process_frame
 	GameManager.load_game_scene()
-	await get_tree().create_timer(2).timeout
+	await get_tree().process_frame
 	GameManager.change_scene(GameManager.GameState.Intro)
 
-func _warm_up_shaders():
+func _warm_up_prefabs(progress: Label, done: int, total: int):
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
@@ -33,14 +64,16 @@ func _warm_up_shaders():
 	holder.global_transform = camera.global_transform.translated_local(Vector3(0, 0, -6))
 
 	for prefab in WARMUP_PREFABS:
+		done += 1
+		progress.text = "Preparing effects %d%%" % (100 * done / total)
+		await get_tree().process_frame
 		var instance := prefab.instantiate()
 		_neutralize(instance)
 		holder.add_child(instance)
 		_restart_particles(instance)
-
-	# Keep them alive for a few frames so they are actually drawn, then clean up.
-	for i in 3:
 		await get_tree().process_frame
+		await get_tree().process_frame
+		instance.queue_free()
 	holder.queue_free()
 
 # Strip gameplay behaviour so the copies only render.
@@ -67,3 +100,19 @@ func _restart_particles(node: Node):
 		node.restart()
 	for child in node.get_children():
 		_restart_particles(child)
+
+func _make_progress_label() -> Label:
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	var label := Label.new()
+	label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	label.offset_top = -80
+	label.offset_bottom = -40
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 8)
+	label.text = "Loading..."
+	layer.add_child(label)
+	return label

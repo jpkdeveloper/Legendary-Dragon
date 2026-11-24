@@ -19,14 +19,17 @@ var layer_names = {
 }
 
 @export var load_scene: PackedScene
-@export var intro_scene: PackedScene
-@export var game_scene: PackedScene
+# Intro and game scenes are big, so they are loaded in the background by path
+# once the load screen is already showing instead of at startup.
+@export_file("*.tscn") var intro_scene_path: String
+@export_file("*.tscn") var game_scene_path: String
+var intro_scene: PackedScene
+var game_scene: PackedScene
 
 var _level_region: LevelRegion
 var current_scene: Node
 var full_screen_texture: Texture
 
-var scene_paths = {}
 var game_state: GameState = GameState.Load
 var gameSceneToStart : Node
 var loadedScene = true
@@ -34,9 +37,6 @@ var loadedScene = true
 func _ready():
 	var root = get_tree().root
 	current_scene = root.get_child(root.get_child_count() - 1)
-	scene_paths[GameState.Load] = load_scene
-	scene_paths[GameState.Intro] = intro_scene
-	scene_paths[GameState.Game] = game_scene
 
 func change_scene(state: GameState):
 	call_deferred("_deferred_switch_scene", state)
@@ -48,10 +48,10 @@ func _deferred_switch_scene(state: GameState):
 	current_scene.free()
 	game_state = state
 	if(game_state == GameState.Load):
-		current_scene = scene_paths[GameState.Load].instantiate()
+		current_scene = load_scene.instantiate()
 
 	elif(game_state == GameState.Intro):
-		current_scene = scene_paths[GameState.Intro].instantiate()
+		current_scene = _get_intro_scene().instantiate()
 		_level_region = current_scene as LevelRegion
 
 	elif(game_state == GameState.Game):
@@ -59,7 +59,7 @@ func _deferred_switch_scene(state: GameState):
 			current_scene = gameSceneToStart
 			loadedScene = false
 		else:
-			current_scene = scene_paths[GameState.Game].instantiate()
+			current_scene = _get_game_scene().instantiate()
 		_level_region = current_scene as LevelRegion
 
 	get_tree().root.add_child(current_scene)
@@ -79,4 +79,33 @@ func get_bitmask(layer_name: String) -> int:
 	return layer_names.get(layer_name, 0)
 
 func load_game_scene():
-	gameSceneToStart = scene_paths[GameState.Game].instantiate()
+	gameSceneToStart = _get_game_scene().instantiate()
+
+
+func request_scene_loading():
+	ResourceLoader.load_threaded_request(intro_scene_path)
+	ResourceLoader.load_threaded_request(game_scene_path)
+
+func scenes_loaded() -> bool:
+	if intro_scene != null and game_scene != null:
+		return true
+	return _is_loaded(intro_scene, intro_scene_path) and _is_loaded(game_scene, game_scene_path)
+
+func _is_loaded(scene: PackedScene, path: String) -> bool:
+	return scene != null or ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED
+
+func _get_intro_scene() -> PackedScene:
+	if intro_scene == null:
+		intro_scene = _fetch(intro_scene_path)
+	return intro_scene
+
+func _get_game_scene() -> PackedScene:
+	if game_scene == null:
+		game_scene = _fetch(game_scene_path)
+	return game_scene
+
+# Finishes a background load (blocking only if it is not done yet), or loads directly if never requested.
+func _fetch(path: String) -> PackedScene:
+	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		return load(path) as PackedScene
+	return ResourceLoader.load_threaded_get(path) as PackedScene
