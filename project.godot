@@ -107,5 +107,5 @@ lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile=1
 anti_aliasing/quality/msaa_3d=3
 anti_aliasing/screen_space_roughness_limiter/amount=0.55
 anti_aliasing/screen_space_roughness_limiter/limit=0.14
-scaling_3d/scale=2.0
+scaling_3d/scale=1.0
 anti_aliasing/quality/screen_space_aa=1
