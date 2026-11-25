@@ -142,29 +142,48 @@ func _style_text(c: Control):
 	c.add_theme_constant_override("shadow_outline_size", 4)
 
 func _show_play_button():
-	_bar.visible = false
 	var button := Button.new()
-	button.text = "Play  »"
+	button.text = "Play"
 	button.focus_mode = Control.FOCUS_ALL
+	button.disabled = true
+	button.modulate.a = 0.0
 	button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	button.offset_left = 20
-	button.offset_right = 20 + BAR_SIZE.x
+	button.offset_right = 20 + 250
 	button.offset_top = -30 - BAR_SIZE.y
 	button.offset_bottom = -30
 	button.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_style_text(button)
-	button.add_theme_color_override("font_hover_color", Color(1, 0.55, 0.38))
-	button.add_theme_color_override("font_pressed_color", Color(1, 0.75, 0.6))
-	button.add_theme_color_override("font_focus_color", ORANGE)
-	button.add_theme_stylebox_override("normal", _button_style(Color(DARK_PURPLE, 0.85), ORANGE))
-	button.add_theme_stylebox_override("hover", _button_style(Color(0.16, 0.02, 0.1, 0.95), Color(1, 0.55, 0.38)))
-	button.add_theme_stylebox_override("pressed", _button_style(Color(0.03, 0.0, 0.02, 0.95), Color(1, 0.75, 0.6)))
-	button.add_theme_stylebox_override("focus", _button_style(Color(0, 0, 0, 0), Color(1, 0.75, 0.6)))
+	button.add_theme_font_size_override("font_size", 46)
+	var ink := Color(0.10, 0.0, 0.06)
+	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
+		button.add_theme_color_override(color_name, ink)
+	button.add_theme_stylebox_override("normal", _pill_style(Color(1.0, 0.42, 0.16), Color(1.0, 0.82, 0.45)))
+	button.add_theme_stylebox_override("hover", _pill_style(Color(1.0, 0.56, 0.24), Color(1.0, 0.92, 0.65)))
+	button.add_theme_stylebox_override("pressed", _pill_style(Color(0.88, 0.32, 0.12), Color(1.0, 0.82, 0.45)))
+	button.add_theme_stylebox_override("focus", _pill_style(Color(1.0, 0.5, 0.2), Color(1.0, 0.95, 0.75)))
+	button.add_theme_stylebox_override("disabled", _pill_style(Color(1.0, 0.42, 0.16), Color(1.0, 0.82, 0.45)))
 	button.pressed.connect(_on_play)
 	# Same top-most layer as the bar, so nothing in the hidden level copy can swallow clicks.
 	_bar.get_parent().add_child(button)
-	button.grab_focus()
 	_play_button = button
+	# Fade the loading bar out, then fade the Play button in.
+	var tween := create_tween()
+	tween.tween_property(_bar, "modulate:a", 0.0, 0.35)
+	tween.tween_callback(func(): _bar.visible = false)
+	tween.tween_property(button, "modulate:a", 1.0, 0.5)
+	await tween.finished
+	button.disabled = false
+	button.grab_focus()
+
+func _pill_style(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(4)
+	style.set_corner_radius_all(40)
+	style.shadow_color = Color(1.0, 0.35, 0.2, 0.5)
+	style.shadow_size = 14
+	return style
 
 func _button_style(fill: Color, border: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()

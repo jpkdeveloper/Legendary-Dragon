@@ -156,3 +156,4 @@ func convert_gpu_particles_to_cpu(root: Node):
 		cpu.name = node_name
 		parent.add_child(cpu)
 		parent.move_child(cpu, index)
+
