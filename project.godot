@@ -18,6 +18,9 @@ config/name="Godot-Wild-Jam-70"
 run/main_scene="res://Scenes/load_scene.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="res://web/loading.png"
+boot_splash/fullsize=true
 
 [autoload]
 

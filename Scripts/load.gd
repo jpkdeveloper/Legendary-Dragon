@@ -16,10 +16,20 @@ const WARMUP_PREFABS: Array[PackedScene] = [
 	preload("res://Prefabs/WhelpRigidBody3D.tscn"),
 ]
 
-@onready var _label: Label = $CanvasLayer/Label
+# On web, the page's own loading bar (downloading + starting the engine) fills to this
+# percent, and this screen carries the same bar on from there to 100%.
+const WEB_START_PERCENT := 25
+
+const ORANGE := Color(1, 0.35366, 0.204007)
+const DARK_PURPLE := Color(0.0649107, 6.70822e-07, 0.0419247)
+const BAR_SIZE := Vector2(380, 80)
+const BAR_BORDER := 4
 
 var _steps_total := 1
 var _steps_done := 0
+var _bar: Panel
+var _bar_fill: ColorRect
+var _bar_label: Label
 var _play_button: Button
 var _started := false
 
@@ -30,6 +40,10 @@ func _ready():
 	# page responsive and means nothing compiles later during gameplay.
 	if OS.has_feature("web"):
 		GameManager.convert_gpu_particles_to_cpu(self)
+	# The load screen is just the picture, the text and the bar: switch off the heat
+	# distortion overlay that comes with the hidden level copy so it doesn't warp the title.
+	for overlay in find_children("HeatDistortionPP", "", true, false):
+		overlay.visible = false
 	var warm_nodes: Array[Node3D] = []
 	for child in get_children():
 		if child is MeshInstance3D or child.name == "PrimaryLevel":
@@ -38,6 +52,8 @@ func _ready():
 
 	# warm-up pieces + prefabs + (scenes loaded, level built, level pre-rendered)
 	_steps_total = warm_nodes.size() + WARMUP_PREFABS.size() + 3
+	$CanvasLayer/Label.visible = false
+	_build_bar()
 	_show_progress()
 	GameManager.request_scene_loading()
 
@@ -47,6 +63,7 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	get_viewport().disable_3d = false
+	_hide_web_splash()
 
 	for node in warm_nodes:
 		await get_tree().process_frame
@@ -70,45 +87,80 @@ func _step():
 	_steps_done += 1
 	_show_progress()
 
+func _percent() -> int:
+	var base := WEB_START_PERCENT if OS.has_feature("web") else 0
+	return int(base + (100.0 - base) * _steps_done / _steps_total)
+
 func _show_progress():
-	_label.text = "Loading: %d%%" % int(100.0 * _steps_done / _steps_total)
+	var p := _percent()
+	_bar_label.text = "Loading: %d%%" % p
+	_bar_fill.size.x = (BAR_SIZE.x - 2 * BAR_BORDER) * p / 100.0
+
+func _hide_web_splash():
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.hideLoadingSplash && window.hideLoadingSplash()")
+
+func _build_bar():
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	_bar = Panel.new()
+	_bar.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_bar.offset_left = 20
+	_bar.offset_right = 20 + BAR_SIZE.x
+	_bar.offset_top = -30 - BAR_SIZE.y
+	_bar.offset_bottom = -30
+	_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_bar.clip_contents = true
+	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar.add_theme_stylebox_override("panel", _button_style(Color(DARK_PURPLE, 0.85), ORANGE))
+	layer.add_child(_bar)
+	_bar_fill = ColorRect.new()
+	_bar_fill.color = Color(ORANGE, 0.35)
+	_bar_fill.position = Vector2(BAR_BORDER, BAR_BORDER)
+	_bar_fill.size = Vector2(0, BAR_SIZE.y - 2 * BAR_BORDER)
+	_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar.add_child(_bar_fill)
+	_bar_label = Label.new()
+	_bar_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bar_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_bar_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_bar_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_style_text(_bar_label)
+	_bar.add_child(_bar_label)
+
+func _style_text(c: Control):
+	c.add_theme_font_size_override("font_size", 40)
+	c.add_theme_color_override("font_color", ORANGE)
+	c.add_theme_color_override("font_shadow_color", DARK_PURPLE)
+	c.add_theme_color_override("font_outline_color", Color(0.0923971, 0.0923971, 0.0923971))
+	c.add_theme_constant_override("shadow_offset_x", 3)
+	c.add_theme_constant_override("shadow_offset_y", 3)
+	c.add_theme_constant_override("outline_size", 4)
+	c.add_theme_constant_override("shadow_outline_size", 4)
 
 func _show_play_button():
-	_label.text = "Loading: 100%"
-	_label.visible = false
-	var orange := Color(1, 0.35366, 0.204007)
-	var dark_purple := Color(0.0649107, 6.70822e-07, 0.0419247)
+	_bar.visible = false
 	var button := Button.new()
-	button.text = "Play"
+	button.text = "Play  »"
 	button.focus_mode = Control.FOCUS_ALL
-	button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	button.offset_left = 20
-	button.offset_right = 20 + 260
-	button.offset_top = -120
+	button.offset_right = 20 + BAR_SIZE.x
+	button.offset_top = -30 - BAR_SIZE.y
 	button.offset_bottom = -30
 	button.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	# Same text styling as the "Loading" label (orange with a dark purple shadow and outline).
-	button.add_theme_font_size_override("font_size", 50)
-	button.add_theme_color_override("font_color", orange)
+	_style_text(button)
 	button.add_theme_color_override("font_hover_color", Color(1, 0.55, 0.38))
 	button.add_theme_color_override("font_pressed_color", Color(1, 0.75, 0.6))
-	button.add_theme_color_override("font_focus_color", orange)
-	button.add_theme_color_override("font_outline_color", Color(0.0923971, 0.0923971, 0.0923971))
-	button.add_theme_color_override("font_shadow_color", dark_purple)
-	button.add_theme_constant_override("outline_size", 5)
-	button.add_theme_constant_override("shadow_offset_x", 5)
-	button.add_theme_constant_override("shadow_outline_size", 5)
-	button.add_theme_stylebox_override("normal", _button_style(Color(dark_purple, 0.85), orange))
+	button.add_theme_color_override("font_focus_color", ORANGE)
+	button.add_theme_stylebox_override("normal", _button_style(Color(DARK_PURPLE, 0.85), ORANGE))
 	button.add_theme_stylebox_override("hover", _button_style(Color(0.16, 0.02, 0.1, 0.95), Color(1, 0.55, 0.38)))
 	button.add_theme_stylebox_override("pressed", _button_style(Color(0.03, 0.0, 0.02, 0.95), Color(1, 0.75, 0.6)))
 	button.add_theme_stylebox_override("focus", _button_style(Color(0, 0, 0, 0), Color(1, 0.75, 0.6)))
 	button.pressed.connect(_on_play)
-	# Its own top-most layer: the load scene's hidden level copy has a full-screen
-	# post-processing rectangle that would otherwise sit on top and swallow clicks.
-	var layer := CanvasLayer.new()
-	layer.layer = 100
-	add_child(layer)
-	layer.add_child(button)
+	# Same top-most layer as the bar, so nothing in the hidden level copy can swallow clicks.
+	_bar.get_parent().add_child(button)
 	button.grab_focus()
 	_play_button = button
 
@@ -116,7 +168,7 @@ func _button_style(fill: Color, border: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
 	style.border_color = border
-	style.set_border_width_all(4)
+	style.set_border_width_all(BAR_BORDER)
 	style.set_corner_radius_all(10)
 	return style
 

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status {
+	position: absolute;
+	top: 0; right: 0; bottom: 0; left: 0;
+	background-color: #000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	visibility: hidden;
+}
+
+/* A 16:9 box that matches how the game canvas is letterboxed, so the splash and the
+   in-game load screen line up exactly. cq* units are relative to this box. */
+#status-stage {
+	position: relative;
+	width: min(100vw, calc(100vh * 16 / 9));
+	aspect-ratio: 16 / 9;
+	container-type: size;
+}
+
+#status-splash {
+	position: absolute;
+	top: 0; left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* Same colors as the in-game "Loading" label: orange text on dark purple. */
+#status-bar {
+	position: absolute;
+	left: 1.46cqw;
+	bottom: 3.9cqh;
+	width: 27.8cqw;
+	height: 10.4cqh;
+	box-sizing: border-box;
+	border: 0.3cqw solid #ff5a34;
+	border-radius: 0.75cqw;
+	background: rgba(17, 0, 11, 0.85);
+	overflow: hidden;
+}
+
+#status-fill {
+	position: absolute;
+	top: 0; bottom: 0; left: 0;
+	width: 0%;
+	background: rgba(255, 90, 52, 0.35);
+}
+
+#status-text {
+	position: absolute;
+	top: 0; right: 0; bottom: 0; left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: 'Noto Sans', 'Open Sans', 'Droid Sans', Arial, sans-serif;
+	font-weight: 600;
+	font-size: 2.9cqw;
+	color: #ff5a34;
+	text-shadow: 0.25cqw 0.25cqw 0 #11000b, 0 0 0.4cqw #181818, 0 0 0.4cqw #181818;
+}
+
+#status-notice {
+	display: none;
+	position: absolute;
+	left: 0; right: 0; bottom: 6%;
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<div id="status-stage">
+				<img id="status-splash" src="$GODOT_SPLASH" alt="">
+				<div id="status-bar">
+					<div id="status-fill"></div>
+					<div id="status-text">Loading: 0%</div>
+				</div>
+			</div>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusStage = document.getElementById('status-stage');
+	const statusFill = document.getElementById('status-fill');
+	const statusText = document.getElementById('status-text');
+	const statusNotice = document.getElementById('status-notice');
+
+	// One bar for the whole load. This page covers the first part (downloading the
+	// game and starting the engine); the game then carries it on from START_PERCENT
+	// through compiling shaders to 100%, where it becomes the Play button.
+	const DOWNLOAD_PERCENT = 20;
+	const START_PERCENT = 25;
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setPercent(p) {
+		p = Math.max(0, Math.min(100, Math.round(p)));
+		statusFill.style.width = p + '%';
+		statusText.textContent = 'Loading: ' + p + '%';
+	}
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusStage.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	// The game calls this once its own load screen has drawn its first frame, so the
+	// handover from this page to the canvas has no black flash.
+	window.hideLoadingSplash = function () {
+		setStatusMode('hidden');
+	};
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split(String.fromCharCode(10));
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		setPercent(0);
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					setPercent(DOWNLOAD_PERCENT * current / total);
+				}
+			},
+		}).then(() => {
+			setPercent(START_PERCENT);
+			// Safety net: if the game never asks us to hide, don't cover it forever.
+			setTimeout(() => setStatusMode('hidden'), 120000);
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
