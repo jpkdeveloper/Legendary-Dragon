@@ -458,7 +458,6 @@ surface_material_override/0 = SubResource("ShaderMaterial_ltb07")
 
 [node name="Winds" type="MeshInstance3D" parent="Geometry"]
 transform = Transform3D(199.102, -5.72063, 18.0446, -16.2044, 47.0436, 193.712, -9.7852, -194.304, 46.3689, -12.8824, 39.5133, -5.75189)
-visible = false
 mesh = SubResource("QuadMesh_xqfqx")
 skeleton = NodePath("../..")
 surface_material_override/0 = ExtResource("10_s046q")
