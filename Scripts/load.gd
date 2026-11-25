@@ -55,7 +55,6 @@ func _ready():
 	$CanvasLayer/Label.visible = false
 	_build_bar()
 	_show_progress()
-	GameManager.request_scene_loading()
 
 	# Draw the title (2D only) before any 3D rendering, since the first 3D frame
 	# is what triggers the long shader compiles.
@@ -64,6 +63,9 @@ func _ready():
 	await get_tree().process_frame
 	get_viewport().disable_3d = false
 	_hide_web_splash()
+	# Without threads this loads on the main thread, so only start it once the title is up.
+	await get_tree().process_frame
+	GameManager.request_scene_loading()
 
 	for node in warm_nodes:
 		await get_tree().process_frame

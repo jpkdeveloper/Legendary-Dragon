@@ -1,0 +1,18 @@
+# Serves the exported game from your Hetzner server. Replace game.example.com with your
+# subdomain (point its DNS record at the server; orange-cloud proxy through Cloudflare is fine).
+#
+# The no-threads build needs no special cross-origin headers, so this is just a static
+# file server with compression.
+game.example.com {
+	root * /var/www/game
+	encode zstd gzip
+	file_server
+
+	# Only your own site may put the game in an iframe (change to your real domain).
+	header Content-Security-Policy "frame-ancestors 'self' https://example.com https://www.example.com"
+
+	# Game files are not content-hashed, so let browsers revalidate (Caddy sends ETag).
+	header /index.html Cache-Control "no-cache"
+	header /index.wasm Cache-Control "public, max-age=3600, must-revalidate"
+	header /index.pck Cache-Control "public, max-age=3600, must-revalidate"
+}
