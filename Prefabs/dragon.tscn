@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://30tw1pihkcl1" path="res://Prefabs/basic_fireball.tscn" id="4_8lsxv"]
 [ext_resource type="PackedScene" uid="uid://ca88a7miy2qp" path="res://Prefabs/napalm_fireball.tscn" id="5_22frr"]
 [ext_resource type="PackedScene" uid="uid://boviw1pjeubh7" path="res://Prefabs/fire_breath.tscn" id="6_pw58x"]
-[ext_resource type="Texture2D" uid="uid://d4fjb4bdr23yt" path="res://DragonWAnimation/dargonBlend3_4_DragonNormals.png" id="8_jfyw6"]
+[ext_resource type="Texture2D" uid="uid://vf1obslknkoq" path="res://DragonWAnimation/DragonNormals.png" id="8_jfyw6"]
 [ext_resource type="Material" uid="uid://dt34i3f75fodi" path="res://DragonWAnimation/dragon_material.tres" id="9_4yhdy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a6dqf"]
