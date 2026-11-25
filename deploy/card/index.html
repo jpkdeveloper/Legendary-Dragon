@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legendary Dragon</title>
+<style>
+	* { box-sizing: border-box; }
+	body { margin: 0; padding: 24px; background: #11000b; font-family: 'Noto Sans', 'Open Sans', Arial, sans-serif; color: #fff5e6; }
+
+	/* The card: game on top, info on the left, two pictures on the right. */
+	.card {
+		max-width: 960px;
+		margin: 0 auto;
+		padding: 20px;
+		border: 3px solid #ff5a34;
+		border-radius: 16px;
+		background: #1c0414;
+		display: grid;
+		grid-template-columns: 1fr 220px;
+		gap: 18px;
+	}
+
+	/* 16:9 box, so the game fills it with no black bars. */
+	.game {
+		grid-column: 1 / -1;
+		aspect-ratio: 16 / 9;
+		border: 2px solid #ff5a34;
+		border-radius: 8px;
+		overflow: hidden;
+		background: #000;
+	}
+	.game iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+	.info h1 { margin: 0 0 8px; font-size: 28px; color: #ffb02e; }
+	.info p { margin: 0 0 12px; line-height: 1.5; }
+	.info .controls { color: #ffd9b0; font-size: 15px; }
+
+	.pics { display: flex; flex-direction: column; gap: 12px; }
+	.pics img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid #ff5a34; border-radius: 8px; display: block; }
+
+	@media (max-width: 640px) {
+		.card { grid-template-columns: 1fr; }
+		.pics { flex-direction: row; }
+		.pics img { width: 50%; }
+	}
+</style>
+</head>
+<body>
+	<div class="card">
+		<div class="game">
+			<!-- The exported game lives in the "game" folder next to this page. -->
+			<iframe src="game/index.html" allow="autoplay; fullscreen" title="Legendary Dragon"></iframe>
+		</div>
+
+		<div class="info">
+			<h1>Legendary Dragon</h1>
+			<p>Fight your way up the volcano and face the legendary dragon. Built for Godot Wild Jam 70.</p>
+			<p class="controls">Move: WASD &nbsp;·&nbsp; Attack: Left Click &nbsp;·&nbsp; Charge: Right Click</p>
+		</div>
+
+		<div class="pics">
+			<img src="img/shot1.jpg" alt="The dragon breathing fire">
+			<img src="img/shot2.jpg" alt="The knight in the arena">
+		</div>
+	</div>
+</body>
+</html>
