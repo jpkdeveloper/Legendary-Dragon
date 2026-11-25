@@ -20,6 +20,7 @@ var attacking = false
 
 func _ready():
 	anim_tree["parameters/State/transition_request"] = "BaseState"
+	HitFlash.prepare($Model/metarig/Skeleton3D/Whelp as MeshInstance3D)
 	nav_agent.velocity_computed.connect(Callable(_on_velocity_computed))
 
 func init(spawnLocation: Vector3):

@@ -48,6 +48,7 @@ var isDead: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	HitFlash.prepare($Armature/Skeleton3D/Dragonlp as MeshInstance3D)
 	if(debug):
 		return
 	currentHealth = dragon_max_hp

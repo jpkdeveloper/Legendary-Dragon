@@ -91,7 +91,18 @@ func _ready():
 	_knight_shader = knight_material as StandardMaterial3D
 	originalColor = _knight_shader.albedo_color
 	current_color = originalColor
+	_face_dragon.call_deferred()
 
+
+# Spawn facing the dragon.
+func _face_dragon():
+	var level = GameManager.get_level_region() as LevelRegion
+	if level == null or level.DragonRef == null:
+		return
+	var to_dragon = level.DragonRef.global_position - global_position
+	to_dragon.y = 0
+	if to_dragon.length() > 0.01:
+		_rotate_to_face_dir(to_dragon)
 
 func _get_mouse_pos_3d(ray_length=1000):
 	var mouse_pos = get_viewport().get_mouse_position()
