@@ -154,9 +154,17 @@ func _show_play_button():
 	button.offset_bottom = -30
 	button.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	button.add_theme_font_size_override("font_size", 46)
+	# Light text with a thick dark outline and a drop shadow, like the title lettering.
 	var ink := Color(0.10, 0.0, 0.06)
+	var cream := Color(1.0, 0.97, 0.86)
 	for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
-		button.add_theme_color_override(color_name, ink)
+		button.add_theme_color_override(color_name, cream)
+	button.add_theme_color_override("font_outline_color", ink)
+	button.add_theme_color_override("font_shadow_color", Color(ink, 0.9))
+	button.add_theme_constant_override("outline_size", 9)
+	button.add_theme_constant_override("shadow_offset_x", 3)
+	button.add_theme_constant_override("shadow_offset_y", 4)
+	button.add_theme_constant_override("shadow_outline_size", 9)
 	button.add_theme_stylebox_override("normal", _pill_style(Color(1.0, 0.42, 0.16), Color(1.0, 0.82, 0.45)))
 	button.add_theme_stylebox_override("hover", _pill_style(Color(1.0, 0.56, 0.24), Color(1.0, 0.92, 0.65)))
 	button.add_theme_stylebox_override("pressed", _pill_style(Color(0.88, 0.32, 0.12), Color(1.0, 0.82, 0.45)))
