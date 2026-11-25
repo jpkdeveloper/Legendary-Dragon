@@ -64,6 +64,8 @@ func _deferred_switch_scene(state: GameState):
 
 	get_tree().root.add_child(current_scene)
 	get_tree().current_scene = current_scene
+	if game_state == GameState.Game:
+		get_tree().call_group("game_start", "on_game_start")
 
 
 func get_level_region() -> LevelRegion:

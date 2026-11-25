@@ -17,6 +17,9 @@ func _ready():
 	if(healthMesh.size() != 5):
 		print("playerHealthUI is not set correctly")
 	change_health(5)
+	add_to_group("game_start")
+
+func on_game_start():
 	await get_tree().create_timer(fadeDelay).timeout
 	_blend_in()
 

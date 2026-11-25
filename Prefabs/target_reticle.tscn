@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://be1efxlgh5q1t"]
 
 [ext_resource type="Script" path="res://Scripts/TargetReticle.gd" id="1_b173b"]
 [ext_resource type="Shader" path="res://Shaders/targetShader.tres" id="1_ucoiy"]

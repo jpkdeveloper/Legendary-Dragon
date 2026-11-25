@@ -231,7 +231,7 @@ shader_parameter/direction = Vector2(1, 0)
 shader_parameter/noise_texture = ExtResource("37_i33n2")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_pck5d"]
-viewport_path = NodePath("CameraPivot/WorldUI/DragonHPViewport")
+viewport_path = NodePath("PrimaryLevel/CameraPivot/WorldUI/DragonHPViewport")
 
 [sub_resource type="QuadMesh" id="QuadMesh_vunx0"]
 material = ExtResource("4_e5q4x")

@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dsruwi1428ih4"]
 
 [ext_resource type="Texture2D" path="res://Textures/Noise_And_Decals/Decals/Flares/flare_17.png" id="1_mwdoa"]
 [ext_resource type="Script" path="res://Scripts/HitParticles.gd" id="2_pyc6o"]
