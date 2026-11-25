@@ -2492,15 +2492,6 @@ collision_mask = 8
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.410633, 0)
 shape = SubResource("BoxShape3D_7ehqx")
 
-[node name="HitParticles" type="GPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.06221, 7.23342, 4.54234)
-amount = 3
-preprocess = 0.1
-explosiveness = 1.0
-randomness = 0.1
-process_material = SubResource("ParticleProcessMaterial_w0vdu")
-draw_pass_1 = SubResource("QuadMesh_w6eat")
-
 [node name="Napalm" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.06439, 0, 4.24211)
 collision_layer = 32
@@ -2508,18 +2499,6 @@ collision_mask = 8
 motion_mode = 1
 slide_on_ceiling = false
 platform_on_leave = 2
-
-[node name="GPUParticles3D" type="GPUParticles3D" parent="Napalm"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.143095, 0)
-gi_mode = 0
-amount = 1
-lifetime = 12.0
-fixed_fps = 60
-collision_base_size = 0.0
-visibility_aabb = AABB(-4, -4.3182, -4.87615, 8, 8.63639, 9.75231)
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_erwaa")
-draw_pass_1 = ExtResource("19_ely4e")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Napalm"]
 transform = Transform3D(5.75, 0, 0, 0, 5.75, 0, 0, 0, 5.75, 0, 0, 0)
@@ -2566,13 +2545,6 @@ mesh = SubResource("ArrayMesh_dw6il")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_grqev")
 
-[node name="shock_wave" type="GPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.72683, 5.70811, 2.0542)
-amount = 1
-lifetime = 0.5
-process_material = SubResource("ParticleProcessMaterial_bqbpc")
-draw_pass_1 = SubResource("QuadMesh_lx7k1")
-
 [node name="SwordSlash" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.14354, 1.55445, 4.64255)
 collision_layer = 32
@@ -2612,18 +2584,6 @@ draw_pass_1 = ExtResource("20_fh32i")
 
 [node name="TargetReticle" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.54279, 3.69512, 5.67969)
-
-[node name="CPUParticles3D" type="GPUParticles3D" parent="TargetReticle"]
-sorting_offset = 5.0
-material_override = SubResource("ShaderMaterial_c06t2")
-lod_bias = 0.001
-gi_mode = 0
-amount = 1
-lifetime = 1.5
-fixed_fps = 60
-local_coords = true
-process_material = SubResource("ParticleProcessMaterial_sb4f2")
-draw_pass_1 = SubResource("QuadMesh_g50v2")
 
 [node name="Whelp" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.04372, 4.33129, 4.45957)

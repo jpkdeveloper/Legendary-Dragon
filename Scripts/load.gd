@@ -21,6 +21,8 @@ func _ready():
 	# it in a piece at a time. Each new material compiles its shader on first draw,
 	# which can take a while in a browser; doing it one piece per frame keeps the
 	# page responsive and means nothing compiles later during gameplay.
+	if OS.has_feature("web"):
+		GameManager.convert_gpu_particles_to_cpu(self)
 	var warm_nodes: Array[Node3D] = []
 	for child in get_children():
 		if child is MeshInstance3D or child.name == "PrimaryLevel":

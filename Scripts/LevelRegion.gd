@@ -31,31 +31,9 @@ var rock_cover_occupied_array: = []
 
 func _ready():
 	if OS.has_feature("web"):
-		_convert_gpu_particles_to_cpu(self)
+		GameManager.convert_gpu_particles_to_cpu(self)
 	currentWhelps.resize(MAXWHELPS)
 	rock_cover_occupied_array.resize(rock_cover_points.size())
-
-# GPU particle shaders take several seconds each to link in browsers (ANGLE/D3D) and
-# freeze the page while they do. CPU particles use the normal mesh shader instead, so
-# on web swap in CPU particles for any plain GPU particle system with no script.
-func _convert_gpu_particles_to_cpu(root: Node):
-	for child in root.get_children():
-		_convert_gpu_particles_to_cpu(child)
-	if root is GPUParticles3D and root.get_script() == null and root.process_material is ParticleProcessMaterial:
-		var cpu := CPUParticles3D.new()
-		cpu.convert_from_particles(root)
-		cpu.transform = root.transform
-		cpu.material_override = root.material_override
-		cpu.cast_shadow = root.cast_shadow
-		cpu.visible = root.visible
-		var parent := root.get_parent()
-		var index := root.get_index()
-		var node_name := root.name
-		parent.remove_child(root)
-		root.queue_free()
-		cpu.name = node_name
-		parent.add_child(cpu)
-		parent.move_child(cpu, index)
 
 func add_rock_cover() -> RockCover:
 	if count_non_null_elements(rock_cover_occupied_array) >= MAXROCKS:

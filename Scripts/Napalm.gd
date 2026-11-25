@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var particleSystem: GPUParticles3D
+@export var particleSystem: CPUParticles3D
 @export var DamageArea: Area3D
 
 var active: bool = true

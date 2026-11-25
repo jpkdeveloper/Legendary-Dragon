@@ -1,7 +1,7 @@
 extends Node
 class_name TargetReticle
 
-@export var particleSystem: GPUParticles3D
+@export var particleSystem: CPUParticles3D
 
 func init(pos: Vector3, time: float):
 	particleSystem.lifetime = time

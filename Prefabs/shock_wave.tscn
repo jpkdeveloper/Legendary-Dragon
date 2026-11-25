@@ -1,26 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://csol4luy1ojwu"]
+[gd_scene format=3]
 
-[ext_resource type="Texture2D" uid="uid://dvqcs5h4dbkt0" path="res://Textures/Noise_And_Decals/Decals/Circular/energy_burst (29).png" id="1_wubk3"]
+[ext_resource type="Texture2D" path="res://Textures/Noise_And_Decals/Decals/Circular/energy_burst (29).png" id="1_wubk3"]
 [ext_resource type="Script" path="res://Scripts/shock_wave.gd" id="2_x2soo"]
-
-[sub_resource type="Curve" id="Curve_s3oby"]
-_data = [Vector2(0, 0.020452), 0.0, 0.0, 0, 0, Vector2(0.501385, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_3xdkj"]
-curve = SubResource("Curve_s3oby")
-
-[sub_resource type="Curve" id="Curve_l1lf1"]
-_data = [Vector2(0, 0.020452), 0.0, 0.985005, 0, 1, Vector2(0.99446, 1), 0.985005, 0.0, 1, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_fw2vu"]
-curve = SubResource("Curve_l1lf1")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bqbpc"]
-gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveTexture_fw2vu")
-alpha_curve = SubResource("CurveTexture_3xdkj")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xken"]
 render_priority = 5
@@ -40,12 +21,24 @@ rim_tint = 1.0
 material = SubResource("StandardMaterial3D_0xken")
 orientation = 1
 
-[node name="shock_wave" type="GPUParticles3D"]
+[sub_resource type="Curve" id="Curve_l1lf1"]
+_data = [Vector2(0, 0.020452), 0.0, 0.985005, 0, 1, Vector2(0.99446, 1), 0.985005, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_01env"]
+offsets = PackedFloat32Array(0, 0.14285715, 0.2857143, 0.42857143, 0.5714286, 0.71428573, 0.85714287, 1)
+colors = PackedColorArray(1, 1, 1, 0.020452, 1, 1, 1, 0.21370228, 1, 1, 1, 0.6121907, 1, 1, 1, 0.94402367, 1, 1, 1, 0.9463434, 1, 1, 1, 0.6087451, 1, 1, 1, 0.19922331, 1, 1, 1, 0)
+
+[node name="shock_wave" type="CPUParticles3D" unique_id=670960287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65135, 1.67473, -4.68809)
 emitting = false
 amount = 1
 lifetime = 0.5
 one_shot = true
-process_material = SubResource("ParticleProcessMaterial_bqbpc")
-draw_pass_1 = SubResource("QuadMesh_lx7k1")
+fixed_fps = 30
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("QuadMesh_lx7k1")
+gravity = Vector3(0, 0, 0)
+scale_amount_curve = SubResource("Curve_l1lf1")
+color_ramp = SubResource("Gradient_01env")
 script = ExtResource("2_x2soo")

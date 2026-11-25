@@ -131,3 +131,26 @@ func warm_up_game_scene(host: Node, frames: int = 4):
 	warm_viewport.remove_child(gameSceneToStart)
 	gameSceneToStart.process_mode = Node.PROCESS_MODE_INHERIT
 	warm_viewport.queue_free()
+
+
+# GPU particle shaders take several seconds each to link in browsers (ANGLE/D3D) and
+# freeze the page while they do. CPU particles use the normal mesh shader instead, so
+# on web swap in CPU particles for any plain GPU particle system with no script.
+func convert_gpu_particles_to_cpu(root: Node):
+	for child in root.get_children():
+		convert_gpu_particles_to_cpu(child)
+	if root is GPUParticles3D and root.get_script() == null and root.process_material is ParticleProcessMaterial:
+		var cpu := CPUParticles3D.new()
+		cpu.convert_from_particles(root)
+		cpu.transform = root.transform
+		cpu.material_override = root.material_override
+		cpu.cast_shadow = root.cast_shadow
+		cpu.visible = root.visible
+		var parent := root.get_parent()
+		var index := root.get_index()
+		var node_name := root.name
+		parent.remove_child(root)
+		root.queue_free()
+		cpu.name = node_name
+		parent.add_child(cpu)
+		parent.move_child(cpu, index)
