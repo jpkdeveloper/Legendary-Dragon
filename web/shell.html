@@ -36,12 +36,14 @@ body {
 	visibility: hidden;
 }
 
-/* A 16:9 box that matches how the game canvas is letterboxed, so the splash and the
-   in-game load screen line up exactly. cq* units are relative to this box. */
+/* The exact box the game canvas will occupy: the export uses a fixed canvas size
+   (1366x768, centered in the page), so the splash must be that size too or the picture
+   would visibly jump when the game takes over. cq* units are relative to this box. */
 #status-stage {
 	position: relative;
-	width: min(100vw, calc(100vh * 16 / 9));
-	aspect-ratio: 16 / 9;
+	flex: none;
+	width: 1366px;
+	height: 768px;
 	container-type: size;
 }
 
