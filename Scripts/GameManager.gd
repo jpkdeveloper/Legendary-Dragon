@@ -109,3 +109,25 @@ func _fetch(path: String) -> PackedScene:
 	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
 		return load(path) as PackedScene
 	return ResourceLoader.load_threaded_get(path) as PackedScene
+
+
+# Renders the real, already-instantiated game scene for a few frames in an isolated
+# SubViewport (own 3D world, processing disabled) so every shader, render target and
+# GPU upload it needs happens during the load screen. The scene is then lifted back
+# out untouched and added to the tree for real when the intro hands over.
+func warm_up_game_scene(host: Node, frames: int = 4):
+	if gameSceneToStart == null:
+		return
+	_level_region = gameSceneToStart as LevelRegion
+	var warm_viewport := SubViewport.new()
+	warm_viewport.own_world_3d = true
+	warm_viewport.size = Vector2i(1152, 648)
+	warm_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	gameSceneToStart.process_mode = Node.PROCESS_MODE_DISABLED
+	warm_viewport.add_child(gameSceneToStart)
+	host.add_child(warm_viewport)
+	for i in frames:
+		await get_tree().process_frame
+	warm_viewport.remove_child(gameSceneToStart)
+	gameSceneToStart.process_mode = Node.PROCESS_MODE_INHERIT
+	warm_viewport.queue_free()

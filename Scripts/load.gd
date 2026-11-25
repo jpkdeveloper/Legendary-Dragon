@@ -51,7 +51,9 @@ func _ready():
 	while not GameManager.scenes_loaded():
 		await get_tree().process_frame
 	GameManager.load_game_scene()
+	progress.text = "Preparing level..."
 	await get_tree().process_frame
+	await GameManager.warm_up_game_scene(self)
 	GameManager.change_scene(GameManager.GameState.Intro)
 
 func _warm_up_prefabs(progress: Label, done: int, total: int):
