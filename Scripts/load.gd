@@ -228,6 +228,8 @@ func _warm_up_prefabs():
 		_neutralize(instance)
 		holder.add_child(instance)
 		_restart_particles(instance)
+		if instance.has_method("flash_hit"):
+			instance.flash_hit()  # compiles the hit-flash overlay shader now
 		await get_tree().process_frame
 		await get_tree().process_frame
 		instance.queue_free()

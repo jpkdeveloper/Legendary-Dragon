@@ -105,6 +105,7 @@ func take_damage(damage: int):
 	if(isDead || debug):
 		return
 	currentHealth = currentHealth - damage
+	flash_hit()
 	var level = GameManager.get_level_region() as LevelRegion
 	var hpBar = level.DragonHealthRef as DragonHP
 	hpBar.set_hp_amount(currentHealth)
@@ -115,6 +116,9 @@ func take_damage(damage: int):
 		currentState = State.Stand
 	if(currentHealth <= 0):
 		die()
+
+func flash_hit():
+	HitFlash.flash($Armature/Skeleton3D/Dragonlp as MeshInstance3D)
 
 func die():
 	isDead = true

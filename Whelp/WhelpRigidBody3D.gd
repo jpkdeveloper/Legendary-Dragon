@@ -29,8 +29,12 @@ func take_damage(amount: int):
 	if(isDead):
 		return
 	health -= amount
+	flash_hit()
 	if(health <= 0):
 		_die();
+
+func flash_hit():
+	HitFlash.flash($Model/metarig/Skeleton3D/Whelp as MeshInstance3D)
 
 func set_movement_target(movement_target: Vector3):
 	nav_agent.set_target_position(movement_target)
