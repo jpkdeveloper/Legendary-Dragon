@@ -991,7 +991,7 @@ offset_top = -104.0
 offset_right = 270.0
 offset_bottom = -12.0
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 0.35366, 0.204007, 1)
+theme_override_colors/font_color = Color(1, 0.96, 0.9, 1)
 theme_override_colors/font_shadow_color = Color(0.0649107, 6.70822e-07, 0.0419247, 1)
 theme_override_colors/font_outline_color = Color(0.0923971, 0.0923971, 0.0923971, 1)
 theme_override_constants/shadow_offset_x = 2
@@ -1002,6 +1002,6 @@ theme_override_constants/line_spacing = 0
 theme_override_font_sizes/font_size = 22
 text = "Movement: WASD
 Left Click: Attack
-Right Click: Dash"
+Right Click: Charge"
 vertical_alignment = 2
 script = ExtResource("controls_hint_script")
