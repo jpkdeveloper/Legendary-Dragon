@@ -36,57 +36,30 @@ body {
 	visibility: hidden;
 }
 
-/* The exact box the game canvas will occupy: the export uses a fixed canvas size
-   (1366x768, centered in the page), so the splash must be that size too or the picture
-   would visibly jump when the game takes over. cq* units are relative to this box. */
+#status {
+	transition: opacity 0.6s ease;
+}
+
+/* Plain black screen with a thin white bar; the game's own load screen takes over after it. */
 #status-stage {
-	position: relative;
-	flex: none;
-	width: 1366px;
-	height: 768px;
-	container-type: size;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
-#status-splash {
-	position: absolute;
-	top: 0; left: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-}
-
-/* Same colors as the in-game "Loading" label: orange text on dark purple. */
 #status-bar {
-	position: absolute;
-	left: 1.46cqw;
-	bottom: 3.9cqh;
-	width: 27.8cqw;
-	height: 10.4cqh;
-	box-sizing: border-box;
-	border: 0.3cqw solid #ff5a34;
-	border-radius: 0.75cqw;
-	background: rgba(17, 0, 11, 0.85);
+	width: 340px;
+	max-width: 60vw;
+	height: 6px;
+	border-radius: 3px;
+	background: rgba(255, 255, 255, 0.18);
 	overflow: hidden;
 }
 
 #status-fill {
-	position: absolute;
-	top: 0; bottom: 0; left: 0;
 	width: 0%;
-	background: rgba(255, 90, 52, 0.35);
-}
-
-#status-text {
-	position: absolute;
-	top: 0; right: 0; bottom: 0; left: 0;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-family: 'Noto Sans', 'Open Sans', 'Droid Sans', Arial, sans-serif;
-	font-weight: 600;
-	font-size: 2.9cqw;
-	color: #ff5a34;
-	text-shadow: 0.25cqw 0.25cqw 0 #11000b, 0 0 0.4cqw #181818, 0 0 0.4cqw #181818;
+	height: 100%;
+	background: #fff;
 }
 
 #status-notice {
@@ -119,11 +92,7 @@ body {
 
 		<div id="status">
 			<div id="status-stage">
-				<img id="status-splash" src="$GODOT_SPLASH" alt="">
-				<div id="status-bar">
-					<div id="status-fill"></div>
-					<div id="status-text">Loading: 0%</div>
-				</div>
+				<div id="status-bar"><div id="status-fill"></div></div>
 			</div>
 			<div id="status-notice"></div>
 		</div>
@@ -138,14 +107,13 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusStage = document.getElementById('status-stage');
 	const statusFill = document.getElementById('status-fill');
-	const statusText = document.getElementById('status-text');
 	const statusNotice = document.getElementById('status-notice');
 
 	// One bar for the whole load. This page covers the first part (downloading the
 	// game and starting the engine); the game then carries it on from START_PERCENT
 	// through compiling shaders to 100%, where it becomes the Play button.
-	const DOWNLOAD_PERCENT = 20;
-	const START_PERCENT = 25;
+	const DOWNLOAD_PERCENT = 90;
+	const START_PERCENT = 100;
 
 	let initializing = true;
 	let statusMode = '';
@@ -153,7 +121,6 @@ const engine = new Engine(GODOT_CONFIG);
 	function setPercent(p) {
 		p = Math.max(0, Math.min(100, Math.round(p)));
 		statusFill.style.width = p + '%';
-		statusText.textContent = 'Loading: ' + p + '%';
 	}
 
 	function setStatusMode(mode) {
@@ -161,12 +128,14 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		if (mode === 'hidden') {
-			statusOverlay.remove();
 			initializing = false;
+			statusOverlay.style.opacity = '0';
+			statusOverlay.style.pointerEvents = 'none';
+			setTimeout(() => statusOverlay.remove(), 700);
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
-		statusStage.style.display = mode === 'progress' ? 'block' : 'none';
+		statusStage.style.display = mode === 'progress' ? 'flex' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}

@@ -18,7 +18,7 @@ const WARMUP_PREFABS: Array[PackedScene] = [
 
 # On web, the page's own loading bar (downloading + starting the engine) fills to this
 # percent, and this screen carries the same bar on from there to 100%.
-const WEB_START_PERCENT := 25
+const WEB_START_PERCENT := 0
 
 const ORANGE := Color(1, 0.35366, 0.204007)
 const DARK_PURPLE := Color(0.0649107, 6.70822e-07, 0.0419247)
